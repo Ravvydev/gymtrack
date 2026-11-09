@@ -53,7 +53,10 @@ public class ResultadoTesteMapper {
 
         return new ResultadoTesteResponse(
                 teste.getTipoTeste(),
+                teste.getTentativa1(),
+                teste.getTentativa2(),
                 teste.getResultadoObtido(),
+                teste.getTentativaVencedora(),
                 teste.getUnidadeMedida(),
                 desempenho,
                 saude

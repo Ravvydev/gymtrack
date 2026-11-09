@@ -1,0 +1,138 @@
+@startuml GymTrack_Diagrama_Classes
+' Link no Lucidchart: https://lucid.app/lucidchart/8549db76-f646-4ffe-abb5-981b4c3b1f65/edit?viewport_loc=-3848%2C-511%2C8765%2C4917%2C0_0&invitationId=inv_115670aa-2f4e-42b7-a571-4ed82ced9653
+
+skinparam classAttributeIconSize 0
+skinparam roundcorner 8
+skinparam shadowing false
+skinparam class {
+  BackgroundColor White
+  ArrowColor #2563eb
+  BorderColor #334155
+}
+
+enum TipoSexoBiologico {
+  MASCULINO
+  FEMININO
+}
+
+enum TipoClassificacao {
+  ZONA_SAUDAVEL
+  ZONA_RISCO
+}
+
+enum TipoDesempenho {
+  FRACO
+  RAZOAVEL
+  BOM
+  MUITO_BOM
+  EXCELENCIA
+}
+
+enum TipoTesteFisico {
+  CORRIDA_6_MINUTOS
+  CORRIDA_20_METROS
+  FLEXIBILIDADE
+  ABDOMINAIS_1_MINUTO
+  ARREMESSO_MEDICINE_BALL
+  SALTO_HORIZONTAL
+  QUADRADO_4X4_METROS
+}
+
+class Endereco {
+  +id: Long
+  +cep: String
+  +logradouro: String
+  +numero: String
+  +complemento: String
+  +bairro: String
+  +cidade: String
+  +estado: String
+}
+
+class Instituicao {
+  +id: Long
+  +nome: String
+  +rede: String
+  +responsavel: String
+  +email: String
+  +telefone: String
+  +senhaHash: String
+}
+
+class Professor {
+  +id: Long
+  +nome: String
+  +cref: String
+  +cpf: String
+  +dataNascimento: LocalDate
+  +sexo: TipoSexoBiologico
+  +email: String
+  +telefone: String
+  +senhaHash: String
+}
+
+class Aluno {
+  +id: Long
+  +nome: String
+  +matricula: String
+  +dataNascimento: LocalDate
+  +sexo: TipoSexoBiologico
+  +turma: String
+  +turno: String
+  +status: String
+  +observacoes: String
+  +cpf: String
+  +email: String
+  +telefone: String
+  +senhaHash: String
+}
+
+class Avaliacao {
+  +id: Long
+  +dataAvaliacao: LocalDate
+  +idade: Integer
+  +sexo: TipoSexoBiologico
+  +cidade: String
+  +estado: String
+  +etiquetaCiclo: String
+  +peso: Double
+  +altura: Double
+  +envergadura: Double
+  +perimetroCintura: Double
+  +imc: Double
+  +rce: Double
+  +classificacaoImc: TipoClassificacao
+  +classificacaoRce: TipoClassificacao
+  +adaptada: Boolean
+  +tipoDeficiencia: String
+  +detalhesAdaptacao: String
+  +observacoes: String
+}
+
+class TesteRealizado {
+  +id: Long
+  +tipoTeste: TipoTesteFisico
+  +tentativa1: Double
+  +tentativa2: Double
+  +resultadoObtido: Double
+  +tentativaVencedora: Integer
+  +unidadeMedida: String
+}
+
+' Relacionamentos
+Instituicao "1" o-- "0..*" Professor : vincula
+Instituicao "1" o-- "0..*" Aluno : matricula
+Professor "1" o-- "0..*" Aluno : orienta / avalia
+Professor "1" --> "0..*" Avaliacao : aplica
+Aluno "1" *-- "0..*" Avaliacao : historico
+Avaliacao "1" *-- "1..*" TesteRealizado : testes
+
+Instituicao "1" --> "1" Endereco : localizacao
+Professor "1" --> "1" Endereco : endereco
+Aluno "1" --> "1" Endereco : endereco
+
+TesteRealizado ..> TipoTesteFisico
+Avaliacao ..> TipoClassificacao
+Aluno ..> TipoSexoBiologico
+
+@enduml

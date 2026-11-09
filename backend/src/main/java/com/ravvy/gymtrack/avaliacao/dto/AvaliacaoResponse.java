@@ -27,6 +27,12 @@ public record AvaliacaoResponse(
         @NotNull
         LocalDate dataAvaliacao,
 
+        String cidade,
+
+        String estado,
+
+        String etiquetaCiclo,
+
         @NotNull
         @Positive
         Double peso,
@@ -59,6 +65,14 @@ public record AvaliacaoResponse(
 
         @NotBlank
         String nomeProfessor,
+
+        Boolean adaptada,
+
+        String tipoDeficiencia,
+
+        String detalhesAdaptacao,
+
+        String observacoes,
 
         List<ResultadoTesteResponse> testesRealizados
 

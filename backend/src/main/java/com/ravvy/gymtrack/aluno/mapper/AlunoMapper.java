@@ -20,8 +20,13 @@ public interface AlunoMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "avaliacoes", ignore = true)
     @Mapping(source = "request.nome", target = "nome")
+    @Mapping(source = "request.matricula", target = "matricula")
     @Mapping(source = "request.sexo", target = "sexo")
     @Mapping(source = "request.dataNascimento", target = "dataNascimento")
+    @Mapping(source = "request.turma", target = "turma")
+    @Mapping(source = "request.turno", target = "turno")
+    @Mapping(source = "request.observacoes", target = "observacoes")
+    @Mapping(target = "status", constant = "Ativo")
     @Mapping(source = "endereco", target = "endereco")
     @Mapping(source = "professor", target = "professor")
     @Mapping(source = "instituicao", target = "instituicao")
@@ -42,6 +47,7 @@ public interface AlunoMapper {
     @Mapping(source = "telefone.numero", target = "telefone")
     @Mapping(source = "endereco.localizacao", target = "endereco")
     @Mapping(source = "instituicao.nome", target = "instituicaoNome")
+    @Mapping(source = "professor.nome", target = "professorNome")
     AlunoResponse toResponse(Aluno aluno);
 
     @Mapping(source = "request.nome", target = "nome")
@@ -53,6 +59,11 @@ public interface AlunoMapper {
     @Mapping(source = "endereco", target = "endereco")
     /// Atributos que o mapStruct pode ignorar
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "matricula", ignore = true)
+    @Mapping(target = "turma", ignore = true)
+    @Mapping(target = "turno", ignore = true)
+    @Mapping(target = "status", ignore = true)
+    @Mapping(target = "observacoes", ignore = true)
     @Mapping(target = "email", ignore = true)
     @Mapping(target = "avaliacoes", ignore = true)
     @Mapping(target = "cpf", ignore = true)

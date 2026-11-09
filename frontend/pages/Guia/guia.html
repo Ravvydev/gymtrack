@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymTrack - Manual e Guia Oficial PROESP-Br 2021</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="guia.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navegação Global -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon-box">
+            <i class="fa-solid fa-person-running"></i>
+          </div>
+          <div class="brand-title-box">
+            <span class="brand-title">GymTrack</span>
+            <span class="brand-sub">PROESP-Br <span class="badge-ver">2021</span></span>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <div class="nav-section-title">Navegação Principal</div>
+          <ul>
+            <li>
+              <a href="../Dashboard/Dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Alunos/alunos.html">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Alunos</span>
+                <span class="badge-nav" id="nav-count-alunos">0</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Gestao/gestao.html">
+                <i class="fa-solid fa-school-flag"></i>
+                <span>Gestão Escolar</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Avaliacao/avaliacao.html">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>Nova Avaliação</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Historico/historico.html">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Histórico</span>
+                <span class="badge-nav" id="nav-count-avaliacoes">0</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="nav-section-title">Manual Oficial</div>
+          <ul>
+            <li class="active">
+              <a href="guia.html">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>Manual PROESP-Br</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-quote">
+          “A simplicidade é o grau máximo de sofisticação.”
+          <strong>— Leonardo Da Vinci / PROESP-Br</strong>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="../onboarding/index.html?forcar=true">
+          <i class="fa-solid fa-compass"></i> Onboarding
+        </a>
+        <a href="https://www.ufrgs.br/proesp/" target="_blank">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Portal UFRGS PROESP
+        </a>
+        <a href="../login/login.html">
+          <i class="fa-solid fa-right-from-bracket"></i> Sair do Sistema
+        </a>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+      
+      <!-- Cabeçalho -->
+      <header class="top-header">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button class="mobile-toggle" aria-label="Abrir Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="header-title-box">
+            <h1>Manual de Medidas, Testes e Avaliações PROESP-Br</h1>
+            <p>Diretrizes metodológicas, vídeos explicativos, protocolos dos 7 testes e critérios de saúde oficiais (UFRGS / CNPq)</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <a href="../Avaliacao/avaliacao.html" class="btn btn-primary">
+            <i class="fa-solid fa-clipboard-check"></i> Iniciar Avaliação
+          </a>
+          <div class="user-profile">
+            <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="user-info">
+              <span class="name">Prof. Marcos André</span>
+              <span class="role">IFAL Palmeira dos Índios</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Banner Institucional PROESP-Br -->
+      <div class="proesp-banner">
+        <div>
+          <div class="proesp-badge-pill">
+            <i class="fa-solid fa-medal"></i> Projeto Esporte Brasil • 25 Anos • Versão 2021
+          </div>
+          <h2>Observatório Permanente de Crescimento e Desempenho Motor</h2>
+          <p>
+            Desenvolvido para atender à realidade das escolas e escolinhas esportivas brasileiras com o mínimo de materiais sofisticados, resguardando critérios rigorosos de validade, fidedignidade e objetividade científica.
+          </p>
+          <div class="proesp-authors">
+            <span>Coordenação Científica: <strong>Anelise Reis Gaya, Adroaldo Gaya, Augusto Pedretti e Júlio Mello</strong></span>
+            <span>Instituição: <strong>UFRGS / ESEFID / CNPq</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Abas de Navegação do Guia -->
+      <nav class="proesp-tabs-nav" id="guia-tabs">
+        <button class="tab-btn active" data-tab="tab-oquee">
+          <i class="fa-solid fa-circle-info"></i> O que é o PROESP-Br
+        </button>
+        <button class="tab-btn" data-tab="tab-medidas">
+          <i class="fa-solid fa-ruler-combined"></i> Medidas Corporais
+        </button>
+        <button class="tab-btn" data-tab="tab-testes">
+          <i class="fa-solid fa-stopwatch-20"></i> Os 7 Testes Motores
+        </button>
+        <button class="tab-btn" data-tab="tab-normas">
+          <i class="fa-solid fa-table-list"></i> Normas e Zonas de Saúde
+        </button>
+        <button class="tab-btn" data-tab="tab-ordem">
+          <i class="fa-solid fa-calendar-days"></i> Aplicação em 4 Dias
+        </button>
+        <button class="tab-btn" data-tab="tab-inclusao">
+          <i class="fa-solid fa-universal-access"></i> Inclusão & Deficiência
+        </button>
+      </nav>
+
+      <!-- CONTEÚDO DAS ABAS -->
+
+      <!-- ==============================================
+           ABA 1: O QUE É O PROESP-BR
+           ============================================== -->
+      <section class="tab-content active" id="tab-oquee">
+        <div class="card">
+          <div class="card-header-flex">
+            <h2 class="card-title"><i class="fa-solid fa-book-open"></i> 1. O que é o Projeto Esporte Brasil?</h2>
+          </div>
+          <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px;">
+            O <strong>PROESP-Br</strong> é um observatório permanente de indicadores de crescimento e desenvolvimento corporal, motor e do estado nutricional de crianças e jovens entre <strong>6 e 17 anos</strong>. Com o objetivo de auxiliar os professores de Educação Física na avaliação desses indicadores, o PROESP-Br propõe um método cujas medidas e testes podem ser realizados na maioria das escolas e clubes do Brasil.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+            <div style="background: #f8fafc; border: 1px solid var(--border-subtle); padding: 18px; border-radius: var(--radius-sm);">
+              <h4 style="color: var(--proesp-blue); margin-bottom: 8px; font-size: 15px;"><i class="fa-solid fa-layer-group"></i> 1. Bateria Acessível</h4>
+              <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5;">
+                Projetada para exigir apenas fitas métricas, colchonete, cronômetro, cones e bola de 2kg, viabilizando a aplicação em qualquer quadra ou espaço escolar.
+              </p>
+            </div>
+            <div style="background: #f8fafc; border: 1px solid var(--border-subtle); padding: 18px; border-radius: var(--radius-sm);">
+              <h4 style="color: var(--zona-saudavel); margin-bottom: 8px; font-size: 15px;"><i class="fa-solid fa-heart-pulse"></i> 2. Indicadores de Saúde</h4>
+              <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5;">
+                Classifica os alunos entre <strong>Zona Saudável</strong> e <strong>Zona de Risco à Saúde</strong> para prevenção de hipertensão, obesidade, dores lombares e baixa massa óssea.
+              </p>
+            </div>
+            <div style="background: #f8fafc; border: 1px solid var(--border-subtle); padding: 18px; border-radius: var(--radius-sm);">
+              <h4 style="color: var(--proesp-gold); margin-bottom: 8px; font-size: 15px;"><i class="fa-solid fa-trophy"></i> 3. Desempenho Motor</h4>
+              <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5;">
+                Curvas de percentis de desempenho da população infantojuvenil brasileira (Fraco, Razoável, Bom, Muito Bom e Excelência).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================
+           ABA 2: MEDIDAS CORPORAIS (ANTROPOMETRIA)
+           ============================================== -->
+      <section class="tab-content" id="tab-medidas">
+        
+        <!-- Estatura -->
+        <div class="protocol-card">
+          <div class="protocol-top">
+            <div class="protocol-title-box">
+              <div class="protocol-number"><i class="fa-solid fa-arrows-up-down"></i></div>
+              <div>
+                <h3>Medida da Estatura (Altura)</h3>
+                <span>Precisão: centímetros com 1 casa após a vírgula</span>
+              </div>
+            </div>
+            <a href="https://www.youtube.com/watch?v=j-9_DJwJYFk" target="_blank" class="badge badge-video">
+              <i class="fa-brands fa-youtube"></i> Vídeo Oficial UFRGS
+            </a>
+          </div>
+
+          <div class="protocol-desc-grid">
+            <div class="protocol-info-box">
+              <div class="info-row">
+                <strong>Material Necessário:</strong>
+                <p>Estadiômetro ou fita métrica com precisão de até 2 mm fixada na parede.</p>
+              </div>
+              <div class="info-row">
+                <strong>Orientação do Manual:</strong>
+                <p>
+                  Na utilização da fita métrica, aconselha-se prendê-la à parede a 100 cm do solo, estendendo-a de baixo para cima (lembrando de somar 100 cm). Utiliza-se um <strong>esquadro</strong> apoiado na parede sobre a cabeça do aluno, eliminando erros de inclinação. O aluno deve estar descalço, ereto e com olhar no Plano de Frankfurt.
+                </p>
+              </div>
+            </div>
+            <div class="protocol-side-box">
+              <div class="health-callout">
+                <strong>Padrão de Registro:</strong>
+                Anotar em centímetros com 1 casa decimal (Ex: <strong>174,0 cm</strong>).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Massa Corporal -->
+        <div class="protocol-card">
+          <div class="protocol-top">
+            <div class="protocol-title-box">
+              <div class="protocol-number"><i class="fa-solid fa-weight-scale"></i></div>
+              <div>
+                <h3>Medida da Massa Corporal (Peso)</h3>
+                <span>Precisão: quilogramas com 1 casa após a vírgula</span>
+              </div>
+            </div>
+            <a href="https://www.youtube.com/watch?v=8qA14Jb2p5M" target="_blank" class="badge badge-video">
+              <i class="fa-brands fa-youtube"></i> Vídeo Oficial UFRGS
+            </a>
+          </div>
+
+          <div class="protocol-desc-grid">
+            <div class="protocol-info-box">
+              <div class="info-row">
+                <strong>Material Necessário:</strong>
+                <p>Balança portátil calibrada com precisão de até 500 gramas.</p>
+              </div>
+              <div class="info-row">
+                <strong>Orientação do Manual:</strong>
+                <p>
+                  Crianças e adolescentes devem ser aferidos preferencialmente em trajes de educação física e descalços. Devem manter-se em pé no centro da plataforma com cotovelos estendidos e juntos ao corpo.
+                </p>
+              </div>
+            </div>
+            <div class="protocol-side-box">
+              <div class="health-callout">
+                <strong>Padrão de Registro:</strong>
+                Anotar em quilogramas com 1 casa decimal (Ex: <strong>62,5 kg</strong>).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Envergadura -->
+        <div class="protocol-card">
+          <div class="protocol-top">
+            <div class="protocol-title-box">
+              <div class="protocol-number"><i class="fa-solid fa-arrows-left-right"></i></div>
+              <div>
+                <h3>Medida da Envergadura</h3>
+                <span>Precisão: centímetros com 1 casa após a vírgula</span>
+              </div>
+            </div>
+            <a href="https://www.youtube.com/watch?v=-2LMuIIUVVQ" target="_blank" class="badge badge-video">
+              <i class="fa-brands fa-youtube"></i> Vídeo Oficial UFRGS
+            </a>
+          </div>
+
+          <div class="protocol-desc-grid">
+            <div class="protocol-info-box">
+              <div class="info-row">
+                <strong>Material Necessário:</strong>
+                <p>Trena métrica com precisão de 2 mm ou duas fitas métricas unidas.</p>
+              </div>
+              <div class="info-row">
+                <strong>Orientação do Manual:</strong>
+                <p>
+                  Fixada paralelamente ao solo a 120 cm (menores) ou 150 cm (maiores). Aluno em pé de frente para a parede, braços elevados a 90° em cruz, cotovelos estendidos e palmas na parede. Dedo médio esquerdo no ponto zero até a ponta do dedo médio direito.
+                </p>
+              </div>
+            </div>
+            <div class="protocol-side-box">
+              <div class="health-callout">
+                <strong>Padrão de Registro:</strong>
+                Anotar em centímetros com 1 casa decimal (Ex: <strong>178,0 cm</strong>).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Perímetro da Cintura -->
+        <div class="protocol-card">
+          <div class="protocol-top">
+            <div class="protocol-title-box">
+              <div class="protocol-number"><i class="fa-solid fa-circle-dot"></i></div>
+              <div>
+                <h3>Medida do Perímetro da Cintura (PC)</h3>
+                <span>Precisão: centímetros com 1 casa após a vírgula</span>
+              </div>
+            </div>
+            <a href="https://www.youtube.com/watch?v=OkhNPXFhL7g" target="_blank" class="badge badge-video">
+              <i class="fa-brands fa-youtube"></i> Vídeo Oficial UFRGS
+            </a>
+          </div>
+
+          <div class="protocol-desc-grid">
+            <div class="protocol-info-box">
+              <div class="info-row">
+                <strong>Material Necessário:</strong>
+                <p>Fita métrica flexível com resolução de 1 mm.</p>
+              </div>
+              <div class="info-row">
+                <strong>Orientação Anatômica:</strong>
+                <p>
+                  Aferida no ponto médio exato entre a borda inferior da última costela e a borda superior da crista ilíaca, ao final de uma expiração normal sem comprimir a pele.
+                </p>
+              </div>
+            </div>
+            <div class="protocol-side-box">
+              <div class="risk-callout">
+                <strong>Indicador RCE:</strong>
+                Utilizada para a Razão Cintura-Estatura. Valores > 0,50 alertam para gordura visceral e risco cardiovascular.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==============================================
+           ABA 3: OS 7 TESTES FÍSICOS MOTORES
+           ============================================== -->
+      <section class="tab-content" id="tab-testes">
+        <p style="font-size: 13.5px; color: var(--text-secondary); margin-bottom: 20px;">
+          Cada teste motor do PROESP-Br foi padronizado para execução simples. Em todos eles, <strong>realizam-se 2 tentativas</strong> e o sistema prioriza automaticamente o melhor desempenho.
+        </p>
+
+        <!-- 1. Sentar e Alcançar -->
+        <div class="protocol-card">
+          <div class="protocol-top">
+            <div class="protocol-title-box">
+              <div class="protocol-number">1</div>
+              <div>
+                <h3>Teste de Sentar e Alcançar (Flexibilidade)</h3>
+                <span>Sem necessidade do Banco de Wells (Moreira et al., 2009)</span>
+              </div>
+            </div>
+            <a href="https://www.youtube.com/watch?v=cdugHSL6C_o" target="_blank" class="badge badge-video">
+              <i class="fa-brands fa-youtube"></i> Vídeo Tutorial UFRGS
+            </a>
+          </div>
+
+          <div class="protocol-desc-grid">
+            <div class="protocol-info-box">
+              <div class="info-row">
+                <strong>Material:</strong>
+                <p>Fita métrica estendida no solo e fita adesiva de 30 cm perpendicular colocada na marca dos 38 cm.</p>
+              </div>
+              <div class="info-row">
+                <strong>Execução:</strong>
+                <p>
+                  O aluno descalço senta com calcanhares tocando a fita adesiva na marca dos 38 cm, separados por 30 cm. Joelhos estendidos e mãos sobrepostas. Inclina-se lentamente à frente e sustenta a ponta dos dedos na marca mais distante. Realizam-se <strong>duas tentativas</strong>.
+                </p>
+              </div>
+            </div>
+            <div class="protocol-side-box">
+              <div class="health-callout">
+                <strong>Melhor Desempenho:</strong>
+                Maior alcance em centímetros com 1 casa decimal. Proteção contra dor lombar e desvios posturais.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Abdominais em 1 min -->
+        <div class="protocol-card">
+          <div class="protocol-top">
+            <div class="protocol-title-box">
+              <div class="protocol-number">2</div>
+              <div>
+                <h3>Teste de Abdominais em 1 Minuto</h3>
+                <span>Resistência Muscular Localizada (Lemos, 2012)</span>
+              </div>
+            </div>
+            <a href="https://www.youtube.com/watch?v=Y2ppstBWUfg" target="_blank" class="badge badge-video">
+              <i class="fa-brands fa-youtube"></i> Vídeo Tutorial UFRGS
+            </a>
+          </div>
+
+          <div class="protocol-desc-grid">
+            <div class="protocol-info-box">
+              <div class="info-row">
+                <strong>Material:</strong>
+                <p>Colchonete e cronômetro.</p>
+              </div>
+              <div class="info-row">
+                <strong>Execução:</strong>
+                <p>
+                  Decúbito dorsal, joelhos flexionados a 45° e braços cruzados sobre o tórax. Avaliador segura os tornozelos. O aluno flexiona o tronco até tocar cotovelos nas coxas e retorna ao solo. Conta-se o maior número de repetições corretas em 60 segundos.
+                </p>
+              </div>
+            </div>
+            <div class="protocol-side-box">
+              <div class="health-callout">
+                <strong>Melhor Desempenho:</strong>
+                Maior número de repetições completas. Força e sustentação lombar saudável.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Corrida de 6 Minutos -->
+        <div class="protocol-card">
+          <div class="protocol-top">
+            <div class="protocol-title-box">
+              <div class="protocol-number">3</div>
+              <div>
+                <h3>Teste de Corrida / Caminhada de 6 Minutos</h3>
+                <span>Aptidão Cardiorrespiratória e $VO_2$ Máximo (Lorenzi, 2006)</span>
+              </div>
+            </div>
+            <a href="https://www.youtube.com/watch?v=1YxMuyf6cVs" target="_blank" class="badge badge-video">
+              <i class="fa-brands fa-youtube"></i> Vídeo Tutorial UFRGS
+            </a>
+          </div>
+
+          <div class="protocol-desc-grid">
+            <div class="protocol-info-box">
+              <div class="info-row">
+                <strong>Material:</strong>
+                <p>Pista ou quadra com perímetro demarcado, trena, apito e cronômetro.</p>
+              </div>
+              <div class="info-row">
+                <strong>Execução:</strong>
+                <p>
+                  Correr o maior tempo possível em 6 minutos, podendo intercalar com caminhada. Avisar o tempo nos minutos 2, 4 e 5 ("Atenção: falta 1 minuto!"). Ao apito final aos 6 minutos, os alunos param no local exato para anotação da metragem. Anota-se em metros sem casa decimal.
+                </p>
+              </div>
+            </div>
+            <div class="protocol-side-box">
+              <div class="health-callout">
+                <strong>Melhor Desempenho:</strong>
+                Maior distância total percorrida em metros. Prevenção cardiovascular de hipertensão.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Medicine Ball 2kg -->
+        <div class="protocol-card">
+          <div class="protocol-top">
+            <div class="protocol-title-box">
+              <div class="protocol-number">4</div>
+              <div>
+                <h3>Teste de Arremesso de Medicine Ball de 2kg</h3>
+                <span>Potência de Membros Superiores e Saúde Óssea (Mello, 2020)</span>
+              </div>
+            </div>
+            <a href="https://www.youtube.com/watch?v=MiIxu4vovzI" target="_blank" class="badge badge-video">
+              <i class="fa-brands fa-youtube"></i> Vídeo Tutorial UFRGS
+            </a>
+          </div>
+
+          <div class="protocol-desc-grid">
+            <div class="protocol-info-box">
+              <div class="info-row">
+                <strong>Material:</strong>
+                <p>Trena métrica perpendicular à parede e medicine ball de 2 kg (ou saco de areia artesanal de 2kg).</p>
+              </div>
+              <div class="info-row">
+                <strong>Execução:</strong>
+                <p>
+                  Sentado com pernas unidas e estendidas, costas completamente encostadas na parede. Segura a bola junto ao peito com as duas mãos e arremessa o mais longe possível <em>sem desencostar as costas da parede</em>. Ponto de impacto da bola no solo é medido em centímetros. Realizam-se 2 arremessos.
+                </p>
+              </div>
+            </div>
+            <div class="protocol-side-box">
+              <div class="health-callout">
+                <strong>Melhor Desempenho:</strong>
+                Maior distância alcançada em centímetros (1 casa decimal). Indicador de densidade mineral óssea.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Salto Horizontal -->
+        <div class="protocol-card">
+          <div class="protocol-top">
+            <div class="protocol-title-box">
+              <div class="protocol-number">5</div>
+              <div>
+                <h3>Teste de Salto Horizontal</h3>
+                <span>Potência e Força Explosiva de Membros Inferiores / Impulsão</span>
+              </div>
+            </div>
+            <a href="https://www.youtube.com/watch?v=XhYAobKfh9M" target="_blank" class="badge badge-video">
+              <i class="fa-brands fa-youtube"></i> Vídeo Tutorial UFRGS
+            </a>
+          </div>
+
+          <div class="protocol-desc-grid">
+            <div class="protocol-info-box">
+              <div class="info-row">
+                <strong>Material:</strong>
+                <p>Trena métrica fixada ao solo perpendicular à linha de saída.</p>
+              </div>
+              <div class="info-row">
+                <strong>Execução:</strong>
+                <p>
+                  Atrás da linha com pés paralelos e joelhos semiflexionados. Salta para a frente com impulsão máxima, caindo com os dois pés simultaneamente sem desequilíbrio posterior. Mede-se da linha até o calcanhar mais próximo. 2 tentativas.
+                </p>
+              </div>
+            </div>
+            <div class="protocol-side-box">
+              <div class="health-callout">
+                <strong>Melhor Desempenho:</strong>
+                Maior salto em centímetros com 1 casa decimal.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Teste do Quadrado 4x4m -->
+        <div class="protocol-card">
+          <div class="protocol-top">
+            <div class="protocol-title-box">
+              <div class="protocol-number">6</div>
+              <div>
+                <h3>Teste do Quadrado de 4x4 Metros</h3>
+                <span>Agilidade e Mudança Rápida de Direção</span>
+              </div>
+            </div>
+            <a href="https://www.youtube.com/watch?v=UmtKjnxLJGo" target="_blank" class="badge badge-video">
+              <i class="fa-brands fa-youtube"></i> Vídeo Tutorial UFRGS
+            </a>
+          </div>
+
+          <div class="protocol-desc-grid">
+            <div class="protocol-info-box">
+              <div class="info-row">
+                <strong>Material:</strong>
+                <p>Cronômetro, 4 cones ou garrafas PET de 2L com areia numeradas de 1 a 4 formando um quadrado de 4 metros de lado.</p>
+              </div>
+              <div class="info-row">
+                <strong>Circuito de Deslocamento:</strong>
+                <p>
+                  Parte do cone 1 (Saída). Ao sinal, corre em diagonal até o cone 3; contorna e corre até o cone 2; corre em diagonal até o cone 4; corre até a linha de chegada. O cronômetro trava no toque da 4ª garrafa. 2 tentativas.
+                </p>
+              </div>
+            </div>
+            <div class="protocol-side-box">
+              <div class="health-callout">
+                <strong>Melhor Desempenho:</strong>
+                Menor tempo em segundos com 2 casas decimais (Ex: <strong>5,42 s</strong>).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Corrida de 20 Metros -->
+        <div class="protocol-card">
+          <div class="protocol-top">
+            <div class="protocol-title-box">
+              <div class="protocol-number">7</div>
+              <div>
+                <h3>Teste de Corrida de 20 Metros</h3>
+                <span>Velocidade de Deslocamento e Densidade Óssea (Mello, 2020)</span>
+              </div>
+            </div>
+            <a href="https://www.youtube.com/watch?v=G3BoIAaTX-U" target="_blank" class="badge badge-video">
+              <i class="fa-brands fa-youtube"></i> Vídeo Tutorial UFRGS
+            </a>
+          </div>
+
+          <div class="protocol-desc-grid">
+            <div class="protocol-info-box">
+              <div class="info-row">
+                <strong>Material:</strong>
+                <p>Pista com 3 linhas demarcadas no solo: Partida (0m), Cronometragem (20m) e Referência de Chegada (22m).</p>
+              </div>
+              <div class="info-row">
+                <strong>Execução e Linha de Referência:</strong>
+                <p>
+                  A terceira linha a 2m da cronometragem serve para que o aluno não desacelere antes da marca dos 20 metros. O cronômetro inicia no primeiro toque do pé no solo além da linha de saída e encerra ao cruzar a linha dos 20m. 2 tentativas.
+                </p>
+              </div>
+            </div>
+            <div class="protocol-side-box">
+              <div class="health-callout">
+                <strong>Melhor Desempenho:</strong>
+                Menor tempo em segundos com 2 casas decimais (Ex: <strong>3,28 s</strong>).
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==============================================
+           ABA 4: NORMAS E ZONAS DE SAÚDE
+           ============================================== -->
+      <section class="tab-content" id="tab-normas">
+        <div class="card">
+          <div class="card-header-flex">
+            <h2 class="card-title"><i class="fa-solid fa-table"></i> Pontos de Corte Oficiais PROESP-Br</h2>
+          </div>
+          <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;">
+            A avaliação estratificada por idade e sexo categoriza os alunos em <strong>Zona Saudável</strong> e <strong>Zona de Risco à Saúde</strong>. Atenção: estar na zona de risco não significa doença instalada, mas sim chance aumentada de desenvolver fatores de risco cardiovasculares, posturais ou ósseos.
+          </p>
+
+          <h3 style="font-size: 15px; margin: 20px 0 10px 0; color: var(--proesp-blue);">Valores Críticos de IMC e Corrida de 6 Minutos para Saúde</h3>
+          <table class="proesp-table">
+            <thead>
+              <tr>
+                <th rowspan="2">Idade</th>
+                <th colspan="2" class="th-rapazes">IMC Crítico (kg/m²) - Acima = Risco</th>
+                <th colspan="2" class="th-mocas">Corrida 6 min (m) - Abaixo = Risco</th>
+              </tr>
+              <tr>
+                <th class="th-rapazes">Rapazes</th>
+                <th class="th-mocas">Moças</th>
+                <th class="th-rapazes">Rapazes</th>
+                <th class="th-mocas">Moças</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>6 anos</td><td>17,7</td><td>17,0</td><td>675 m</td><td>630 m</td></tr>
+              <tr><td>7 anos</td><td>17,8</td><td>17,1</td><td>730 m</td><td>683 m</td></tr>
+              <tr><td>8 anos</td><td>19,2</td><td>18,2</td><td>768 m</td><td>715 m</td></tr>
+              <tr><td>9 anos</td><td>19,3</td><td>19,1</td><td>820 m</td><td>745 m</td></tr>
+              <tr><td>10 anos</td><td>20,7</td><td>20,9</td><td>856 m</td><td>790 m</td></tr>
+              <tr><td>11 anos</td><td>22,1</td><td>22,3</td><td>930 m</td><td>840 m</td></tr>
+              <tr><td>12 anos</td><td>22,2</td><td>22,6</td><td>966 m</td><td>900 m</td></tr>
+              <tr><td>13 anos</td><td>22,0</td><td>22,0</td><td>995 m</td><td>940 m</td></tr>
+              <tr><td>14 anos</td><td>22,2</td><td>22,0</td><td>1060 m</td><td>985 m</td></tr>
+              <tr><td>15 anos</td><td>23,0</td><td>22,4</td><td>1130 m</td><td>1005 m</td></tr>
+              <tr><td>16 anos</td><td>24,0</td><td>24,0</td><td>1190 m</td><td>1070 m</td></tr>
+              <tr><td>17 anos</td><td>25,4</td><td>24,0</td><td>1190 m</td><td>1110 m</td></tr>
+            </tbody>
+          </table>
+
+          <div style="background: #f8fafc; border: 1px solid var(--border-subtle); padding: 16px; border-radius: var(--radius-sm); margin-top: 20px;">
+            <strong style="color: var(--proesp-blue);"><i class="fa-solid fa-circle-check"></i> Razão Cintura-Estatura (RCE):</strong>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">
+              Ponto de corte universal: <strong>0,50</strong> para qualquer idade ou sexo. Valores <strong>&le; 0,50</strong> indicam <strong>Zona Saudável</strong>. Valores acima de 0,51 alertam para <strong>Zona de Risco</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================
+           ABA 5: APLICAÇÃO EM 4 DIAS
+           ============================================== -->
+      <section class="tab-content" id="tab-ordem">
+        <div class="card">
+          <div class="card-header-flex">
+            <h2 class="card-title"><i class="fa-solid fa-calendar-check"></i> Sugestão Oficial de Aplicação em 4 Aulas</h2>
+          </div>
+          <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;">
+            Para que o professor não gaste muito tempo da aula e para evitar que os estudantes fiquem excessivamente fadigados, o manual do PROESP-Br sugere dividir os testes ao longo de <strong>quatro aulas/treinos</strong>:
+          </p>
+
+          <div class="timeline-grid">
+            <div class="day-card">
+              <div class="day-badge">Aula 1 / Dia 1</div>
+              <h4>Antropometria & Flexibilidade</h4>
+              <ul>
+                <li><i class="fa-solid fa-check"></i> Massa Corporal (Peso)</li>
+                <li><i class="fa-solid fa-check"></i> Estatura (Altura)</li>
+                <li><i class="fa-solid fa-check"></i> Envergadura</li>
+                <li><i class="fa-solid fa-check"></i> Perímetro da Cintura</li>
+                <li><i class="fa-solid fa-check"></i> Teste de Sentar e Alcançar</li>
+              </ul>
+            </div>
+
+            <div class="day-card" style="border-top-color: #059669;">
+              <div class="day-badge" style="color: #059669;">Aula 2 / Dia 2</div>
+              <h4>Resistência Muscular e Cardiorrespiratória</h4>
+              <ul>
+                <li><i class="fa-solid fa-check"></i> Abdominais em 1 Minuto</li>
+                <li><i class="fa-solid fa-check"></i> Corrida / Caminhada de 6 Minutos</li>
+              </ul>
+            </div>
+
+            <div class="day-card" style="border-top-color: #f59e0b;">
+              <div class="day-badge" style="color: #f59e0b;">Aula 3 / Dia 3</div>
+              <h4>Potência Inferior & Velocidade</h4>
+              <ul>
+                <li><i class="fa-solid fa-check"></i> Salto Horizontal</li>
+                <li><i class="fa-solid fa-check"></i> Corrida de 20 Metros</li>
+              </ul>
+            </div>
+
+            <div class="day-card" style="border-top-color: #8b5cf6;">
+              <div class="day-badge" style="color: #8b5cf6;">Aula 4 / Dia 4</div>
+              <h4>Potência Superior & Agilidade</h4>
+              <ul>
+                <li><i class="fa-solid fa-check"></i> Arremesso de Medicine Ball 2kg</li>
+                <li><i class="fa-solid fa-check"></i> Teste do Quadrado 4x4 Metros</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================
+           ABA 6: INCLUSÃO & ADAPTAÇÕES
+           ============================================== -->
+      <section class="tab-content" id="tab-inclusao">
+        <div class="card">
+          <div class="card-header-flex">
+            <h2 class="card-title"><i class="fa-solid fa-universal-access"></i> Adaptações para Crianças com Deficiência</h2>
+          </div>
+          <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px;">
+            O PROESP-Br possui normas científicas publicadas para inclusão de estudantes com <strong>Síndrome de Down</strong> e <strong>Deficiência Visual</strong>, assegurando que todas as crianças participem com dignidade e segurança.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px;">
+            <div style="background: #f8fafc; border: 1px solid var(--border-subtle); padding: 20px; border-radius: var(--radius-sm);">
+              <h4 style="font-size: 15px; color: var(--proesp-blue); margin-bottom: 8px;"><i class="fa-solid fa-eye-slash"></i> Deficiência Visual (Diehl, 2013)</h4>
+              <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px;">
+                Bateria de Aptidão Física para Crianças e Jovens com Deficiência Visual (BAF-DV). Utilização de guias sonoros, marcações táteis e auxílio direcionado para corridas e arremessos.
+              </p>
+              <a href="https://lume.ufrgs.br/handle/10183/87568" target="_blank" class="btn btn-sm btn-outline-primary">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Acessar Estudo UFRGS
+              </a>
+            </div>
+
+            <div style="background: #f8fafc; border: 1px solid var(--border-subtle); padding: 20px; border-radius: var(--radius-sm);">
+              <h4 style="font-size: 15px; color: var(--proesp-blue); margin-bottom: 8px;"><i class="fa-solid fa-heart"></i> Síndrome de Down (Marques, 2008)</h4>
+              <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px;">
+                Normas e perfil de aptidão física para pessoas com síndrome de Down, considerando características de tônus muscular, amplitude articular e incentivo lúdico na execução motora.
+              </p>
+              <a href="https://lume.ufrgs.br/handle/10183/15289" target="_blank" class="btn btn-sm btn-outline-primary">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Acessar Estudo UFRGS
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Barra Inferior de Navegação Mobile (Bottom Nav) -->
+  <nav class="mobile-bottom-nav">
+    <a href="../Dashboard/Dashboard.html" class="bottom-nav-item">
+      <i class="fa-solid fa-house"></i>
+      <span>Início</span>
+    </a>
+    <a href="../Alunos/alunos.html" class="bottom-nav-item">
+      <i class="fa-solid fa-user-graduate"></i>
+      <span>Alunos</span>
+    </a>
+    <a href="../Avaliacao/avaliacao.html" class="bottom-nav-item">
+      <i class="fa-solid fa-clipboard-check"></i>
+      <span>Avaliar</span>
+    </a>
+    <a href="../Historico/historico.html" class="bottom-nav-item">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <span>Histórico</span>
+    </a>
+    <a href="guia.html" class="bottom-nav-item active">
+      <i class="fa-solid fa-book-bookmark"></i>
+      <span>Manual</span>
+    </a>
+  </nav>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/nav.js"></script>
+  <script>
+    // Gerenciamento de abas
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+        btn.classList.add('active');
+        const tabId = btn.getAttribute('data-tab');
+        const targetContent = document.getElementById(tabId);
+        if (targetContent) targetContent.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymTrack - Perfil do Aluno</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="perfil.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navegação Global (Desktop) -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon-box">
+            <i class="fa-solid fa-person-running"></i>
+          </div>
+          <div class="brand-title-box">
+            <span class="brand-title">GymTrack</span>
+            <span class="brand-sub">PROESP-Br <span class="badge-ver">2021</span></span>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <div class="nav-section-title">Navegação Principal</div>
+          <ul>
+            <li>
+              <a href="../Dashboard/Dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li class="active">
+              <a href="alunos.html">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Alunos</span>
+                <span class="badge-nav" id="nav-count-alunos">0</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Gestao/gestao.html">
+                <i class="fa-solid fa-school-flag"></i>
+                <span>Gestão Escolar</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Avaliacao/avaliacao.html">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>Nova Avaliação</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Historico/historico.html">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Histórico</span>
+                <span class="badge-nav" id="nav-count-avaliacoes">0</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="nav-section-title">Manual Oficial</div>
+          <ul>
+            <li>
+              <a href="../Guia/guia.html">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>Manual PROESP-Br</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-quote">
+          “A simplicidade é o grau máximo de sofisticação.”
+          <strong>— Leonardo Da Vinci / PROESP-Br</strong>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="../onboarding/index.html?forcar=true"><i class="fa-solid fa-compass"></i> Onboarding</a>
+        <a href="../Guia/guia.html"><i class="fa-solid fa-circle-question"></i> Central de Ajuda</a>
+        <a href="../login/login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+      
+      <!-- Barra Superior com Voltar -->
+      <div class="profile-top-bar">
+        <a href="alunos.html" class="back-link">
+          <i class="fa-solid fa-arrow-left"></i> Voltar para Lista de Alunos
+        </a>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-sm btn-outline" id="btn-exportar-perfil-csv" title="Exportar histórico do aluno para planilha Excel/Calc (RF25)">
+            <i class="fa-solid fa-file-excel" style="color: #107c41;"></i> Exportar (Excel/ODS)
+          </button>
+          <a href="#" class="btn btn-sm btn-primary" id="btn-avaliar-direto">
+            <i class="fa-solid fa-plus"></i> Nova Avaliação deste Aluno
+          </a>
+        </div>
+      </div>
+
+      <!-- Card de Identidade do Aluno -->
+      <section class="profile-hero-card">
+        <div class="profile-identity">
+          <div class="profile-avatar-large" id="p-avatar">AL</div>
+          <div class="profile-names">
+            <h2 id="p-nome">Carregando estudante...</h2>
+            <div class="profile-chips">
+              <span class="profile-chip" id="p-matricula"><i class="fa-solid fa-id-card"></i> Matrícula: -</span>
+              <span class="profile-chip" id="p-idade-sexo"><i class="fa-solid fa-user"></i> -</span>
+              <span class="profile-chip" id="p-turma"><i class="fa-solid fa-school"></i> -</span>
+              <span class="profile-chip" id="p-professor"><i class="fa-solid fa-chalkboard-user"></i> Prof: -</span>
+              <span class="badge badge-saudavel" id="p-status">Ativo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-actions">
+          <button class="btn btn-outline" id="btn-editar-aluno-perfil">
+            <i class="fa-solid fa-pen-to-square"></i> Editar Dados
+          </button>
+        </div>
+      </section>
+
+      <!-- Abas de Navegação do Perfil -->
+      <div class="profile-tabs">
+        <button class="profile-tab-btn active" data-tab="tab-avaliacoes">
+          <i class="fa-solid fa-clipboard-list"></i> Avaliações Realizadas (<span id="count-p-avaliacoes">0</span>)
+        </button>
+        <button class="profile-tab-btn" data-tab="tab-comparar">
+          <i class="fa-solid fa-code-compare"></i> Comparar & Evolução Físico-Motora
+        </button>
+      </div>
+
+      <!-- ==============================================
+           ABA 1: AVALIAÇÕES REALIZADAS DO ALUNO
+           ============================================== -->
+      <div class="profile-tab-pane active" id="tab-avaliacoes" style="margin-top: 20px;">
+        <div id="lista-avaliacoes-aluno-container">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <div id="empty-avaliacoes-aluno" class="card" style="display: none; text-align: center; padding: 40px 20px;">
+          <i class="fa-solid fa-clipboard-question" style="font-size: 40px; color: #cbd5e1; margin-bottom: 12px;"></i>
+          <h4 style="font-size: 16px; font-weight: 700;">Nenhuma avaliação realizada ainda</h4>
+          <p style="font-size: 13px; color: var(--text-muted); margin: 6px auto 18px auto; max-width: 420px;">
+            Este estudante ainda não possui avaliações físicas registradas. Inicie a primeira avaliação para acompanhar suas marcas.
+          </p>
+          <a href="#" class="btn btn-primary btn-sm" id="btn-empty-avaliar">
+            <i class="fa-solid fa-plus"></i> Realizar Primeira Avaliação
+          </a>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           ABA 2: COMPARAR E EVOLUÇÃO DESTE ALUNO
+           ============================================== -->
+      <div class="profile-tab-pane" id="tab-comparar" style="margin-top: 20px;">
+        
+        <!-- Seletores de Avaliação para Comparar -->
+        <div class="compare-selector-box">
+          <div>
+            <strong style="font-size: 14px; color: var(--text-primary); display: block;">Selecione duas avaliações para comparar:</strong>
+            <span style="font-size: 12px; color: var(--text-muted);">Veja a evolução em cada capacidade motora e o ganho antropométrico</span>
+          </div>
+
+          <div class="compare-dropdowns">
+            <select class="form-control" id="perfil-select-av1" style="width: auto; min-width: 200px; font-weight: 700;">
+              <!-- Opções via JS -->
+            </select>
+            <span class="vs-badge">VS</span>
+            <select class="form-control" id="perfil-select-av2" style="width: auto; min-width: 200px; font-weight: 700;">
+              <!-- Opções via JS -->
+            </select>
+          </div>
+        </div>
+
+        <div id="perfil-comparativo-conteudo">
+          <!-- Conteúdo Comparativo via JS -->
+        </div>
+
+        <div id="perfil-comparativo-insuficiente" class="card" style="display: none; text-align: center; padding: 40px 20px;">
+          <i class="fa-solid fa-timeline" style="font-size: 40px; color: #f59e0b; margin-bottom: 12px;"></i>
+          <h4 style="font-size: 16px; font-weight: 800;">Avaliações insuficientes para comparação</h4>
+          <p style="font-size: 13px; color: var(--text-muted); margin: 6px auto 18px auto; max-width: 440px;">
+            O aluno precisa de pelo menos <strong>duas avaliações</strong> em datas diferentes para que o sistema de comparação e evolução seja gerado.
+          </p>
+          <a href="#" class="btn btn-primary btn-sm" id="btn-perfil-avaliar-segunda">
+            <i class="fa-solid fa-plus"></i> Realizar Nova Avaliação
+          </a>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Barra Inferior de Navegação Mobile (Bottom Nav) -->
+  <nav class="mobile-bottom-nav">
+    <a href="../Dashboard/Dashboard.html" class="bottom-nav-item">
+      <i class="fa-solid fa-house"></i>
+      <span>Início</span>
+    </a>
+    <a href="alunos.html" class="bottom-nav-item active">
+      <i class="fa-solid fa-user-graduate"></i>
+      <span>Alunos</span>
+    </a>
+    <a href="../Avaliacao/avaliacao.html" class="bottom-nav-item">
+      <i class="fa-solid fa-clipboard-check"></i>
+      <span>Avaliar</span>
+    </a>
+    <a href="../Historico/historico.html" class="bottom-nav-item">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <span>Histórico</span>
+    </a>
+    <a href="../Guia/guia.html" class="bottom-nav-item">
+      <i class="fa-solid fa-book-bookmark"></i>
+      <span>Manual</span>
+    </a>
+  </nav>
+
+  <!-- Modal Detalhes Individual -->
+  <div class="modal-overlay" id="modal-perfil-detalhes">
+    <div class="modal-content" style="max-width: 800px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-award"></i> Ficha da Avaliação</h3>
+        <button class="modal-close" id="btn-fechar-perfil-modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-perfil-detalhes-body">
+        <!-- Renderizado via JS -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btn-fechar-perfil-modal-footer">Fechar</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">
+          <i class="fa-solid fa-print"></i> Imprimir Ficha
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/nav.js"></script>
+  <script src="perfil.js"></script>
+</body>
+</html>

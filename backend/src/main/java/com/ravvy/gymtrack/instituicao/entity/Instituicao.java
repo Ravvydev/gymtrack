@@ -22,8 +22,14 @@ public class Instituicao {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(length = 50, nullable = false)
+    @Column(length = 100, nullable = false)
     private String nome;
+
+    @Column(name = "rede", length = 50)
+    private String rede;
+
+    @Column(name = "responsavel", length = 100)
+    private String responsavel;
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "endereco_id")

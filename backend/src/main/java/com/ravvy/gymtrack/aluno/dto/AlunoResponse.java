@@ -8,11 +8,17 @@ import java.time.LocalDate;
 public record AlunoResponse(
         @NotBlank Long id,
         @NotBlank String nome,
+        String matricula,
         @NotBlank LocalDate dataNascimento,
         @NotBlank TipoSexoBiologico sexo,
+        String turma,
+        String turno,
+        String status,
+        String observacoes,
         @NotBlank String email,
         @NotBlank String telefone,
         @NotBlank String endereco,
-        @NotBlank String instituicaoNome
+        @NotBlank String instituicaoNome,
+        String professorNome
 ) {
 }

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymTrack - Histórico e Relatório Comparativo de Evolução PROESP-Br</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="historico.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navegação Global -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon-box">
+            <i class="fa-solid fa-person-running"></i>
+          </div>
+          <div class="brand-title-box">
+            <span class="brand-title">GymTrack</span>
+            <span class="brand-sub">PROESP-Br <span class="badge-ver">2021</span></span>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <div class="nav-section-title">Navegação Principal</div>
+          <ul>
+            <li>
+              <a href="../Dashboard/Dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Alunos/alunos.html">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Alunos</span>
+                <span class="badge-nav" id="nav-count-alunos">0</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Gestao/gestao.html">
+                <i class="fa-solid fa-school-flag"></i>
+                <span>Gestão Escolar</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Avaliacao/avaliacao.html">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>Nova Avaliação</span>
+              </a>
+            </li>
+            <li class="active">
+              <a href="historico.html">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Histórico & Evolução</span>
+                <span class="badge-nav" id="nav-count-avaliacoes">0</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="nav-section-title">Manual Oficial</div>
+          <ul>
+            <li>
+              <a href="../Guia/guia.html">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>Manual PROESP-Br</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-quote">
+          “A simplicidade é o grau máximo de sofisticação.”
+          <strong>— Leonardo Da Vinci / PROESP-Br</strong>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="../onboarding/index.html?forcar=true"><i class="fa-solid fa-compass"></i> Onboarding</a>
+        <a href="../Guia/guia.html"><i class="fa-solid fa-circle-question"></i> Central de Ajuda</a>
+        <a href="../login/login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+      
+      <!-- Cabeçalho -->
+      <header class="top-header">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button class="mobile-toggle" aria-label="Abrir Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="header-title-box">
+            <h1>Relatórios de Avaliação e Evolução Longitudinal</h1>
+            <p>Consulte avaliações individuais ou compare o progresso motor entre diferentes datas/ciclos escolares</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn btn-outline" id="btn-exportar-historico-btn" title="Exportar todas as avaliações para Excel/Calc (RF25)">
+            <i class="fa-solid fa-file-excel" style="color: #107c41;"></i> Exportar (Excel/ODS)
+          </button>
+          <a href="../Avaliacao/avaliacao.html" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Nova Avaliação
+          </a>
+          <div class="user-profile">
+            <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="user-info">
+              <span class="name">Prof. Marcos André</span>
+              <span class="role">IFAL Palmeira dos Índios</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Abas de Navegação do Histórico -->
+      <div class="historico-nav-tabs">
+        <button class="historico-tab-btn active" id="btn-tab-todas">
+          <i class="fa-solid fa-list-check"></i> Todas as Avaliações
+        </button>
+        <button class="historico-tab-btn" id="btn-tab-evolucao">
+          <i class="fa-solid fa-chart-line"></i> Comparativo & Evolução do Aluno
+        </button>
+      </div>
+
+      <!-- ==============================================
+           SEÇÃO 1: LISTA DE TODAS AS AVALIAÇÕES
+           ============================================== -->
+      <div id="secao-todas-avaliacoes">
+        <!-- Barra de Filtro (RF09 - Filtro por Aluno, Turma e Período) -->
+        <section class="card" style="padding: 16px 20px; margin-bottom: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;">
+            <div style="position: relative; flex: 1; min-width: 260px;">
+              <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-light); font-size: 14px;"></i>
+              <input type="text" id="busca-historico" class="form-control" style="padding-left: 38px;" placeholder="Buscar por aluno, cidade ou avaliador...">
+            </div>
+
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <select class="form-control" id="filtro-turma-historico" style="width: 170px; font-weight: 700;">
+                <option value="todas">Todas as Turmas</option>
+              </select>
+
+              <select class="form-control" id="filtro-aluno-historico" style="width: 210px; font-weight: 700;">
+                <option value="todos">Todos os estudantes</option>
+              </select>
+
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <label style="font-size: 11px; font-weight: 700; color: var(--text-muted);">De:</label>
+                <input type="date" id="filtro-data-inicio" class="form-control" style="width: 135px; padding: 7px 10px; font-size: 12px;">
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <label style="font-size: 11px; font-weight: 700; color: var(--text-muted);">Até:</label>
+                <input type="date" id="filtro-data-fim" class="form-control" style="width: 135px; padding: 7px 10px; font-size: 12px;">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Lista de Avaliações -->
+        <section class="card">
+          <div class="card-header-flex">
+            <div>
+              <h2 class="card-title"><i class="fa-solid fa-file-waveform"></i> Fichas Arquivadas</h2>
+              <p class="card-subtitle" id="total-historico-label">Carregando avaliações...</p>
+            </div>
+          </div>
+
+          <div id="lista-avaliacoes-container">
+            <!-- Renderizado via JS -->
+          </div>
+
+          <div id="historico-empty" style="text-align: center; padding: 50px 20px; display: none;">
+            <i class="fa-solid fa-clipboard-question" style="font-size: 48px; color: #cbd5e1; margin-bottom: 16px;"></i>
+            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 6px;">Nenhuma avaliação encontrada</h4>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">Ainda não há avaliações registradas ou o filtro não retornou resultados.</p>
+            <a href="../Avaliacao/avaliacao.html" class="btn btn-primary btn-sm">
+              <i class="fa-solid fa-plus"></i> Realizar Avaliação
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==============================================
+           SEÇÃO 2: COMPARATIVO E EVOLUÇÃO LONGITUDINAL
+           ============================================== -->
+      <div id="secao-comparativo-evolucao" style="display: none;">
+        
+        <!-- Header da Evolução -->
+        <div class="evolution-header-box">
+          <div class="evolution-header-title">
+            <span class="badge" style="background: rgba(255,255,255,0.2); color: #fbbf24; margin-bottom: 8px;">
+              <i class="fa-solid fa-arrow-trend-up"></i> Análise Longitudinal PROESP-Br
+            </span>
+            <h3>Painel Comparativo de Evolução Físico-Motora</h3>
+            <p>Selecione um estudante e compare duas avaliações para verificar o ganho em capacidades físicas e crescimento antropométrico.</p>
+          </div>
+          <button class="btn btn-outline" id="btn-imprimir-comparativo" style="background: #ffffff; color: var(--proesp-blue);">
+            <i class="fa-solid fa-print"></i> Imprimir Dossiê de Evolução
+          </button>
+        </div>
+
+        <!-- Seletores de Aluno e Avaliações -->
+        <div class="compare-selectors-grid">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="select-aluno-evolucao">
+              <i class="fa-solid fa-user-graduate"></i> Estudante para Comparação:
+            </label>
+            <select class="form-control" id="select-aluno-evolucao" style="font-weight: 700;">
+              <option value="">Carregando alunos...</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="select-aval-1">
+              <i class="fa-regular fa-calendar"></i> 1ª Avaliação (Base / Anterior):
+            </label>
+            <select class="form-control" id="select-aval-1" style="font-weight: 600;">
+              <!-- Preenchido via JS -->
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="select-aval-2">
+              <i class="fa-solid fa-calendar-check"></i> 2ª Avaliação (Recente / Final):
+            </label>
+            <select class="form-control" id="select-aval-2" style="font-weight: 600;">
+              <!-- Preenchido via JS -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Conteúdo do Comparativo (Carregado Dinamicamente) -->
+        <div id="evolution-results-container">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <!-- Aviso quando aluno só tem 1 avaliação -->
+        <div id="evolution-single-warning" class="card" style="display: none; text-align: center; padding: 40px 20px;">
+          <i class="fa-solid fa-timeline" style="font-size: 44px; color: #f59e0b; margin-bottom: 14px;"></i>
+          <h3 style="font-size: 17px; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;">
+            Este estudante possui apenas 1 avaliação registrada
+          </h3>
+          <p style="font-size: 13.5px; color: var(--text-muted); max-width: 520px; margin: 0 auto 20px auto;">
+            Para visualizar a comparação e a evolução motora, o aluno precisa ser avaliado pelo menos duas vezes (ex: início e final do período letivo).
+          </p>
+          <a href="../Avaliacao/avaliacao.html" class="btn btn-primary" id="btn-nova-aval-mesmo-aluno">
+            <i class="fa-solid fa-clipboard-check"></i> Realizar Segunda Avaliação deste Aluno
+          </a>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Barra Inferior de Navegação Mobile (Bottom Nav) -->
+  <nav class="mobile-bottom-nav">
+    <a href="../Dashboard/Dashboard.html" class="bottom-nav-item">
+      <i class="fa-solid fa-house"></i>
+      <span>Início</span>
+    </a>
+    <a href="../Alunos/alunos.html" class="bottom-nav-item">
+      <i class="fa-solid fa-user-graduate"></i>
+      <span>Alunos</span>
+    </a>
+    <a href="../Avaliacao/avaliacao.html" class="bottom-nav-item">
+      <i class="fa-solid fa-clipboard-check"></i>
+      <span>Avaliar</span>
+    </a>
+    <a href="historico.html" class="bottom-nav-item active">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <span>Histórico</span>
+    </a>
+    <a href="../Guia/guia.html" class="bottom-nav-item">
+      <i class="fa-solid fa-book-bookmark"></i>
+      <span>Manual</span>
+    </a>
+  </nav>
+
+  <!-- Modal Ficha Individual Completa -->
+  <div class="modal-overlay" id="modal-detalhes-avaliacao">
+    <div class="modal-content" style="max-width: 820px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-award"></i> Relatório Individual PROESP-Br</h3>
+        <button class="modal-close" id="btn-fechar-detalhes">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-detalhes-body">
+        <!-- Preenchido via JavaScript -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btn-fechar-detalhes-footer">Fechar</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">
+          <i class="fa-solid fa-print"></i> Imprimir Ficha
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/nav.js"></script>
+  <script src="historico.js"></script>
+</body>
+</html>

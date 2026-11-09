@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymTrack - Cadastro de Alunos PROESP-Br</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="alunos.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navegação Global -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon-box">
+            <i class="fa-solid fa-person-running"></i>
+          </div>
+          <div class="brand-title-box">
+            <span class="brand-title">GymTrack</span>
+            <span class="brand-sub">PROESP-Br <span class="badge-ver">2021</span></span>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <div class="nav-section-title">Navegação Principal</div>
+          <ul>
+            <li>
+              <a href="../Dashboard/Dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li class="active">
+              <a href="alunos.html">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Alunos</span>
+                <span class="badge-nav" id="nav-count-alunos">0</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Gestao/gestao.html">
+                <i class="fa-solid fa-school-flag"></i>
+                <span>Gestão Escolar</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Avaliacao/avaliacao.html">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>Nova Avaliação</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Historico/historico.html">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Histórico</span>
+                <span class="badge-nav" id="nav-count-avaliacoes">0</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="nav-section-title">Manual Oficial</div>
+          <ul>
+            <li>
+              <a href="../Guia/guia.html">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>Manual PROESP-Br</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-quote">
+          “A simplicidade é o grau máximo de sofisticação.”
+          <strong>— Leonardo Da Vinci / PROESP-Br</strong>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="../onboarding/index.html?forcar=true"><i class="fa-solid fa-compass"></i> Onboarding</a>
+        <a href="../Guia/guia.html"><i class="fa-solid fa-circle-question"></i> Central de Ajuda</a>
+        <a href="../login/login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+      
+      <!-- Cabeçalho -->
+      <header class="top-header">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button class="mobile-toggle" aria-label="Abrir Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="header-title-box">
+            <h1>Cadastro e Gestão de Alunos</h1>
+            <p>Cadastre os estudantes com idade e sexo para estratificação automática nos critérios de saúde PROESP-Br</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn btn-outline" id="btn-exportar-alunos-btn" title="Exportar dados de alunos para Excel/Calc (RF25)">
+            <i class="fa-solid fa-file-excel" style="color: #107c41;"></i> Exportar (Excel/ODS)
+          </button>
+          <button class="btn btn-primary" id="btn-abrir-modal-aluno">
+            <i class="fa-solid fa-user-plus"></i> Novo Estudante
+          </button>
+          <div class="user-profile">
+            <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="user-info">
+              <span class="name">Prof. Marcos André</span>
+              <span class="role">IFAL Palmeira dos Índios</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Barra de Ferramentas / Busca e Filtros -->
+      <section class="card" style="padding: 16px 20px;">
+        <div class="alunos-toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="input-busca-aluno" placeholder="Buscar por nome, matrícula ou turma...">
+          </div>
+
+          <div class="filter-group">
+            <select class="form-control" id="select-filtro-status" style="width: 160px; padding: 8px 12px; font-weight: 600;">
+              <option value="todos">Todos os status</option>
+              <option value="Ativo">Apenas Ativos</option>
+              <option value="Pendente">Pendentes</option>
+            </select>
+            <select class="form-control" id="select-filtro-turma" style="width: 180px; padding: 8px 12px; font-weight: 600;">
+              <option value="todas">Todas as Turmas</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabela de Alunos -->
+      <section class="card">
+        <div class="card-header-flex">
+          <div>
+            <h2 class="card-title"><i class="fa-solid fa-users"></i> Estudantes Registrados</h2>
+            <p class="card-subtitle" id="total-alunos-label">Carregando lista...</p>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table-custom">
+            <thead>
+              <tr>
+                <th>Estudante</th>
+                <th>Matrícula</th>
+                <th>Instituição & Docente</th>
+                <th>Turma & Turno</th>
+                <th>Idade / Sexo</th>
+                <th>Avaliações</th>
+                <th>Status</th>
+                <th style="text-align: right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-alunos-body">
+              <!-- Renderizado via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="alunos-empty" class="empty-state" style="display: none;">
+          <i class="fa-solid fa-user-slash"></i>
+          <h4>Nenhum aluno encontrado</h4>
+          <p>Não encontramos nenhum estudante cadastrado com esses termos de busca.</p>
+          <button class="btn btn-primary btn-sm" id="btn-empty-novo-aluno">
+            <i class="fa-solid fa-plus"></i> Cadastrar Primeiro Aluno
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Modal de Cadastro / Edição de Aluno -->
+  <div class="modal-overlay" id="modal-aluno">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-aluno-titulo"><i class="fa-solid fa-user-plus"></i> Novo Aluno</h3>
+        <button class="modal-close" id="btn-fechar-modal">&times;</button>
+      </div>
+      <form id="form-aluno">
+        <input type="hidden" id="aluno-id" value="">
+        <div class="modal-body">
+          
+          <div class="form-group">
+            <label class="form-label" for="aluno-nome">Nome Completo do Estudante <span class="required">*</span></label>
+            <input type="text" class="form-control" id="aluno-nome" placeholder="Ex: Lucas Silva Oliveira" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="aluno-cpf">CPF do Estudante <span class="required">*</span></label>
+              <input type="text" class="form-control" id="aluno-cpf" placeholder="000.000.000-00" required maxlength="14">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="aluno-matricula">Matrícula Escolar <span class="required">*</span></label>
+              <input type="text" class="form-control" id="aluno-matricula" placeholder="Ex: 2026-001" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="aluno-data-nascimento">Data de Nascimento <span class="required">*</span></label>
+              <input type="date" class="form-control" id="aluno-data-nascimento" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="aluno-sexo">Sexo (Critério PROESP) <span class="required">*</span></label>
+              <select class="form-control" id="aluno-sexo" required style="font-weight: 700;">
+                <option value="M">Masculino (Rapazes)</option>
+                <option value="F">Feminino (Moças)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" style="grid-column: span 2;">
+              <label class="form-label" for="aluno-instituicao">
+                Escola / Instituição de Ensino <span class="required">*</span>
+              </label>
+              <div style="display: flex; gap: 8px;">
+                <select class="form-control" id="aluno-instituicao" required style="font-weight: 600;">
+                  <option value="">Selecione uma instituição cadastrada...</option>
+                </select>
+                <a href="../Gestao/gestao.html" class="btn btn-outline" target="_blank" title="Gerenciar Escolas / Instituições" style="white-space: nowrap; padding: 8px 12px; font-size: 13px;">
+                  <i class="fa-solid fa-school"></i> Gestão
+                </a>
+              </div>
+            </div>
+
+            <div class="form-group" style="grid-column: span 2;">
+              <label class="form-label" for="aluno-professor">
+                Professor / Avaliador Responsável <span class="required">*</span>
+              </label>
+              <select class="form-control" id="aluno-professor" required style="font-weight: 600;">
+                <option value="">Selecione o professor responsável...</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="aluno-turma">Turma / Série <span class="required">*</span></label>
+              <input type="text" class="form-control" id="aluno-turma" placeholder="Ex: 1º Ano A" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="aluno-turno">Turno</label>
+              <select class="form-control" id="aluno-turno">
+                <option value="Manhã">Manhã</option>
+                <option value="Tarde">Tarde</option>
+                <option value="Noite">Noite</option>
+                <option value="Integral">Integral</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="aluno-telefone">Telefone / Responsável</label>
+              <input type="text" class="form-control" id="aluno-telefone" placeholder="(11) 99999-9999">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="aluno-email">E-mail (Login de Acesso - RF01) <span class="required">*</span></label>
+              <input type="email" class="form-control" id="aluno-email" placeholder="aluno@escola.edu.br" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="aluno-observacoes">Observações Médicas ou Deficiência (Pág. 34 do Manual)</label>
+            <textarea class="form-control" id="aluno-observacoes" rows="2" placeholder="Histórico de asma, deficiência visual, síndrome de Down ou recomendações especiais..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="aluno-status">Status</label>
+            <select class="form-control" id="aluno-status">
+              <option value="Ativo">Ativo (Apto às avaliações PROESP)</option>
+              <option value="Pendente">Pendente (Aguardando documentação)</option>
+            </select>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btn-cancelar-modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btn-salvar-aluno">
+            <i class="fa-solid fa-floppy-disk"></i> Salvar Estudante
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Barra Inferior de Navegação Mobile (Bottom Nav) -->
+  <nav class="mobile-bottom-nav">
+    <a href="../Dashboard/Dashboard.html" class="bottom-nav-item">
+      <i class="fa-solid fa-house"></i>
+      <span>Início</span>
+    </a>
+    <a href="alunos.html" class="bottom-nav-item active">
+      <i class="fa-solid fa-user-graduate"></i>
+      <span>Alunos</span>
+    </a>
+    <a href="../Avaliacao/avaliacao.html" class="bottom-nav-item">
+      <i class="fa-solid fa-clipboard-check"></i>
+      <span>Avaliar</span>
+    </a>
+    <a href="../Historico/historico.html" class="bottom-nav-item">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <span>Histórico</span>
+    </a>
+    <a href="../Guia/guia.html" class="bottom-nav-item">
+      <i class="fa-solid fa-book-bookmark"></i>
+      <span>Manual</span>
+    </a>
+  </nav>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/nav.js"></script>
+  <script src="alunos.js"></script>
+</body>
+</html>

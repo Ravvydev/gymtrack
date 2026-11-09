@@ -14,6 +14,12 @@ public record AvaliacaoCreatedRequest(
         @NotNull
         Long professorId,
 
+        String cidade,
+
+        String estado,
+
+        String etiquetaCiclo,
+
         @NotNull
         @Positive
         Double peso,
@@ -29,6 +35,14 @@ public record AvaliacaoCreatedRequest(
         @NotNull
         @Positive
         Double perimetroCintura,
+
+        Boolean adaptada,
+
+        String tipoDeficiencia,
+
+        String detalhesAdaptacao,
+
+        String observacoes,
 
         @NotNull
         List<ResultadoTesteRequest> testesRealizados

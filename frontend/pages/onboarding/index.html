@@ -1,220 +1,500 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GymTrack - Onboarding</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymTrack - Onboarding Oficial PROESP-Br</title>
+  
+  <!-- Fontes & Ícones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <div class="card">
-            <div class="header" id="header" style="display: none;">
-                <button class="back-button" id="back-button">←</button>
-                <div class="progress">
-                    <div class="progress-fill" id="progress-fill"></div>
-                </div>
-                <span id="progress-text">1/6</span>
-            </div>
 
-            <!-- Step 1: User Type -->
-            <div class="step" id="step-user-type">
-                <div class="image">
-                    <img src="../../assets/images/onboarding/img-userType.png" alt="User Type">
-                </div>
-                <div class="content">
-                    <h1>Quem é você?</h1>
-                    <p>Escolha como deseja utilizar a plataforma.</p>
-                </div>
-                <div class="cards">
-                    <div class="user-card" id="card-aluno" onclick="selectUserType('aluno')">
-                        <h2>👨‍🎓</h2>
-                        <h3>Aluno</h3>
-                        <p>Quero acompanhar minhas avaliações e evolução física.</p>
-                    </div>
-                    <div class="user-card" id="card-professor" onclick="selectUserType('professor')">
-                        <h2>👨‍🏫</h2>
-                        <h3>Professor</h3>
-                        <p>Quero cadastrar alunos e realizar avaliações.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Step 2: Personal Info (Shared) -->
-            <div class="step" id="step-personal-info" style="display: none;">
-                <div class="content">
-                    <h1>Conte um pouco sobre você</h1>
-                    <p>Precisamos de algumas informações para criar seu perfil.</p>
-                </div>
-                <div class="input-group">
-                    <label>Nome completo</label>
-                    <input type="text" id="pi-name" placeholder="Digite seu nome">
-
-                    <label>Data de nascimento</label>
-                    <input type="date" id="pi-birth">
-
-                    <label>Sexo</label>
-                    <select id="pi-gender">
-                        <option value="">Selecione uma opção</option>
-                        <option value="Masculino">Masculino</option>
-                        <option value="Feminino">Feminino</option>
-                        <option value="Prefiro não informar">Prefiro não informar</option>
-                    </select>
-
-                    <label>Estado</label>
-                    <select id="pi-state">
-                        <option value="">Selecione seu estado</option>
-                        <option value="AL">Alagoas</option>
-                        <option value="BA">Bahia</option>
-                        <option value="CE">Ceará</option>
-                        <option value="PE">Pernambuco</option>
-                        <option value="SE">Sergipe</option>
-                        <option value="SP">São Paulo</option>
-                        <option value="RJ">Rio de Janeiro</option>
-                    </select>
-
-                    <label>Cidade</label>
-                    <input type="text" id="pi-city" placeholder="Digite sua cidade">
-                </div>
-            </div>
-
-            <!-- Step 3 (Aluno): School Info -->
-            <div class="step" id="step-school-info" style="display: none;">
-                <div class="content">
-                    <h1>Informações Escolares</h1>
-                    <p>Conte-nos sobre a sua escola.</p>
-                </div>
-                <div class="input-group">
-                    <label>Rede de ensino</label>
-                    <select id="si-network">
-                        <option value="">Selecione a rede</option>
-                        <option value="Pública">Pública</option>
-                        <option value="Privada">Privada</option>
-                    </select>
-
-                    <label>Nome da escola</label>
-                    <input type="text" id="si-school" placeholder="Digite o nome da escola">
-
-                    <label>Série/Ano</label>
-                    <input type="text" id="si-grade" placeholder="Ex: 1º Ano do Ensino Médio">
-
-                    <label>Turma</label>
-                    <input type="text" id="si-class" placeholder="Ex: A, B, C">
-                </div>
-            </div>
-
-            <!-- Step 4 (Aluno): Objectives -->
-            <div class="step" id="step-objectives" style="display: none;">
-                <div class="content">
-                    <h1>Seus Objetivos</h1>
-                    <p>O que você espera do GymTrack?</p>
-                </div>
-                <div class="checkbox-group">
-                    <label class="checkbox-item">
-                        <input type="checkbox" value="Acompanhar evolução física" class="obj-checkbox">
-                        <span>Acompanhar evolução física</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" value="Ver avaliações" class="obj-checkbox">
-                        <span>Ver avaliações</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" value="Melhorar desempenho" class="obj-checkbox">
-                        <span>Melhorar desempenho</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" value="Receber recomendações" class="obj-checkbox">
-                        <span>Receber recomendações</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" value="Outro" class="obj-checkbox">
-                        <span>Outro</span>
-                    </label>
-                </div>
-            </div>
-
-            <!-- Step 3 (Professor): Professional Info -->
-            <div class="step" id="step-prof-info" style="display: none;">
-                <div class="content">
-                    <h1>Informações Profissionais</h1>
-                    <p>Insira seus dados profissionais.</p>
-                </div>
-                <div class="input-group">
-                    <label>Formação Acadêmica</label>
-                    <input type="text" id="pro-formation" placeholder="Ex: Educação Física (Licenciatura)">
-
-                    <label>CREF (Opcional)</label>
-                    <input type="text" id="pro-cref" placeholder="Ex: 000000-G/UF">
-                </div>
-            </div>
-
-            <!-- Step 4 (Professor): Classes -->
-            <div class="step" id="step-classes" style="display: none;">
-                <div class="content">
-                    <h1>Suas Turmas</h1>
-                    <p>Adicione as turmas que você irá acompanhar.</p>
-                </div>
-                <div class="input-group">
-                    <label>Série/Ano</label>
-                    <input type="text" id="class-grade" placeholder="Ex: 1º Ano">
-                    <label>Turma</label>
-                    <input type="text" id="class-name" placeholder="Ex: A">
-                    <label>Turno</label>
-                    <select id="class-shift">
-                        <option value="Manhã">Manhã</option>
-                        <option value="Tarde">Tarde</option>
-                        <option value="Noite">Noite</option>
-                    </select>
-                    <button type="button" class="btn-secondary" onclick="addClass()">Adicionar Turma</button>
-                </div>
-                <div id="classes-list" class="items-list">
-                    <!-- Added classes will appear here -->
-                </div>
-            </div>
-
-            <!-- Step 5 (Professor): Preferences -->
-            <div class="step" id="step-preferences" style="display: none;">
-                <div class="content">
-                    <h1>Preferências</h1>
-                    <p>Configure como deseja usar a plataforma.</p>
-                </div>
-                <div class="checkbox-group">
-                    <label class="checkbox-item">
-                        <input type="checkbox" id="pref-notifications" checked>
-                        <span>Receber notificações por e-mail</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" id="pref-reports" checked>
-                        <span>Gerar relatórios automáticos ao fim do bimestre</span>
-                    </label>
-                </div>
-            </div>
-
-            <!-- Step 5/6: Review -->
-            <div class="step" id="step-review" style="display: none;">
-                <div class="content">
-                    <h1>Revisão de Dados</h1>
-                    <p>Verifique se está tudo certo antes de finalizar.</p>
-                </div>
-                <div class="review-box" id="review-content">
-                    <!-- Content will be injected by JS -->
-                </div>
-            </div>
-
-            <!-- Step 6/7: Success -->
-            <div class="step" id="step-success" style="display: none; text-align: center;">
-                <h2 style="font-size: 64px; margin-bottom: 20px;">🎉</h2>
-                <div class="content">
-                    <h1>Perfil Criado!</h1>
-                    <p>Seu cadastro foi finalizado com sucesso.</p>
-                </div>
-            </div>
-
-            <div id="footer-actions">
-                <button id="continue-button" onclick="nextStep()" disabled>Continuar</button>
-            </div>
+  <div class="onboarding-container">
+    
+    <!-- Barra Superior / Progresso -->
+    <header class="onboarding-top-bar">
+      <div class="top-brand">
+        <div class="brand-icon-sm">
+          <i class="fa-solid fa-bolt-lightning"></i>
         </div>
-    </div>
-    <script src="script.js"></script>
+        <div class="brand-text-sm">
+          <strong>GymTrack</strong>
+          <span>PROESP-Br 2021</span>
+        </div>
+      </div>
+
+      <div class="progress-center-box" id="progress-container">
+        <div class="progress-labels">
+          <span id="step-indicator-text">Passo 1 de 5</span>
+          <span id="step-percentage-text">20%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill-bar" id="progress-bar-fill" style="width: 20%;"></div>
+        </div>
+      </div>
+
+      <a href="../Dashboard/Dashboard.html" class="btn-skip-onboarding" id="btn-skip">
+        Pular para o Início <i class="fa-solid fa-chevron-right"></i>
+      </a>
+    </header>
+
+    <!-- Área dos Passos -->
+    <main class="onboarding-step-body">
+      
+      <!-- ==============================================
+           PASSO 1: Seleção de Perfil
+           ============================================== -->
+      <section class="step-panel" id="step-1-role">
+        <div class="step-header">
+          <span class="step-badge"><i class="fa-solid fa-user-tag"></i> Passo 1 • Identificação</span>
+          <h2>Como você pretende utilizar o GymTrack?</h2>
+          <p>Personalizaremos sua experiência de acordo com seu papel pedagógico ou esportivo.</p>
+        </div>
+
+        <div class="role-cards-grid">
+          <!-- Card Professor -->
+          <div class="role-card-item selected" id="card-role-professor" data-role="professor">
+            <div class="role-check"><i class="fa-solid fa-check"></i></div>
+            <div class="role-icon-box">
+              <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+            <h3>Professor / Avaliador Oficial</h3>
+            <p>Quero cadastrar turmas e alunos, registrar os 7 testes motores com 2 tentativas e gerar laudos de aptidão física oficiais do PROESP-Br.</p>
+            <div class="role-features-tags">
+              <span class="role-tag-pill"><i class="fa-solid fa-users"></i> Gestão de Turmas</span>
+              <span class="role-tag-pill"><i class="fa-solid fa-heart-pulse"></i> Zonas de Saúde</span>
+              <span class="role-tag-pill"><i class="fa-solid fa-chart-line"></i> Evolução Temporal</span>
+            </div>
+          </div>
+
+          <!-- Card Aluno -->
+          <div class="role-card-item" id="card-role-aluno" data-role="aluno">
+            <div class="role-check"><i class="fa-solid fa-check"></i></div>
+            <div class="role-icon-box">
+              <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <h3>Estudante / Aluno</h3>
+            <p>Quero consultar minhas marcas nas avaliações físicas escolares, comparar meu progresso e conferir se alcancei a Zona Saudável.</p>
+            <div class="role-features-tags">
+              <span class="role-tag-pill"><i class="fa-solid fa-id-card"></i> Meu Perfil</span>
+              <span class="role-tag-pill"><i class="fa-solid fa-bullseye"></i> Metas de Aptidão</span>
+              <span class="role-tag-pill"><i class="fa-solid fa-award"></i> Percentis PROESP</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================
+           PASSO 2: Dados Pessoais
+           ============================================== -->
+      <section class="step-panel" id="step-2-personal" style="display: none;">
+        <div class="step-header">
+          <span class="step-badge"><i class="fa-solid fa-address-card"></i> Passo 2 • Dados Pessoais</span>
+          <h2>Conte um pouco sobre você</h2>
+          <p>Essas informações alimentam os dados normativos de idade e estratificação sexual do PROESP-Br.</p>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field" style="grid-column: 1 / -1;">
+            <label class="form-label" for="onb-nome">Nome completo</label>
+            <div class="form-input-wrapper">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" id="onb-nome" placeholder="Digite seu nome completo" value="Prof. Marcos André">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="onb-nascimento">Data de nascimento</label>
+            <div class="form-input-wrapper">
+              <i class="fa-solid fa-calendar"></i>
+              <input type="date" id="onb-nascimento" value="1992-06-15">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="onb-sexo">
+              Sexo biológico <small>(critério normativo PROESP)</small>
+            </label>
+            <div class="form-input-wrapper">
+              <i class="fa-solid fa-venus-mars"></i>
+              <select id="onb-sexo">
+                <option value="M" selected>Masculino (Rapazes)</option>
+                <option value="F">Feminino (Moças)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="onb-estado">Estado (UF)</label>
+            <div class="form-input-wrapper">
+              <i class="fa-solid fa-map-location-dot"></i>
+              <select id="onb-estado">
+                <option value="SP" selected>São Paulo (SP)</option>
+                <option value="AC">Acre (AC)</option>
+                <option value="AL">Alagoas (AL)</option>
+                <option value="AP">Amapá (AP)</option>
+                <option value="AM">Amazonas (AM)</option>
+                <option value="BA">Bahia (BA)</option>
+                <option value="CE">Ceará (CE)</option>
+                <option value="DF">Distrito Federal (DF)</option>
+                <option value="ES">Espírito Santo (ES)</option>
+                <option value="GO">Goiás (GO)</option>
+                <option value="MA">Maranhão (MA)</option>
+                <option value="MT">Mato Grosso (MT)</option>
+                <option value="MS">Mato Grosso do Sul (MS)</option>
+                <option value="MG">Minas Gerais (MG)</option>
+                <option value="PA">Pará (PA)</option>
+                <option value="PB">Paraíba (PB)</option>
+                <option value="PR">Paraná (PR)</option>
+                <option value="PE">Pernambuco (PE)</option>
+                <option value="PI">Piauí (PI)</option>
+                <option value="RJ">Rio de Janeiro (RJ)</option>
+                <option value="RN">Rio Grande do Norte (RN)</option>
+                <option value="RS">Rio Grande do Sul (RS)</option>
+                <option value="RO">Rondônia (RO)</option>
+                <option value="RR">Roraima (RR)</option>
+                <option value="SC">Santa Catarina (SC)</option>
+                <option value="SE">Sergipe (SE)</option>
+                <option value="TO">Tocantins (TO)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="onb-cidade">Cidade</label>
+            <div class="form-input-wrapper">
+              <i class="fa-solid fa-city"></i>
+              <input type="text" id="onb-cidade" placeholder="Ex: São Paulo" value="São Paulo">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================
+           PASSO 3A: Dados de Atuação (Professor)
+           ============================================== -->
+      <section class="step-panel" id="step-3-professor" style="display: none;">
+        <div class="step-header">
+          <span class="step-badge"><i class="fa-solid fa-graduation-cap"></i> Passo 3 • Informações Acadêmicas</span>
+          <h2>Instituição e Turmas Escolares</h2>
+          <p>Informe a escola em que atua e organize as turmas que participam do PROESP-Br.</p>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label class="form-label" for="onb-prof-escola">Escola / Colégio</label>
+            <div class="form-input-wrapper">
+              <i class="fa-solid fa-school"></i>
+              <input type="text" id="onb-prof-escola" placeholder="Ex: Instituto Federal de Alagoas - IFAL" value="Instituto Federal de Alagoas - IFAL Campus Palmeira dos Índios">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="onb-prof-cref">Registro Profissional / CREF <small>(opcional)</small></label>
+            <div class="form-input-wrapper">
+              <i class="fa-solid fa-id-card"></i>
+              <input type="text" id="onb-prof-cref" placeholder="Ex: 004512-G/AL" value="004512-G/AL">
+            </div>
+          </div>
+        </div>
+
+        <!-- Adição Rápida de Turmas -->
+        <div class="turmas-manager-box">
+          <label class="form-label"><i class="fa-solid fa-users-rectangle" style="color: var(--proesp-blue);"></i> Cadastrar Turmas Iniciais</label>
+          <div class="turmas-add-row">
+            <div>
+              <input type="text" id="add-turma-serie" class="form-control" placeholder="Série (ex: 1º Ano)" style="width:100%; padding:10px; border-radius:6px; border:1px solid #cbd5e1; font-size:13px;">
+            </div>
+            <div>
+              <input type="text" id="add-turma-nome" class="form-control" placeholder="Turma (ex: A)" style="width:100%; padding:10px; border-radius:6px; border:1px solid #cbd5e1; font-size:13px;">
+            </div>
+            <div>
+              <select id="add-turma-turno" style="width:100%; padding:10px; border-radius:6px; border:1px solid #cbd5e1; font-size:13px;">
+                <option value="Manhã">Manhã</option>
+                <option value="Tarde">Tarde</option>
+                <option value="Noite">Noite</option>
+              </select>
+            </div>
+            <div>
+              <button type="button" class="btn-add-turma" id="btn-inserir-turma">
+                <i class="fa-solid fa-plus"></i> Adicionar
+              </button>
+            </div>
+          </div>
+
+          <div class="turmas-list-container" id="turmas-badges-container">
+            <!-- Pré-carregadas -->
+            <div class="turma-badge-chip">
+              <span>1º Ano A (Manhã)</span>
+              <span class="btn-remove-chip" onclick="removerChipTurma(this)">&times;</span>
+            </div>
+            <div class="turma-badge-chip">
+              <span>2º Ano B (Tarde)</span>
+              <span class="btn-remove-chip" onclick="removerChipTurma(this)">&times;</span>
+            </div>
+            <div class="turma-badge-chip">
+              <span>9º Ano C (Manhã)</span>
+              <span class="btn-remove-chip" onclick="removerChipTurma(this)">&times;</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================
+           PASSO 3B: Dados Escolares (Aluno)
+           ============================================== -->
+      <section class="step-panel" id="step-3-aluno" style="display: none;">
+        <div class="step-header">
+          <span class="step-badge"><i class="fa-solid fa-book-open"></i> Passo 3 • Informações Escolares</span>
+          <h2>Sua Escola e Objetivos Pessoais</h2>
+          <p>Diga-nos onde você estuda e quais são suas metas de aptidão física.</p>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label class="form-label" for="onb-aluno-escola">Escola / Colégio</label>
+            <div class="form-input-wrapper">
+              <i class="fa-solid fa-school"></i>
+              <input type="text" id="onb-aluno-escola" placeholder="Ex: IFAL Palmeira dos Índios" value="Instituto Federal de Alagoas - IFAL Campus Palmeira dos Índios">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="onb-aluno-turma">Série / Turma</label>
+            <div class="form-input-wrapper">
+              <i class="fa-solid fa-user-group"></i>
+              <input type="text" id="onb-aluno-turma" placeholder="Ex: 1º Ano A" value="1º Ano A">
+            </div>
+          </div>
+        </div>
+
+        <label class="form-label" style="margin-top: 14px;"><i class="fa-solid fa-bullseye" style="color: var(--proesp-blue);"></i> O que você busca desenvolver no GymTrack?</label>
+        <div class="objectives-grid">
+          <label class="objective-item-card">
+            <input type="checkbox" value="Resistência Cardiorrespiratória (Corrida 6 min)" checked>
+            <span>Resistência Cardiorrespiratória</span>
+          </label>
+          <label class="objective-item-card">
+            <input type="checkbox" value="Força e Potência Muscular (Salto e Medicine Ball)" checked>
+            <span>Força e Potência Muscular</span>
+          </label>
+          <label class="objective-item-card">
+            <input type="checkbox" value="Flexibilidade (Sentar e Alcançar)" checked>
+            <span>Flexibilidade da Cadeia Posterior</span>
+          </label>
+          <label class="objective-item-card">
+            <input type="checkbox" value="Velocidade e Agilidade (20m e Quadrado 4x4)" checked>
+            <span>Velocidade e Agilidade</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- ==============================================
+           PASSO 4: Como Funciona o Método PROESP-Br
+           ============================================== -->
+      <section class="step-panel" id="step-4-tour" style="display: none;">
+        <div class="step-header">
+          <span class="step-badge"><i class="fa-solid fa-award"></i> Passo 4 • Como Funciona</span>
+          <h2>A Metodologia Oficial do PROESP-Br</h2>
+          <p>Três regras de ouro garantem que suas avaliações sejam precisas, justas e científicas.</p>
+        </div>
+
+        <div class="tour-pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon tests">
+              <i class="fa-solid fa-stopwatch"></i>
+            </div>
+            <h4>Os 7 Testes Motores</h4>
+            <p>Corrida 6 min, Abdominais 1 min, 20m, Sentar e alcançar, Arremesso medicine ball, Salto horizontal e Teste do quadrado.</p>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon attempts">
+              <i class="fa-solid fa-rotate-left"></i>
+            </div>
+            <h4>Duas Tentativas</h4>
+            <p>Cada teste registra 2 tentativas. O GymTrack calcula e prioriza automaticamente a maior performance do aluno!</p>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon health">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <h4>Critério de Saúde</h4>
+            <p>Classificação instantânea nas Zonas de Saúde: <strong>Zona Saudável</strong> (verde) vs. <strong>Zona de Risco</strong> (vermelha) por idade e sexo.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================
+           PASSO 5: Revisão e Confirmação
+           ============================================== -->
+      <section class="step-panel" id="step-5-review" style="display: none;">
+        <div class="step-header">
+          <span class="step-badge"><i class="fa-solid fa-list-check"></i> Passo 5 • Confirmação</span>
+          <h2>Tudo pronto para começar!</h2>
+          <p>Confira o resumo das suas configurações antes de inicializar sua área de trabalho.</p>
+        </div>
+
+        <div class="review-summary-card">
+          <div class="review-section-title">
+            <i class="fa-solid fa-user-circle"></i> Perfil e Identificação
+          </div>
+          <div class="review-grid-info">
+            <div class="review-info-item">
+              <span class="label">Papel Selecionado</span>
+              <span class="value" id="rev-papel">Professor / Avaliador</span>
+            </div>
+            <div class="review-info-item">
+              <span class="label">Nome</span>
+              <span class="value" id="rev-nome">Prof. Marcos André</span>
+            </div>
+            <div class="review-info-item">
+              <span class="label">Localização</span>
+              <span class="value" id="rev-local">Palmeira dos Índios - AL</span>
+            </div>
+            <div class="review-info-item">
+              <span class="label">Sexo Biológico</span>
+              <span class="value" id="rev-sexo">Masculino</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-summary-card">
+          <div class="review-section-title">
+            <i class="fa-solid fa-school"></i> Instituição & Turmas
+          </div>
+          <div class="review-grid-info">
+            <div class="review-info-item">
+              <span class="label">Escola / Instituição</span>
+              <span class="value" id="rev-escola">Instituto Federal de Alagoas - IFAL Campus Palmeira dos Índios</span>
+            </div>
+            <div class="review-info-item" style="grid-column: span 2;">
+              <span class="label">Turmas / Grupos</span>
+              <span class="value" id="rev-turmas">1º Ano A, 2º Ano B, 9º Ano C</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================
+           PASSO 6: Sucesso e Boas-Vindas Personalizado
+           ============================================== -->
+      <section class="step-panel" id="step-6-success" style="display: none;">
+        <div class="success-screen-box">
+          <div class="success-badge-icon">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <h2 id="success-welcome-title">Boas-vindas ao GymTrack PROESP-Br!</h2>
+          <p id="success-welcome-desc">Seu perfil foi configurado com sucesso de acordo com os critérios normativos oficiais de saúde e desempenho motor.</p>
+
+          <!-- CTAs para Professor -->
+          <div id="cta-container-professor" class="onboarding-ctas-grid" style="display: none; margin-top: 24px;">
+            <div style="margin-bottom: 16px; font-weight: 700; color: #1e293b; font-size: 15px;">
+              <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--proesp-blue);"></i> O que você gostaria de fazer primeiro?
+            </div>
+            <div class="cta-cards-row">
+              <a href="../Gestao/gestao.html" class="cta-action-card highlight" id="btn-cta-escola">
+                <div class="cta-icon-box"><i class="fa-solid fa-school"></i></div>
+                <div class="cta-content">
+                  <span class="cta-title">1. Cadastrar Minha Escola / Instituição</span>
+                  <span class="cta-desc">Registre sua escola no sistema e defina as turmas do ano letivo</span>
+                </div>
+                <i class="fa-solid fa-arrow-right cta-arrow"></i>
+              </a>
+
+              <a href="../Alunos/alunos.html" class="cta-action-card" id="btn-cta-alunos">
+                <div class="cta-icon-box"><i class="fa-solid fa-user-plus"></i></div>
+                <div class="cta-content">
+                  <span class="cta-title">2. Cadastrar Meus Alunos</span>
+                  <span class="cta-desc">Adicione seus estudantes com data de nascimento e sexo biológico</span>
+                </div>
+                <i class="fa-solid fa-arrow-right cta-arrow"></i>
+              </a>
+
+              <a href="../Avaliacao/avaliacao.html" class="cta-action-card" id="btn-cta-avaliar">
+                <div class="cta-icon-box"><i class="fa-solid fa-clipboard-check"></i></div>
+                <div class="cta-content">
+                  <span class="cta-title">3. Realizar Nova Avaliação Física</span>
+                  <span class="cta-desc">Aplique os 7 testes motores e calcule a melhor marca de 2 tentativas</span>
+                </div>
+                <i class="fa-solid fa-arrow-right cta-arrow"></i>
+              </a>
+            </div>
+
+            <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+              <a href="../Dashboard/Dashboard.html" class="btn-onb-next" id="btn-cta-dash-prof" style="text-decoration: none;">
+                <span>Ir para o Dashboard Geral</span>
+                <i class="fa-solid fa-chart-pie"></i>
+              </a>
+              <a href="../Guia/guia.html" class="btn-onb-prev" style="text-decoration: none;">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>Manual PROESP-Br</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- CTAs para Aluno -->
+          <div id="cta-container-aluno" class="onboarding-ctas-grid" style="display: none; margin-top: 24px;">
+            <div style="margin-bottom: 16px; font-weight: 700; color: #1e293b; font-size: 15px;">
+              <i class="fa-solid fa-bullseye" style="color: var(--proesp-blue);"></i> Primeiros passos para acompanhar sua aptidão:
+            </div>
+            <div class="cta-cards-row">
+              <a href="../Alunos/perfil.html" class="cta-action-card highlight" id="btn-cta-perfil">
+                <div class="cta-icon-box"><i class="fa-solid fa-user"></i></div>
+                <div class="cta-content">
+                  <span class="cta-title">1. Acessar Meu Perfil de Aptidão Física</span>
+                  <span class="cta-desc">Veja suas marcas registradas, Zonas de Saúde e percentis comparativos</span>
+                </div>
+                <i class="fa-solid fa-arrow-right cta-arrow"></i>
+              </a>
+
+              <a href="../Guia/guia.html#tab-testes" class="cta-action-card" id="btn-cta-guia">
+                <div class="cta-icon-box"><i class="fa-solid fa-book-open"></i></div>
+                <div class="cta-content">
+                  <span class="cta-title">2. Conhecer os Testes PROESP-Br</span>
+                  <span class="cta-desc">Aprenda a técnica correta da corrida de 6 min, abdominais e salto</span>
+                </div>
+                <i class="fa-solid fa-arrow-right cta-arrow"></i>
+              </a>
+            </div>
+
+            <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: center;">
+              <a href="../Dashboard/Dashboard.html" class="btn-onb-next" id="btn-cta-dash-aluno" style="text-decoration: none;">
+                <span>Acessar Painel</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Barra Inferior de Ações -->
+    <footer class="onboarding-footer-bar" id="onb-footer">
+      <button type="button" class="btn-onb-prev" id="btn-onb-voltar" style="visibility: hidden;">
+        <i class="fa-solid fa-arrow-left"></i> Voltar
+      </button>
+
+      <button type="button" class="btn-onb-next" id="btn-onb-avancar">
+        <span>Continuar</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/storage.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

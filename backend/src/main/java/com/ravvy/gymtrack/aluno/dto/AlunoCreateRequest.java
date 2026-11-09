@@ -13,11 +13,19 @@ public record AlunoCreateRequest(
         @NotBlank
         String nome,
 
+        String matricula,
+
         @NotNull
         LocalDate dataNascimento,
 
         @NotNull
         TipoSexoBiologico sexo,
+
+        String turma,
+
+        String turno,
+
+        String observacoes,
 
         @NotBlank
         @Email
@@ -37,10 +45,8 @@ public record AlunoCreateRequest(
         @NotNull
         Long enderecoId,
 
-        @NotNull
         Long professorId,
 
-        @NotNull
         Long instituicaoId
 
 ) {

@@ -32,12 +32,27 @@ public class Aluno{
     @Column(name = "nome", length = 100, nullable = false)
     private String nome;
 
+    @Column(name = "matricula", length = 30)
+    private String matricula;
+
     @Column(name = "data_nascimento", nullable = false)
     private LocalDate dataNascimento;
 
     @Column(name = "sexo", nullable = false)
     @Enumerated(EnumType.STRING)
     private TipoSexoBiologico sexo;
+
+    @Column(name = "turma", length = 50)
+    private String turma;
+
+    @Column(name = "turno", length = 20)
+    private String turno;
+
+    @Column(name = "status", length = 20)
+    private String status = "Ativo";
+
+    @Column(name = "observacoes", length = 500)
+    private String observacoes;
 
     @Embedded
     private Email email;

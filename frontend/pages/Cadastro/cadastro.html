@@ -1,88 +1,367 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Criar Conta</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="/fontawesome-free-7.3.0-web/css/all.css" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymTrack - Criar Conta Oficial PROESP-Br</title>
+  
+  <!-- Fontes & Ícones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-      <div class="container">
 
-        <div class="register-box">
-            <h1>Criar conta</h1>
-            <p>Preencha os dados abaixo para se cadastrar</p>
+  <!-- Notificação Toast -->
+  <div id="auth-toast" class="auth-toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-message">Mensagem de feedback</span>
+  </div>
 
-            <form>
+  <div class="auth-wrapper">
 
-                <div class="input-group">
-                    <label for="nome"> <i class="fa-solid fa-user"></i> Nome completo</label>
-                    
-                    <input 
-                        type="text"
-                        id="nome"
-                        placeholder="Digite seu nome"
-                        required
-                    >
-                        
-                </div>
-
-                
-                <div class="input-group">
-                    <label for="email"><i class="fa-solid fa-envelope"></i> E-mail</label>
-
-                    <input
-                        type="email"
-                        id="email"
-                        placeholder="Digite seu e-mail"
-                        required
-                    
-                    >
-                </div>
-
-                <div class="input-group">
-                    <label for="senha"><i class="fa-solid fa-lock"></i> Senha:</label>
-
-                    <input 
-                        type="password"
-                        id="senha"
-                        placeholder="Crie uma senha"
-                        required
-                    >
-                </div>
-
-                <div class="input-group">
-                    <label for="confirmarSenha"><i class="fa-solid fa-lock"></i> Confimar senha</label>
-
-                    <input
-                        type="password"
-                        id="confirmarSenha"
-                        placeholder="Digite novamente a senha"
-                        required
-                    >
-
-                <div class="terms">
-                     <label for="termos">Concordo com os termos de uso.</label>
-
-                    <input 
-                    type="checkbox"
-                    id="termos"
-                    required
-                    >
-
-                </div>
-
-                
-                <button type="submit">
-                    Criar Conta
-                </button>
-            </form>
-
-            <div class="login-link">
-                Já possui uma conta? <a href="/frontend/pages/login/login.html">Fazer login</a>
-            </div>
+    <!-- Lado Esquerdo / Hero Visual Oficial PROESP -->
+    <div class="auth-hero-pane">
+      <div class="auth-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-bolt-lightning"></i>
         </div>
+        <div class="brand-text">
+          <h2>GymTrack</h2>
+          <span class="brand-badge">PROESP-Br 2021</span>
+        </div>
+      </div>
+
+      <div class="hero-main-content">
+        <div class="hero-tag">
+          <i class="fa-solid fa-clipboard-user"></i> Novo Cadastro
+        </div>
+        <h1>Cadastre-se na Plataforma Oficial de Aptidão Física</h1>
+        <p>Acesse as baterias de testes motores, tabelas normativas oficiais por idade e sexo, e relatórios clínicos de acompanhamento da saúde escolar.</p>
+
+        <ul class="hero-features">
+          <li class="hero-feature-item">
+            <i class="fa-solid fa-check"></i>
+            <span>Painel de gestão de alunos e turmas escolares</span>
+          </li>
+          <li class="hero-feature-item">
+            <i class="fa-solid fa-check"></i>
+            <span>Diagnóstico pedagógico automático com base no PROESP-Br</span>
+          </li>
+          <li class="hero-feature-item">
+            <i class="fa-solid fa-check"></i>
+            <span>Gráficos comparativos e evolução temporal de marcas</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero-footer-quote">
+        “O Projeto Esporte Brasil visa o desenvolvimento motor e a saúde da infância e adolescência.”
+        <strong>— UFRGS / CNPq / Ministério do Esporte</strong>
+      </div>
     </div>
+
+    <!-- Lado Direito / Formulário de Cadastro -->
+    <div class="auth-form-pane">
+      
+      <div class="form-header">
+        <h2>Criar nova conta</h2>
+        <p>Preencha os dados abaixo para começar a utilizar o GymTrack</p>
+      </div>
+
+      <form id="form-cadastro">
+        
+        <!-- Alternador de Papel/Perfil -->
+        <div class="profile-type-toggle">
+          <button type="button" class="type-toggle-btn active" id="btn-tipo-prof">
+            <i class="fa-solid fa-chalkboard-user"></i> Sou Professor / Avaliador
+          </button>
+          <button type="button" class="type-toggle-btn" id="btn-tipo-aluno">
+            <i class="fa-solid fa-user-graduate"></i> Sou Estudante / Aluno
+          </button>
+        </div>
+
+        <!-- Nome Completo -->
+        <div class="input-group">
+          <label class="input-label" for="cad-nome">Nome completo</label>
+          <div class="input-control-box">
+            <i class="fa-solid fa-user input-icon"></i>
+            <input 
+              type="text" 
+              id="cad-nome" 
+              name="nome" 
+              placeholder="Ex: Carlos Eduardo de Oliveira" 
+              required
+              autocomplete="name"
+            >
+          </div>
+        </div>
+
+        <!-- E-mail -->
+        <div class="input-group">
+          <label class="input-label" for="cad-email">E-mail institucional ou de contato</label>
+          <div class="input-control-box">
+            <i class="fa-solid fa-envelope input-icon"></i>
+            <input 
+              type="email" 
+              id="cad-email" 
+              name="email" 
+              placeholder="seu.email@escola.edu.br" 
+              required
+              autocomplete="email"
+            >
+          </div>
+        </div>
+
+        <!-- Escola / Instituição e Cidade (2 colunas) -->
+        <div class="form-row">
+          <div class="input-group">
+            <label class="input-label" for="cad-escola" id="label-escola">Instituição / Escola</label>
+            <div class="input-control-box">
+              <i class="fa-solid fa-school input-icon"></i>
+              <input 
+                type="text" 
+                id="cad-escola" 
+                name="escola" 
+                placeholder="Ex: Colégio Santos Dumont" 
+                required
+              >
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label" for="cad-cidade">Cidade / UF</label>
+            <div class="input-control-box">
+              <i class="fa-solid fa-location-dot input-icon"></i>
+              <input 
+                type="text" 
+                id="cad-cidade" 
+                name="cidade" 
+                placeholder="Ex: São Paulo - SP" 
+                required
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Senha e Confirmação (2 colunas) -->
+        <div class="form-row">
+          <div class="input-group">
+            <label class="input-label" for="cad-senha">Senha</label>
+            <div class="input-control-box">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input 
+                type="password" 
+                id="cad-senha" 
+                name="senha" 
+                placeholder="Mínimo 6 caracteres" 
+                required
+                autocomplete="new-password"
+              >
+              <button type="button" class="btn-toggle-pass" id="btn-toggle-senha" title="Mostrar senha" aria-label="Mostrar ou ocultar senha">
+                <i class="fa-regular fa-eye" id="icon-toggle-senha"></i>
+              </button>
+            </div>
+            <!-- Medidor de força da senha -->
+            <div class="password-strength-bar">
+              <div class="password-strength-fill" id="strength-fill"></div>
+            </div>
+            <span class="password-strength-text" id="strength-text">Segurança da senha</span>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label" for="cad-confirmar">Confirmar senha</label>
+            <div class="input-control-box">
+              <i class="fa-solid fa-lock-check input-icon"></i>
+              <input 
+                type="password" 
+                id="cad-confirmar" 
+                name="confirmar" 
+                placeholder="Repita sua senha" 
+                required
+                autocomplete="new-password"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Termos de Uso -->
+        <div class="terms-row">
+          <input type="checkbox" id="cad-termos" required checked>
+          <label for="cad-termos">
+            Concordo com as <a href="../Guia/guia.html" target="_blank">Normas do PROESP-Br</a> e a Política de Privacidade de dados educacionais.
+          </label>
+        </div>
+
+        <!-- Botão Criar Conta -->
+        <button type="submit" class="btn-submit" id="btn-submit-cad">
+          <span>Criar Conta Oficial</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+      </form>
+
+      <!-- Links Adicionais -->
+      <div class="form-footer-nav">
+        Já possui uma conta? <a href="../login/login.html">Fazer login</a>
+      </div>
+
+      <a href="../onboarding/index.html" class="onboarding-banner-link">
+        <i class="fa-solid fa-compass"></i> Prefere configurar passo a passo? Iniciar Onboarding
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/storage.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let papelAtual = 'professor';
+      const form = document.getElementById('form-cadastro');
+      const nomeInput = document.getElementById('cad-nome');
+      const emailInput = document.getElementById('cad-email');
+      const escolaInput = document.getElementById('cad-escola');
+      const cidadeInput = document.getElementById('cad-cidade');
+      const senhaInput = document.getElementById('cad-senha');
+      const confirmarInput = document.getElementById('cad-confirmar');
+      const btnToggle = document.getElementById('btn-toggle-senha');
+      const iconToggle = document.getElementById('icon-toggle-senha');
+      const btnProf = document.getElementById('btn-tipo-prof');
+      const btnAluno = document.getElementById('btn-tipo-aluno');
+      const labelEscola = document.getElementById('label-escola');
+      const strengthFill = document.getElementById('strength-fill');
+      const strengthText = document.getElementById('strength-text');
+      const btnSubmit = document.getElementById('btn-submit-cad');
+      const toast = document.getElementById('auth-toast');
+      const toastMsg = document.getElementById('toast-message');
+
+      function exibirToast(mensagem, tipo = 'success') {
+        toastMsg.textContent = mensagem;
+        toast.className = `auth-toast ${tipo} show`;
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3200);
+      }
+
+      // Alternar Perfil
+      btnProf.addEventListener('click', () => {
+        papelAtual = 'professor';
+        btnProf.classList.add('active');
+        btnAluno.classList.remove('active');
+        labelEscola.textContent = 'Instituição / Escola';
+        escolaInput.placeholder = 'Ex: Colégio Santos Dumont';
+      });
+
+      btnAluno.addEventListener('click', () => {
+        papelAtual = 'aluno';
+        btnAluno.classList.add('active');
+        btnProf.classList.remove('active');
+        labelEscola.textContent = 'Sua Escola e Turma';
+        escolaInput.placeholder = 'Ex: Colégio Santos Dumont (1º Ano A)';
+      });
+
+      // Toggle Senha
+      btnToggle.addEventListener('click', () => {
+        const isPass = senhaInput.type === 'password';
+        senhaInput.type = isPass ? 'text' : 'password';
+        confirmarInput.type = isPass ? 'text' : 'password';
+        iconToggle.className = isPass ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+      });
+
+      // Medidor de Força da Senha
+      senhaInput.addEventListener('input', () => {
+        const val = senhaInput.value;
+        let score = 0;
+        if (val.length >= 6) score++;
+        if (val.length >= 8) score++;
+        if (/[A-Z]/.test(val)) score++;
+        if (/[0-9]/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val)) score++;
+
+        if (val.length === 0) {
+          strengthFill.style.width = '0%';
+          strengthText.textContent = 'Segurança da senha';
+          strengthText.style.color = 'var(--text-muted)';
+        } else if (score <= 2) {
+          strengthFill.style.width = '33%';
+          strengthFill.style.backgroundColor = '#ef4444';
+          strengthText.textContent = 'Senha fraca';
+          strengthText.style.color = '#ef4444';
+        } else if (score <= 4) {
+          strengthFill.style.width = '66%';
+          strengthFill.style.backgroundColor = '#f59e0b';
+          strengthText.textContent = 'Senha média';
+          strengthText.style.color = '#f59e0b';
+        } else {
+          strengthFill.style.width = '100%';
+          strengthFill.style.backgroundColor = '#10b981';
+          strengthText.textContent = 'Senha forte';
+          strengthText.style.color = '#10b981';
+        }
+      });
+
+      // Submit do Cadastro
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const nome = nomeInput.value.trim();
+        const email = emailInput.value.trim();
+        const escola = escolaInput.value.trim();
+        const cidade = cidadeInput.value.trim();
+        const senha = senhaInput.value;
+        const confirmar = confirmarInput.value;
+
+        if (senha !== confirmar) {
+          exibirToast('As senhas não coincidem. Verifique e tente novamente.', 'error');
+          return;
+        }
+
+        if (senha.length < 6) {
+          exibirToast('A senha deve possuir pelo menos 6 caracteres.', 'error');
+          return;
+        }
+
+        btnSubmit.disabled = true;
+        btnSubmit.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Criando conta...</span>`;
+
+        setTimeout(() => {
+          if (window.GymTrack) {
+            window.GymTrack.setUsuario({
+              nome: nome,
+              papel: papelAtual === 'professor' ? 'Professor de Educação Física' : 'Estudante',
+              email: email,
+              escola: escola,
+              cidade: cidade.split('-')[0].trim() || cidade,
+              estado: (cidade.split('-')[1] || 'SP').trim().toUpperCase(),
+              tipo: papelAtual,
+              onboardingConcluido: false,
+              onboardingPendente: true
+            });
+
+            // Se for professor, já registra como professor no sistema
+            if (papelAtual === 'professor') {
+              window.GymTrack.saveProfessor({
+                nome: nome,
+                email: email,
+                instituicaoNome: escola
+              });
+            }
+          }
+
+          exibirToast('Conta criada com sucesso! Iniciando onboarding personalizado...', 'success');
+
+          setTimeout(() => {
+            window.location.href = `../onboarding/index.html?novo=true&tipo=${papelAtual}`;
+          }, 800);
+        }, 700);
+      });
+    });
+  </script>
 </body>
 </html>

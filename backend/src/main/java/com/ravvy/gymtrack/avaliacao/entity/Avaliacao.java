@@ -27,8 +27,7 @@ public class Avaliacao {
 
     @ManyToOne
     @JoinColumn(name = "aluno_id")
-    private
-    Aluno aluno;
+    private Aluno aluno;
 
     @Column(name = "idade")
     private Integer idade;
@@ -43,6 +42,15 @@ public class Avaliacao {
 
     @Column(name = "DataDaAvaliacao", nullable = false)
     private LocalDate dataAvaliacao;
+
+    @Column(name = "cidade", length = 100)
+    private String cidade;
+
+    @Column(name = "estado", length = 2)
+    private String estado;
+
+    @Column(name = "etiqueta_ciclo", length = 80)
+    private String etiquetaCiclo;
 
     @Column(name = "peso",  nullable = false)
     @NotNull
@@ -81,6 +89,18 @@ public class Avaliacao {
     @Enumerated(EnumType.STRING)
     @Column(name = "classificacao_rce", nullable = false)
     private TipoClassificacao classificacaoRce;
+
+    @Column(name = "adaptada")
+    private Boolean adaptada = false;
+
+    @Column(name = "tipo_deficiencia", length = 80)
+    private String tipoDeficiencia;
+
+    @Column(name = "detalhes_adaptacao", length = 500)
+    private String detalhesAdaptacao;
+
+    @Column(name = "observacoes", length = 500)
+    private String observacoes;
 
     @OneToMany(
             mappedBy = "avaliacao",

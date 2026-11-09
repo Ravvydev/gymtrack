@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymTrack - Gestão Escolar (Instituições e Docentes) • PROESP-Br</title>
+
+  <!-- Fontes & Ícones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="gestao.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navegação Global -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon-box">
+            <i class="fa-solid fa-person-running"></i>
+          </div>
+          <div class="brand-title-box">
+            <span class="brand-title">GymTrack</span>
+            <span class="brand-sub">PROESP-Br <span class="badge-ver">2021</span></span>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <div class="nav-section-title">Menu Principal</div>
+          <ul>
+            <li>
+              <a href="../Dashboard/Dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Alunos/alunos.html">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Alunos</span>
+                <span class="badge-nav" id="nav-count-alunos">0</span>
+              </a>
+            </li>
+            <li class="active">
+              <a href="gestao.html">
+                <i class="fa-solid fa-school-flag"></i>
+                <span>Gestão Escolar</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Avaliacao/avaliacao.html">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>Nova Avaliação</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Historico/historico.html">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Histórico</span>
+                <span class="badge-nav" id="nav-count-avaliacoes">0</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="nav-section-title">Manual Oficial</div>
+          <ul>
+            <li>
+              <a href="../Guia/guia.html">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>Manual PROESP-Br</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-quote">
+          “A simplicidade é o grau máximo de sofisticação.”
+          <strong>— Leonardo Da Vinci / PROESP-Br</strong>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="../onboarding/index.html?forcar=true"><i class="fa-solid fa-compass"></i> Onboarding</a>
+        <a href="../Guia/guia.html"><i class="fa-solid fa-circle-question"></i> Central de Ajuda</a>
+        <a href="../login/login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+      
+      <!-- Cabeçalho -->
+      <header class="top-header">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button class="mobile-toggle" aria-label="Abrir Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="header-title-box">
+            <h1>Gestão de Instituições e Professores</h1>
+            <p>Gerenciamento oficial de escolas parceiras (RF03) e do corpo docente avaliador credenciado (RF02)</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn btn-primary" id="btn-novo-registro">
+            <i class="fa-solid fa-plus"></i> <span id="label-btn-novo">Nova Instituição</span>
+          </button>
+          <div class="user-profile">
+            <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="user-info">
+              <span class="name">Prof. Marcos André</span>
+              <span class="role">IFAL Palmeira dos Índios</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Abas de Navegação -->
+      <div class="gestao-nav-tabs">
+        <button class="gestao-tab-btn active" id="tab-btn-inst">
+          <i class="fa-solid fa-school"></i> Instituições de Ensino (RF03)
+        </button>
+        <button class="gestao-tab-btn" id="tab-btn-profs">
+          <i class="fa-solid fa-chalkboard-user"></i> Professores e Avaliadores (RF02)
+        </button>
+      </div>
+
+      <!-- ==============================================
+           SEÇÃO 1: INSTITUIÇÕES DE ENSINO (RF03)
+           ============================================== -->
+      <div id="secao-instituicoes">
+        <section class="card">
+          <div class="card-header-flex">
+            <div>
+              <h2 class="card-title"><i class="fa-solid fa-building-columns"></i> Escolas e Unidades Parceiras</h2>
+              <p class="card-subtitle" id="total-inst-label">Carregando instituições...</p>
+            </div>
+            <div class="gestao-search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="busca-inst" placeholder="Buscar por escola ou cidade...">
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table-custom">
+              <thead>
+                <tr>
+                  <th>Instituição de Ensino</th>
+                  <th>Rede</th>
+                  <th>Localização</th>
+                  <th>Contato / Direção</th>
+                  <th style="text-align: right;">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-inst-body">
+                <!-- Renderizado via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==============================================
+           SEÇÃO 2: PROFESSORES / AVALIADORES (RF02)
+           ============================================== -->
+      <div id="secao-professores" style="display: none;">
+        <section class="card">
+          <div class="card-header-flex">
+            <div>
+              <h2 class="card-title"><i class="fa-solid fa-user-tie"></i> Corpo Docente e Avaliadores Credenciados</h2>
+              <p class="card-subtitle" id="total-profs-label">Carregando professores...</p>
+            </div>
+            <div class="gestao-search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="busca-profs" placeholder="Buscar por professor, CPF ou CREF...">
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table-custom">
+              <thead>
+                <tr>
+                  <th>Professor Avaliador</th>
+                  <th>CPF</th>
+                  <th>Registro CREF</th>
+                  <th>Instituição Vinculada</th>
+                  <th>E-mail e Telefone</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-profs-body">
+                <!-- Renderizado via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Modal Cadastro/Edição de Instituição (RF03) -->
+  <div class="modal-overlay" id="modal-inst">
+    <div class="modal-content" style="max-width: 620px;">
+      <div class="modal-header">
+        <h3 id="modal-inst-titulo"><i class="fa-solid fa-school"></i> Nova Instituição de Ensino</h3>
+        <button type="button" class="modal-close" id="btn-fechar-modal-inst" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-inst">
+        <input type="hidden" id="inst-id" value="">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="inst-nome">Nome da Escola / Instituição <span class="required">*</span></label>
+              <input type="text" class="form-control" id="inst-nome" placeholder="Ex: Colégio Estadual Santos Dumont" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inst-rede">Rede de Ensino <span class="required">*</span></label>
+              <select class="form-control" id="inst-rede" required>
+                <option value="Pública Estadual">Pública Estadual</option>
+                <option value="Pública Municipal">Pública Municipal</option>
+                <option value="Pública Federal">Pública Federal</option>
+                <option value="Privada">Privada / Particular</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="inst-cidade">Cidade <span class="required">*</span></label>
+              <input type="text" class="form-control" id="inst-cidade" placeholder="Ex: São Paulo" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inst-estado">Estado (UF) <span class="required">*</span></label>
+              <select class="form-control" id="inst-estado" required>
+                <option value="SP">São Paulo (SP)</option>
+                <option value="RJ">Rio de Janeiro (RJ)</option>
+                <option value="MG">Minas Gerais (MG)</option>
+                <option value="RS">Rio Grande do Sul (RS)</option>
+                <option value="PR">Paraná (PR)</option>
+                <option value="SC">Santa Catarina (SC)</option>
+                <option value="BA">Bahia (BA)</option>
+                <option value="PE">Pernambuco (PE)</option>
+                <option value="CE">Ceará (CE)</option>
+                <option value="GO">Goiás (GO)</option>
+                <option value="DF">Distrito Federal (DF)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="inst-responsavel">Diretor(a) / Responsável</label>
+              <input type="text" class="form-control" id="inst-responsavel" placeholder="Ex: Profa. Regina Vasconcellos">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inst-telefone">Telefone</label>
+              <input type="text" class="form-control" id="inst-telefone" placeholder="(11) 3456-7890">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inst-email">E-mail Institucional</label>
+            <input type="email" class="form-control" id="inst-email" placeholder="contato@escola.edu.br">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btn-cancelar-modal-inst">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Instituição</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Cadastro/Edição de Professor (RF02) -->
+  <div class="modal-overlay" id="modal-prof">
+    <div class="modal-content" style="max-width: 620px;">
+      <div class="modal-header">
+        <h3 id="modal-prof-titulo"><i class="fa-solid fa-chalkboard-user"></i> Novo Professor Avaliador</h3>
+        <button type="button" class="modal-close" id="btn-fechar-modal-prof" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-prof">
+        <input type="hidden" id="prof-id" value="">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="prof-nome">Nome Completo do Docente <span class="required">*</span></label>
+            <input type="text" class="form-control" id="prof-nome" placeholder="Ex: Carlos Eduardo de Oliveira" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="prof-cpf">CPF <span class="required">*</span></label>
+              <input type="text" class="form-control" id="prof-cpf" placeholder="000.000.000-00" required maxlength="14">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-cref">Registro CREF</label>
+              <input type="text" class="form-control" id="prof-cref" placeholder="Ex: 098452-G/SP">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prof-instituicao">Instituição Vinculada <span class="required">*</span></label>
+            <select class="form-control" id="prof-instituicao" required>
+              <!-- Preenchido via JS -->
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="prof-email">E-mail <span class="required">*</span></label>
+              <input type="email" class="form-control" id="prof-email" placeholder="professor@escola.edu.br" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-telefone">Telefone</label>
+              <input type="text" class="form-control" id="prof-telefone" placeholder="(11) 98111-2233">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btn-cancelar-modal-prof">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Professor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Barra Inferior de Navegação Mobile (Bottom Nav) -->
+  <nav class="mobile-bottom-nav">
+    <a href="../Dashboard/Dashboard.html" class="bottom-nav-item">
+      <i class="fa-solid fa-house"></i>
+      <span>Início</span>
+    </a>
+    <a href="../Alunos/alunos.html" class="bottom-nav-item">
+      <i class="fa-solid fa-user-graduate"></i>
+      <span>Alunos</span>
+    </a>
+    <a href="gestao.html" class="bottom-nav-item active">
+      <i class="fa-solid fa-school-flag"></i>
+      <span>Gestão</span>
+    </a>
+    <a href="../Avaliacao/avaliacao.html" class="bottom-nav-item">
+      <i class="fa-solid fa-clipboard-check"></i>
+      <span>Avaliar</span>
+    </a>
+    <a href="../Historico/historico.html" class="bottom-nav-item">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <span>Histórico</span>
+    </a>
+  </nav>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/nav.js"></script>
+  <script src="gestao.js"></script>
+</body>
+</html>

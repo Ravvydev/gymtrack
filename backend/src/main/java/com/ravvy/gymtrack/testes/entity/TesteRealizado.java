@@ -22,7 +22,13 @@ public class TesteRealizado {
     @Enumerated(EnumType.STRING)
     private TipoTesteFisico tipoTeste;
 
+    private Double tentativa1;
+
+    private Double tentativa2;
+
     private Double resultadoObtido;
+
+    private Integer tentativaVencedora;
 
     private String unidadeMedida;
 }

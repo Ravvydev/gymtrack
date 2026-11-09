@@ -14,6 +14,8 @@ public record ProfessorCreateRequest(
         @NotBlank
         String nome,
 
+        String cref,
+
         @NotNull
         LocalDate dataNascimento,
 

@@ -9,9 +9,15 @@ public record ResultadoTesteRequest(
         @NotNull
         TipoTesteFisico tipoTeste,
 
+        Double tentativa1,
+
+        Double tentativa2,
+
         @NotNull
         @Positive
-        Double resultado
+        Double resultado,
+
+        Integer tentativaVencedora
 
 ) {
 }

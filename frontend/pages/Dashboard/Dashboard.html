@@ -3,151 +3,345 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>projeto - Dashboard</title>
+  <title>GymTrack - Painel de Controle Oficial PROESP-Br</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
  
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
- 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/main.css">
   <link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
 
-  <div class="dashboard-container">
+  <div class="app-container">
     
-  
+    <!-- Sidebar Navegação Global -->
     <aside class="sidebar">
-      <div class="brand">
-        <i class="fa-solid fa-person-running"></i>
-        <span>PROJETO</span>
+      <div>
+        <div class="brand">
+          <div class="brand-icon-box">
+            <i class="fa-solid fa-person-running"></i>
+          </div>
+          <div class="brand-title-box">
+            <span class="brand-title">GymTrack</span>
+            <span class="brand-sub">PROESP-Br <span class="badge-ver">2021</span></span>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <div class="nav-section-title">Navegação Principal</div>
+          <ul>
+            <li class="active">
+              <a href="Dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Alunos/alunos.html">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Alunos</span>
+                <span class="badge-nav" id="nav-count-alunos">0</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Gestao/gestao.html">
+                <i class="fa-solid fa-school-flag"></i>
+                <span>Gestão Escolar</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Avaliacao/avaliacao.html">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>Nova Avaliação</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Historico/historico.html">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Histórico</span>
+                <span class="badge-nav" id="nav-count-avaliacoes">0</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="nav-section-title">Manual Oficial</div>
+          <ul>
+            <li>
+              <a href="../Guia/guia.html">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>Manual PROESP-Br</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-quote">
+          “A simplicidade é o grau máximo de sofisticação.”
+          <strong>— Leonardo Da Vinci / PROESP-Br</strong>
+        </div>
       </div>
 
-      <nav class="nav-menu">
-        <ul>
-          <li class="active"><a href="#"><i class="fa-solid fa-house"></i> Dashboard</a></li>
-          <li><a href="#"><i class="fa-solid fa-user-group"></i> Alunos</a></li>
-          <li><a href="#"><i class="fa-solid fa-square-check"></i> Avaliações</a></li>
-          <li><a href="#"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</a></li>
-        </ul>
-      </nav>
-
       <div class="sidebar-footer">
-        <ul>
-          <li><a href="#"><i class="fa-solid fa-gear"></i> Configurações</a></li>
-          <li><a href="#"><i class="fa-solid fa-right-from-bracket"></i> Sair</a></li>
-        </ul>
+        <a href="../onboarding/index.html?forcar=true"><i class="fa-solid fa-compass"></i> Onboarding</a>
+        <a href="../Guia/guia.html"><i class="fa-solid fa-circle-question"></i> Central de Ajuda</a>
+        <a href="../login/login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
       </div>
     </aside>
 
+    <!-- Conteúdo Principal -->
     <main class="main-content">
       
-     
-      <header class="header">
-        <div class="welcome">
-          <h1>Olá</h1>
-          <p>Aqui está um resumo das atividades de hoje.</p>
-        </div>
-        <div class="user-profile">
-          <div class="avatar">
-            <i class="fa-solid fa-user"></i>
+      <!-- Cabeçalho -->
+      <header class="top-header">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button class="mobile-toggle" aria-label="Abrir Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="header-title-box">
+            <h1 id="boas-vindas-titulo">Painel de Acompanhamento Físico</h1>
+            <p>Observatório escolar de aptidão física relacionada à saúde e ao desempenho motor</p>
           </div>
-          <div class="user-info">
-            <span class="name">perfil</span>
-            <span class="role">perfil</span>
+        </div>
+
+        <div class="header-actions">
+          <a href="../Avaliacao/avaliacao.html" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Nova Avaliação PROESP
+          </a>
+          <div class="user-profile">
+            <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="user-info">
+              <span class="name">Prof. Marcos André</span>
+              <span class="role">IFAL Palmeira dos Índios</span>
+            </div>
           </div>
         </div>
       </header>
 
+      <!-- Banner Hero -->
+      <section class="dashboard-hero-banner">
+        <div>
+          <span class="badge" style="background: rgba(255,255,255,0.2); color: #ffffff; margin-bottom: 10px;">
+            <i class="fa-solid fa-shield-halved"></i> Monitoramento Ativo PROESP-Br 2021
+          </span>
+          <h1>Visão Geral da Aptidão Física da Turma</h1>
+          <p>
+            Acompanhe o enquadramento dos estudantes nas <strong>Zonas Saudáveis</strong> e <strong>Zonas de Risco à Saúde</strong> conforme os pontos de corte oficiais do Projeto Esporte Brasil.
+          </p>
+        </div>
+        <div style="font-size: 72px; opacity: 0.2; margin-right: 20px;">
+          <i class="fa-solid fa-chart-pie"></i>
+        </div>
+      </section>
+
+      <!-- Grade de Estatísticas Oficiais PROESP -->
       <section class="stats-grid">
         <div class="card stat-card">
           <div class="card-icon blue-light">
-            <i class="fa-solid fa-user-group"></i>
+            <i class="fa-solid fa-users"></i>
           </div>
-          <p class="stat-title">Total de alunos</p>
-          <p class="stat-value"></p>
+          <div>
+            <p class="stat-title">Estudantes Cadastrados</p>
+            <p class="stat-value" id="stat-total-alunos">0</p>
+          </div>
+          <span style="font-size: 12px; color: var(--text-muted);">Total de alunos sob acompanhamento</span>
         </div>
 
         <div class="card stat-card">
           <div class="card-icon green-light">
-            <i class="fa-regular fa-circle-check"></i>
+            <i class="fa-solid fa-heart-pulse"></i>
           </div>
-          <p class="stat-title">Avaliações realizadas</p>
-          <p class="stat-value"></p>
+          <div>
+            <p class="stat-title">Alunos em Zona Saudável</p>
+            <p class="stat-value" id="stat-zona-saudavel" style="color: var(--zona-saudavel);">0</p>
+          </div>
+          <span style="font-size: 12px; color: var(--zona-saudavel); font-weight: 700;">
+            <i class="fa-solid fa-circle-check"></i> Dentro dos pontos de corte
+          </span>
         </div>
 
         <div class="card stat-card">
           <div class="card-icon red-light">
-            <i class="fa-regular fa-clock"></i>
+            <i class="fa-solid fa-triangle-exclamation"></i>
           </div>
-          <p class="stat-title">Avaliações pendentes</p>
-          <p class="stat-value"></p>
+          <div>
+            <p class="stat-title">Alunos em Zona de Risco</p>
+            <p class="stat-value" id="stat-zona-risco" style="color: var(--zona-risco);">0</p>
+          </div>
+          <span style="font-size: 12px; color: var(--zona-risco); font-weight: 700;">
+            <i class="fa-solid fa-circle-exclamation"></i> Requerem atenção pedagógica
+          </span>
+        </div>
+
+        <div class="card stat-card">
+          <div class="card-icon gold-light">
+            <i class="fa-solid fa-clipboard-check"></i>
+          </div>
+          <div>
+            <p class="stat-title">Avaliações Completas</p>
+            <p class="stat-value" id="stat-avaliacoes-feitas">0</p>
+          </div>
+          <span style="font-size: 12px; color: var(--proesp-gold); font-weight: 700;">
+            Com 2 tentativas registradas
+          </span>
         </div>
       </section>
 
-      
+      <!-- Grid Principal (Gráfico de Evolução + Ações Rápidas) -->
       <section class="content-grid">
         
-        
+        <!-- Card do Gráfico -->
         <div class="card chart-card">
-          <h2>Evolução do IMC (média da turma)</h2>
+          <div class="card-header-flex">
+            <div>
+              <h2><i class="fa-solid fa-chart-line" style="color: var(--proesp-blue);"></i> Curva Média de Aptidão Física e IMC</h2>
+              <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">
+                Média dos valores antropométricos da turma nos últimos ciclos de avaliação
+              </p>
+            </div>
+            <span class="badge badge-saudavel">Adequado</span>
+          </div>
+
           <div class="chart-placeholder">
-           
             <div class="chart-y-axis">
-              <span>30</span>
-              <span>32</span>
-              <span>28</span>
+              <span>26</span>
+              <span>23</span>
+              <span>20</span>
+              <span>17</span>
               <span>14</span>
-              <span>0</span>
             </div>
             <div class="chart-body">
               <svg viewBox="0 0 500 150" class="chart-svg">
-                <path d="M 20,40 Q 120,40 130,40 T 250,65 T 370,65 T 480,40 L 480,140 L 20,140 Z" fill="#f0edfd" />
-                <path d="M 20,40 L 130,40 L 250,65 L 370,65 L 480,40" fill="none" stroke="#6C38F8" stroke-width="3" />
-                <circle cx="20" cy="40" r="5" fill="#6C38F8" />
-                <circle cx="130" cy="40" r="5" fill="#6C38F8" />
-                <circle cx="250" cy="65" r="5" fill="#6C38F8" />
-                <circle cx="370" cy="65" r="5" fill="#6C38F8" />
-                <circle cx="480" cy="40" r="5" fill="#6C38F8" />
+                <defs>
+                  <linearGradient id="gradient-chart" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2563eb" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#2563eb" stop-opacity="0.0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M 20,70 Q 120,60 130,62 T 250,55 T 370,58 T 480,50 L 480,140 L 20,140 Z" fill="url(#gradient-chart)" />
+                <path d="M 20,70 L 130,62 L 250,55 L 370,58 L 480,50" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round" />
+                <circle cx="20" cy="70" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
+                <circle cx="130" cy="62" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
+                <circle cx="250" cy="55" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
+                <circle cx="370" cy="58" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
+                <circle cx="480" cy="50" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
               </svg>
               <div class="chart-x-axis">
-                <span>Mar</span>
-                <span>Abr</span>
-                <span>Mai</span>
-                <span>Jun</span>
-                <span>Jul</span>
+                <span>Ciclo 1</span>
+                <span>Ciclo 2</span>
+                <span>Ciclo 3</span>
+                <span>Ciclo 4</span>
+                <span>Atual</span>
               </div>
             </div>
           </div>
 
-          <div class="students-tags">
-            <div class="tag-item">
-              <span>aluno</span>
-              <span class="badge">Ativo</span>
+          <div style="border-top: 1px solid var(--border-subtle); padding-top: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">Estudantes sob Avaliação Recente:</span>
+              <a href="../Alunos/alunos.html" style="font-size: 12.5px; color: var(--proesp-blue); text-decoration: none; font-weight: 700;">Ver todos &rarr;</a>
             </div>
-            <div class="tag-item">
-              <span>aluno</span>
-              <span class="badge">Ativo</span>
+            <div class="students-tags" id="dashboard-recent-students">
+              <!-- Renderizado via JS -->
             </div>
           </div>
         </div>
 
-      
+        <!-- Card de Ações Rápidas -->
         <div class="card actions-card">
-          <h2>Ações rápidas</h2>
+          <h2><i class="fa-solid fa-bolt" style="color: var(--proesp-gold);"></i> Operações PROESP</h2>
           <div class="action-buttons">
-            <button class="btn btn-blue"><i class="fa-solid fa-plus"></i> Novo aluno</button>
-            <button class="btn btn-blue"><i class="fa-solid fa-plus"></i> Nova avaliação</button>
-            <button class="btn btn-blue">Alunos em destaque</button>
+            <a href="../Avaliacao/avaliacao.html" class="btn btn-primary">
+              <i class="fa-solid fa-clipboard-check"></i> Ficha de Avaliação Física
+            </a>
+            <a href="../Alunos/alunos.html" class="btn btn-outline">
+              <i class="fa-solid fa-user-plus"></i> Cadastrar Novo Aluno
+            </a>
+            <a href="../Historico/historico.html" class="btn btn-outline">
+              <i class="fa-solid fa-clock-rotate-left"></i> Histórico & Impressão
+            </a>
+            <a href="../Guia/guia.html" class="btn btn-outline" style="border-color: var(--proesp-blue); color: var(--proesp-blue);">
+              <i class="fa-solid fa-book-bookmark"></i> Manual & Vídeos Tutoriais
+            </a>
+          </div>
+
+          <!-- Lembrete Pedagógico Oficial -->
+          <div style="margin-top: 24px; padding: 14px; background: #f8fafc; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+            <strong style="font-size: 12px; color: var(--proesp-blue); display: flex; align-items: center; gap: 6px;">
+              <i class="fa-solid fa-lightbulb"></i> Diretriz do Manual (Pág. 5):
+            </strong>
+            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px; line-height: 1.5;">
+              As avaliações do PROESP-Br garantem precisão com baixo custo de materiais. Em todos os 7 testes, <strong>2 tentativas são executadas</strong> para respeitar a adaptação motora do aluno.
+            </p>
           </div>
         </div>
 
+      </section>
+
+      <!-- Seção: Últimas Avaliações Registradas -->
+      <section class="card">
+        <div class="card-header-flex">
+          <div>
+            <h2 class="card-title"><i class="fa-solid fa-file-waveform"></i> Últimas Avaliações Físicas Registradas</h2>
+            <p class="card-subtitle">Resultados computados com maior desempenho e enquadramento de saúde</p>
+          </div>
+          <a href="../Historico/historico.html" class="btn btn-outline btn-sm">Ver Todas</a>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table-custom">
+            <thead>
+              <tr>
+                <th>Estudante</th>
+                <th>Data</th>
+                <th>Massa / Estatura</th>
+                <th>IMC Oficial</th>
+                <th>Corrida 6 min</th>
+                <th>Corrida 20m</th>
+                <th>Flexibilidade</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="dashboard-ultimas-avaliacoes-body">
+              <!-- Renderizado via JS -->
+            </tbody>
+          </table>
+        </div>
       </section>
 
     </main>
 
   </div>
 
+  <!-- Barra Inferior de Navegação Mobile (Bottom Nav) -->
+  <nav class="mobile-bottom-nav">
+    <a href="Dashboard.html" class="bottom-nav-item active">
+      <i class="fa-solid fa-house"></i>
+      <span>Início</span>
+    </a>
+    <a href="../Alunos/alunos.html" class="bottom-nav-item">
+      <i class="fa-solid fa-user-graduate"></i>
+      <span>Alunos</span>
+    </a>
+    <a href="../Avaliacao/avaliacao.html" class="bottom-nav-item">
+      <i class="fa-solid fa-clipboard-check"></i>
+      <span>Avaliar</span>
+    </a>
+    <a href="../Historico/historico.html" class="bottom-nav-item">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <span>Histórico</span>
+    </a>
+    <a href="../Guia/guia.html" class="bottom-nav-item">
+      <i class="fa-solid fa-book-bookmark"></i>
+      <span>Manual</span>
+    </a>
+  </nav>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/nav.js"></script>
+  <script src="dashboard.js"></script>
 </body>
 </html>

@@ -10,6 +10,10 @@ public record InstituicaoCreateRequest(
         @NotBlank
         String nome,
 
+        String rede,
+
+        String responsavel,
+
         @NotNull
         Long enderecoId,
 

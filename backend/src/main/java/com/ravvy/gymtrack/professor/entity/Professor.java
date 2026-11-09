@@ -27,6 +27,9 @@ public class Professor {
     @Column(name = "nome",  nullable = false)
     private String nome;
 
+    @Column(name = "cref", length = 30)
+    private String cref;
+
     @Embedded
     private Cpf cpf;
 

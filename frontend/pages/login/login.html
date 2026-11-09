@@ -1,73 +1,245 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tela de Login</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="/fontawesome-free-7.3.0-web/css/all.css" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymTrack - Login Oficial PROESP-Br</title>
+  
+  <!-- Fontes & Ícones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-    <div class="container">
 
-        <div class="login-box">
-            <h1>Bem-vindo</h1>
-            <p>Entre com as suas credenciais para acessar o sistema.</p>
+  <!-- Notificação Toast -->
+  <div id="auth-toast" class="auth-toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-message">Mensagem de feedback</span>
+  </div>
 
-            <!--Formulário-->
-            <form>
+  <div class="auth-wrapper">
 
-                <!--Grupo do e-mail-->
-                <div class="input-group">
-                    
-                    <label for="email"> <i class="fa-solid fa-envelope"></i> E-mail:</label>
-                    
-                    <input 
-                        type="email"
-                        id="email"
-                        placeholder="Digite seu e-mail"
-                        required
-                    >
-                        
-                </div>
-
-                <!--Grupo da senha-->
-                <div class="input-group">
-                    <label for="password"> <i class="fa-solid fa-lock"></i> Senha:</label>
-
-                    <input 
-                        type="password"
-                        id="password"
-                        placeholder="Digite sua senha"
-                        required
-                    >
-                </div>
-
-                <!-- Linha inferior -->
-                <div class="options">
-
-                    <!-- Checkbox -->
-                    <div class="remember">
-                        <input type="checkbox" id="lembrar">
-
-                        <label for="lembrar">Lembrar-me</label>
-                    </div>
-
-                    <!-- Recuperar a senha -->
-                    <a href="/frontend/pages/forgot-password/forgot-password.html">Esqueceu a senha?</a>
-                </div>
-
-                <!-- Botão -->
-                <button type="submit">
-                    Entrar
-                </button>
-            </form>
-
-            <div class="register">
-                Não possui conta? <a href="/frontend/pages/Cadastro/cadastro.html">Cadastre-se</a>
-            </div>
+    <!-- Lado Esquerdo / Hero Visual Oficial PROESP -->
+    <div class="auth-hero-pane">
+      <div class="auth-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-bolt-lightning"></i>
         </div>
+        <div class="brand-text">
+          <h2>GymTrack</h2>
+          <span class="brand-badge">PROESP-Br 2021</span>
+        </div>
+      </div>
+
+      <div class="hero-main-content">
+        <div class="hero-tag">
+          <i class="fa-solid fa-award"></i> Padrão UFRGS / CNPq
+        </div>
+        <h1>Avaliação Física Escolar Baseada em Evidências</h1>
+        <p>Acompanhe a aptidão física e a saúde de crianças e jovens com critérios normativos oficiais, laudos automáticos e acompanhamento evolutivo.</p>
+
+        <ul class="hero-features">
+          <li class="hero-feature-item">
+            <i class="fa-solid fa-check"></i>
+            <span>Classificação em Zona Saudável vs. Risco à Saúde</span>
+          </li>
+          <li class="hero-feature-item">
+            <i class="fa-solid fa-check"></i>
+            <span>Protocolo dos 7 Testes Motores com 2 Tentativas</span>
+          </li>
+          <li class="hero-feature-item">
+            <i class="fa-solid fa-check"></i>
+            <span>Histórico Longitudinal e Comparador de Evolução</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero-footer-quote">
+        “A simplicidade é o grau máximo de sofisticação.”
+        <strong>— Projeto Esporte Brasil • Manual 2021</strong>
+      </div>
     </div>
+
+    <!-- Lado Direito / Formulário de Acesso -->
+    <div class="auth-form-pane">
+      
+      <div class="form-header">
+        <h2>Acesse sua conta</h2>
+        <p>Insira seus dados para gerenciar seus alunos e avaliações</p>
+      </div>
+
+      <form id="form-login">
+        
+        <!-- Campo E-mail -->
+        <div class="input-group">
+          <label class="input-label" for="login-email">
+            <span>E-mail institucional ou pessoal</span>
+          </label>
+          <div class="input-control-box">
+            <i class="fa-solid fa-envelope input-icon"></i>
+            <input 
+              type="email" 
+              id="login-email" 
+              name="email" 
+              value="carlos.eduardo@gymtrack.edu.br" 
+              placeholder="seu.email@escola.edu.br" 
+              required
+              autocomplete="email"
+            >
+          </div>
+        </div>
+
+        <!-- Campo Senha -->
+        <div class="input-group">
+          <label class="input-label" for="login-senha">
+            <span>Sua senha</span>
+          </label>
+          <div class="input-control-box">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input 
+              type="password" 
+              id="login-senha" 
+              name="senha" 
+              value="123456" 
+              placeholder="Digite sua senha" 
+              required
+              autocomplete="current-password"
+            >
+            <button type="button" class="btn-toggle-pass" id="btn-toggle-senha" title="Mostrar/Ocultar senha" aria-label="Mostrar ou ocultar senha">
+              <i class="fa-regular fa-eye" id="icon-toggle-senha"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Linha de Opções -->
+        <div class="form-options-row">
+          <label class="remember-label" for="lembrar-login">
+            <input type="checkbox" id="lembrar-login" checked>
+            <span>Manter conectado</span>
+          </label>
+          <a href="../forgot-password/forgot-password.html" class="forgot-link">Esqueceu a senha?</a>
+        </div>
+
+        <!-- Botão Entrar -->
+        <button type="submit" class="btn-submit" id="btn-submit-login">
+          <span>Entrar no Sistema</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+      </form>
+
+      <!-- Acesso Rápido de Demonstração -->
+      <div class="demo-shortcuts">
+        <div class="demo-title">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Acesso rápido de teste:
+        </div>
+        <div class="demo-buttons">
+          <button type="button" class="btn-demo-pill" id="demo-prof" title="Preencher dados de Professor">
+            <i class="fa-solid fa-chalkboard-user" style="color: var(--proesp-blue);"></i> Prof. Avaliador
+          </button>
+          <button type="button" class="btn-demo-pill" id="demo-aluno" title="Preencher dados de Aluno">
+            <i class="fa-solid fa-user-graduate" style="color: var(--zona-saudavel);"></i> Estudante
+          </button>
+        </div>
+      </div>
+
+      <!-- Links Adicionais -->
+      <div class="form-footer-nav">
+        Não tem uma conta? <a href="../Cadastro/cadastro.html">Cadastre-se gratuitamente</a>
+      </div>
+
+      <a href="../onboarding/index.html?forcar=true" class="onboarding-banner-link">
+        <i class="fa-solid fa-compass"></i> É novo por aqui? Faça o Onboarding Guiado
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/storage.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('form-login');
+      const emailInput = document.getElementById('login-email');
+      const senhaInput = document.getElementById('login-senha');
+      const btnToggle = document.getElementById('btn-toggle-senha');
+      const iconToggle = document.getElementById('icon-toggle-senha');
+      const btnSubmit = document.getElementById('btn-submit-login');
+      const toast = document.getElementById('auth-toast');
+      const toastMsg = document.getElementById('toast-message');
+
+      function exibirToast(mensagem, tipo = 'success') {
+        toastMsg.textContent = mensagem;
+        toast.className = `auth-toast ${tipo} show`;
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3200);
+      }
+
+      // Toggle Mostrar/Ocultar Senha
+      btnToggle.addEventListener('click', () => {
+        const isPass = senhaInput.type === 'password';
+        senhaInput.type = isPass ? 'text' : 'password';
+        iconToggle.className = isPass ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+      });
+
+      // Atalhos Demo
+      document.getElementById('demo-prof').addEventListener('click', () => {
+        emailInput.value = 'marcos.andre@ifal.edu.br';
+        senhaInput.value = '123456';
+        exibirToast('Credenciais do Prof. Marcos André (IFAL Palmeira dos Índios) aplicadas!', 'success');
+      });
+
+      document.getElementById('demo-aluno').addEventListener('click', () => {
+        emailInput.value = 'gabriel.torres@ifal.edu.br';
+        senhaInput.value = 'aluno123';
+        exibirToast('Credenciais de Gabriel Torres (IFAL 1º Ano Info) aplicadas!', 'success');
+      });
+
+      // Submit do Login
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const email = emailInput.value.trim();
+        const senha = senhaInput.value;
+
+        if (!email || !senha) {
+          exibirToast('Preencha seu e-mail e senha.', 'error');
+          return;
+        }
+
+        btnSubmit.disabled = true;
+        btnSubmit.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Acessando...</span>`;
+
+        setTimeout(() => {
+          // Atualiza perfil no storage
+          if (window.GymTrack) {
+            const isAluno = email.toLowerCase().includes('aluno') || email.toLowerCase().includes('gabriel') || email.toLowerCase().includes('lucas');
+            window.GymTrack.setUsuario({
+              nome: isAluno ? 'Gabriel Torres de Lima' : 'Prof. Marcos André',
+              papel: isAluno ? 'Estudante (1º Ano Info - IFAL)' : 'Professor de Educação Física (IFAL Palmeira dos Índios)',
+              email: email,
+              escola: 'Instituto Federal de Alagoas - IFAL Campus Palmeira dos Índios',
+              cidade: 'Palmeira dos Índios',
+              estado: 'AL',
+              tipo: isAluno ? 'aluno' : 'professor'
+            });
+          }
+
+          exibirToast('Login realizado com sucesso! Redirecionando...', 'success');
+
+          setTimeout(() => {
+            window.location.href = '../Dashboard/Dashboard.html';
+          }, 800);
+        }, 600);
+      });
+    });
+  </script>
 </body>
 </html>

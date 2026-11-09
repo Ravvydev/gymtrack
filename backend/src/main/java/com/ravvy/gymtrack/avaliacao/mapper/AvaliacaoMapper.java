@@ -46,6 +46,13 @@ public interface AvaliacaoMapper {
             target = "dataAvaliacao",
             expression = "java(LocalDate.now())"
     )
+    @Mapping(source = "request.cidade", target = "cidade")
+    @Mapping(source = "request.estado", target = "estado")
+    @Mapping(source = "request.etiquetaCiclo", target = "etiquetaCiclo")
+    @Mapping(source = "request.adaptada", target = "adaptada")
+    @Mapping(source = "request.tipoDeficiencia", target = "tipoDeficiencia")
+    @Mapping(source = "request.detalhesAdaptacao", target = "detalhesAdaptacao")
+    @Mapping(source = "request.observacoes", target = "observacoes")
     @Mapping(source = "request.peso", target = "peso")
     @Mapping(source = "request.altura", target = "altura")
     @Mapping(source = "request.envergadura", target = "envergadura")
@@ -132,8 +139,20 @@ public interface AvaliacaoMapper {
                                     testeRequest.tipoTeste()
                             );
 
+                            teste.setTentativa1(
+                                    testeRequest.tentativa1()
+                            );
+
+                            teste.setTentativa2(
+                                    testeRequest.tentativa2()
+                            );
+
                             teste.setResultadoObtido(
                                     testeRequest.resultado()
+                            );
+
+                            teste.setTentativaVencedora(
+                                    testeRequest.tentativaVencedora()
                             );
 
                             teste.setUnidadeMedida(
@@ -155,12 +174,8 @@ public interface AvaliacaoMapper {
             AvaliacaoUploadRequest request,
             @MappingTarget Avaliacao avaliacao
     ) {
-        // Remove os testes antigos.
-        // Como a relação possui orphanRemoval = true,
-        // eles também serão removidos do banco.
         avaliacao.getTestesRealizados().clear();
 
-        // Cria os testes atualizados.
         request.testesRealizados().forEach(
                 testeRequest -> {
 
@@ -172,8 +187,20 @@ public interface AvaliacaoMapper {
                             testeRequest.tipoTeste()
                     );
 
+                    teste.setTentativa1(
+                            testeRequest.tentativa1()
+                    );
+
+                    teste.setTentativa2(
+                            testeRequest.tentativa2()
+                    );
+
                     teste.setResultadoObtido(
                             testeRequest.resultado()
+                    );
+
+                    teste.setTentativaVencedora(
+                            testeRequest.tentativaVencedora()
                     );
 
                     teste.setUnidadeMedida(

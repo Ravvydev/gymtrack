@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymTrack - Ficha Oficial de Avaliação PROESP-Br</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="avaliacao.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navegação Global -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon-box">
+            <i class="fa-solid fa-person-running"></i>
+          </div>
+          <div class="brand-title-box">
+            <span class="brand-title">GymTrack</span>
+            <span class="brand-sub">PROESP-Br <span class="badge-ver">2021</span></span>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <div class="nav-section-title">Navegação Principal</div>
+          <ul>
+            <li>
+              <a href="../Dashboard/Dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Alunos/alunos.html">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Alunos</span>
+                <span class="badge-nav" id="nav-count-alunos">0</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Gestao/gestao.html">
+                <i class="fa-solid fa-school-flag"></i>
+                <span>Gestão Escolar</span>
+              </a>
+            </li>
+            <li class="active">
+              <a href="avaliacao.html">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>Nova Avaliação</span>
+              </a>
+            </li>
+            <li>
+              <a href="../Historico/historico.html">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Histórico</span>
+                <span class="badge-nav" id="nav-count-avaliacoes">0</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="nav-section-title">Manual Oficial</div>
+          <ul>
+            <li>
+              <a href="../Guia/guia.html">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>Manual PROESP-Br</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-quote">
+          “A simplicidade é o grau máximo de sofisticação.”
+          <strong>— Leonardo Da Vinci / PROESP-Br</strong>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="../onboarding/index.html?forcar=true"><i class="fa-solid fa-compass"></i> Onboarding</a>
+        <a href="../Guia/guia.html"><i class="fa-solid fa-circle-question"></i> Central de Ajuda</a>
+        <a href="../login/login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+      
+      <!-- Cabeçalho -->
+      <header class="top-header">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button class="mobile-toggle" aria-label="Abrir Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="header-title-box">
+            <h1>Ficha de Avaliação Física Escolar (PROESP-Br)</h1>
+            <p>Registro de medidas antropométricas e testes motores com 2 tentativas e classificação oficial de saúde</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <a href="../Guia/guia.html#tab-testes" class="btn btn-outline" target="_blank">
+            <i class="fa-solid fa-book-open"></i> Consultar Protocolos
+          </a>
+          <div class="user-profile">
+            <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="user-info">
+              <span class="name">Prof. Marcos André</span>
+              <span class="role">IFAL Palmeira dos Índios</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <form id="form-avaliacao" class="avaliacao-grid">
+        
+        <!-- ==============================================
+             1. SELEÇÃO DO ALUNO E DADOS DO AVALIADOR
+             ============================================== -->
+        <section class="section-box">
+          <div class="section-header">
+            <h2 class="section-title">
+              <i class="fa-solid fa-user-check"></i> 1. Identificação do Aluno e Localidade
+            </h2>
+            <span class="badge badge-primary">Passo Obrigatório</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" style="grid-column: span 2;">
+              <label class="form-label" for="select-aluno">
+                Aluno Selecionado (o aluno deve estar previamente cadastrado) <span class="required">*</span>
+              </label>
+              <div style="display: flex; gap: 10px;">
+                <select class="form-control" id="select-aluno" required style="font-weight: 700;">
+                  <option value="">Selecione um aluno cadastrado no sistema...</option>
+                </select>
+                <a href="../Alunos/alunos.html" class="btn btn-outline" title="Cadastrar novo aluno" style="white-space: nowrap;">
+                  <i class="fa-solid fa-user-plus"></i> Novo Aluno
+                </a>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="data-avaliacao">
+                Data da Avaliação <span class="required">*</span>
+              </label>
+              <input type="date" class="form-control" id="data-avaliacao" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="etiqueta-ciclo">
+                Ciclo / Etapa de Avaliação
+              </label>
+              <select class="form-control" id="etiqueta-ciclo">
+                <option value="1º Ciclo (Diagnóstica / Início do Ano)">1º Ciclo (Diagnóstica / Início do Ano)</option>
+                <option value="2º Ciclo (Semestral / Meio do Ano)">2º Ciclo (Semestral / Meio do Ano)</option>
+                <option value="3º Ciclo (Final / Somativa)">3º Ciclo (Final / Somativa)</option>
+                <option value="Reavaliação Pontual">Reavaliação Pontual</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Card de Detalhes do Aluno Selecionado -->
+          <div class="student-selected-card" id="student-summary-card">
+            <div class="student-selected-avatar" id="summary-avatar">AL</div>
+            <div class="student-selected-details">
+              <div>
+                <div class="detail-item-label">Estudante</div>
+                <div class="detail-item-value" id="summary-nome">-</div>
+              </div>
+              <div>
+                <div class="detail-item-label">Matrícula Escolar</div>
+                <div class="detail-item-value" id="summary-matricula">-</div>
+              </div>
+              <div>
+                <div class="detail-item-label">Idade / Sexo (PROESP)</div>
+                <div class="detail-item-value" id="summary-idade-sexo">-</div>
+              </div>
+              <div>
+                <div class="detail-item-label">Turma & Escola</div>
+                <div class="detail-item-value" id="summary-turma">-</div>
+              </div>
+              <div>
+                <div class="detail-item-label">Professor do Aluno</div>
+                <div class="detail-item-value" id="summary-professor">-</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-top: 18px;">
+            <div class="form-group">
+              <label class="form-label" for="nome-avaliador">
+                Professor / Avaliador Responsável <span class="required">*</span>
+              </label>
+              <div style="display: flex; gap: 8px;">
+                <select class="form-control" id="nome-avaliador" required style="font-weight: 600;">
+                  <option value="">Selecione o professor avaliador...</option>
+                </select>
+                <a href="../Gestao/gestao.html" class="btn btn-outline" target="_blank" title="Gerenciar Professores Cadastrados" style="white-space: nowrap; padding: 8px 12px; font-size: 13px;">
+                  <i class="fa-solid fa-user-tie"></i> Professores
+                </a>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cidade-avaliacao">
+                Cidade <span class="required">*</span>
+              </label>
+              <input type="text" class="form-control" id="cidade-avaliacao" placeholder="Ex: Porto Alegre" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="estado-avaliacao">
+                Estado (UF) <span class="required">*</span>
+              </label>
+              <select class="form-control" id="estado-avaliacao" required>
+                <option value="">Selecione a UF</option>
+                <option value="AC">Acre (AC)</option>
+                <option value="AL">Alagoas (AL)</option>
+                <option value="AP">Amapá (AP)</option>
+                <option value="AM">Amazonas (AM)</option>
+                <option value="BA">Bahia (BA)</option>
+                <option value="CE">Ceará (CE)</option>
+                <option value="DF">Distrito Federal (DF)</option>
+                <option value="ES">Espírito Santo (ES)</option>
+                <option value="GO">Goiás (GO)</option>
+                <option value="MA">Maranhão (MA)</option>
+                <option value="MT">Mato Grosso (MT)</option>
+                <option value="MS">Mato Grosso do Sul (MS)</option>
+                <option value="MG">Minas Gerais (MG)</option>
+                <option value="PA">Pará (PA)</option>
+                <option value="PB">Paraíba (PB)</option>
+                <option value="PR">Paraná (PR)</option>
+                <option value="PE">Pernambuco (PE)</option>
+                <option value="PI">Piauí (PI)</option>
+                <option value="RJ">Rio de Janeiro (RJ)</option>
+                <option value="RN">Rio Grande do Norte (RN)</option>
+                <option value="RS">Rio Grande do Sul (RS)</option>
+                <option value="RO">Rondônia (RO)</option>
+                <option value="RR">Roraima (RR)</option>
+                <option value="SC">Santa Catarina (SC)</option>
+                <option value="SP" selected>São Paulo (SP)</option>
+                <option value="SE">Sergipe (SE)</option>
+                <option value="TO">Tocantins (TO)</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================
+             2. MEDIDAS CORPORAIS (ANTROPOMETRIA PROESP-BR)
+             ============================================== -->
+        <section class="section-box">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">
+                <i class="fa-solid fa-ruler-combined"></i> 2. Medidas Corporais (Dimensão Antropométrica)
+              </h2>
+              <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">
+                Conforme as diretrizes das páginas 7 a 9 do manual (1 casa decimal).
+              </p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=j-9_DJwJYFk" target="_blank" class="badge badge-video">
+              <i class="fa-brands fa-youtube"></i> Vídeos Oficiais
+            </a>
+          </div>
+
+          <div class="medidas-grid">
+            <div class="form-group">
+              <label class="form-label" for="medida-massa">
+                Massa Corporal (Peso) <span class="required">*</span>
+              </label>
+              <div class="tentativa-field">
+                <div class="input-wrapper">
+                  <input type="number" step="0.1" min="15" max="250" class="form-control" id="medida-massa" placeholder="62.5" required>
+                  <span class="unit">kg</span>
+                </div>
+              </div>
+              <span class="form-help">Balança portátil até 500g (descalço, roupa leve)</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="medida-estatura">
+                Estatura (Altura) <span class="required">*</span>
+              </label>
+              <div class="tentativa-field">
+                <div class="input-wrapper">
+                  <input type="number" step="0.1" min="80" max="250" class="form-control" id="medida-estatura" placeholder="174.0" required>
+                  <span class="unit">cm</span>
+                </div>
+              </div>
+              <span class="form-help">Estadiômetro ou fita a 100cm com esquadro</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="medida-envergadura">
+                Envergadura <span class="required">*</span>
+              </label>
+              <div class="tentativa-field">
+                <div class="input-wrapper">
+                  <input type="number" step="0.1" min="80" max="260" class="form-control" id="medida-envergadura" placeholder="178.0" required>
+                  <span class="unit">cm</span>
+                </div>
+              </div>
+              <span class="form-help">Braços abertos a 90° de frente para a parede</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="medida-cintura">
+                Perímetro da Cintura (PC) <span class="required">*</span>
+              </label>
+              <div class="tentativa-field">
+                <div class="input-wrapper">
+                  <input type="number" step="0.1" min="40" max="180" class="form-control" id="medida-cintura" placeholder="73.0" required>
+                  <span class="unit">cm</span>
+                </div>
+              </div>
+              <span class="form-help">Ponto médio entre última costela e crista ilíaca</span>
+            </div>
+          </div>
+
+          <!-- Índices Calculados Automaticamente com Classificação PROESP -->
+          <div class="calculated-box">
+            <div class="calculated-item">
+              <span class="label">Equação do IMC (kg/m²)</span>
+              <span class="value" id="calc-imc">--</span>
+              <div id="calc-imc-badge" class="badge badge-primary" style="margin-top: 6px; width: fit-content;">
+                Aguardando massa e estatura
+              </div>
+              <span id="calc-imc-corte" style="font-size: 11px; color: var(--text-muted); margin-top: 4px;"></span>
+            </div>
+
+            <div class="calculated-item">
+              <span class="label">Razão Cintura-Estatura (RCE)</span>
+              <span class="value" id="calc-rce">--</span>
+              <div id="calc-rce-badge" class="badge badge-primary" style="margin-top: 6px; width: fit-content;">
+                Aguardando cintura e estatura
+              </div>
+              <span id="calc-rce-corte" style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">
+                Corte PROESP: 0,50 (Valores &le; 0,50 = Zona Saudável)
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================
+             3. TESTES FÍSICOS (2 TENTATIVAS & PRIORIZAÇÃO)
+             ============================================== -->
+        <section class="section-box">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">
+                <i class="fa-solid fa-stopwatch-20"></i> 3. Bateria Oficial dos 7 Testes Físicos Motores
+              </h2>
+              <p style="font-size: 13px; color: var(--text-muted); margin-top: 3px;">
+                Preencha as <strong>duas tentativas</strong>. O sistema prioriza automaticamente o maior desempenho e classifica na tabela oficial do PROESP-Br.
+              </p>
+            </div>
+            <span class="badge badge-saudavel">
+              <i class="fa-solid fa-award"></i> Priorização Automática Ativa
+            </span>
+          </div>
+
+          <div class="tests-cards-grid">
+            
+            <!-- 1. Corrida de 6 minutos -->
+            <div class="test-card" data-teste="corrida6min" data-tipo="maior">
+              <div>
+                <div class="test-card-header">
+                  <div class="test-icon"><i class="fa-solid fa-person-running"></i></div>
+                  <div class="test-info">
+                    <h4>1. Corrida / Caminhada de 6 Minutos</h4>
+                    <p>Aptidão Cardiorrespiratória (Pág. 12 do Manual)</p>
+                    <a href="https://www.youtube.com/watch?v=1YxMuyf6cVs" target="_blank" class="test-video-link">
+                      <i class="fa-brands fa-youtube"></i> Ver vídeo do teste
+                    </a>
+                  </div>
+                </div>
+
+                <div class="tentativas-row">
+                  <div class="tentativa-field">
+                    <label>Tentativa 1</label>
+                    <div class="input-wrapper">
+                      <input type="number" step="1" min="0" placeholder="0" class="input-t1" id="t1-corrida6min">
+                      <span class="unit">m</span>
+                    </div>
+                  </div>
+                  <div class="tentativa-field">
+                    <label>Tentativa 2</label>
+                    <div class="input-wrapper">
+                      <input type="number" step="1" min="0" placeholder="0" class="input-t2" id="t2-corrida6min">
+                      <span class="unit">m</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="best-result-bar" id="result-corrida6min">
+                  <span class="label"><i class="fa-solid fa-trophy"></i> Maior Desempenho:</span>
+                  <span class="value" id="val-corrida6min">-- m</span>
+                </div>
+                <div class="proesp-health-badge" id="badge-proesp-corrida6min"></div>
+              </div>
+            </div>
+
+            <!-- 2. Abdominais em 1 minuto -->
+            <div class="test-card" data-teste="abdominais1min" data-tipo="maior">
+              <div>
+                <div class="test-card-header">
+                  <div class="test-icon"><i class="fa-solid fa-dumbbell"></i></div>
+                  <div class="test-info">
+                    <h4>2. Abdominais em 1 Minuto</h4>
+                    <p>Resistência Muscular Localizada (Pág. 11 do Manual)</p>
+                    <a href="https://www.youtube.com/watch?v=Y2ppstBWUfg" target="_blank" class="test-video-link">
+                      <i class="fa-brands fa-youtube"></i> Ver vídeo do teste
+                    </a>
+                  </div>
+                </div>
+
+                <div class="tentativas-row">
+                  <div class="tentativa-field">
+                    <label>Tentativa 1</label>
+                    <div class="input-wrapper">
+                      <input type="number" step="1" min="0" placeholder="0" class="input-t1" id="t1-abdominais1min">
+                      <span class="unit">reps</span>
+                    </div>
+                  </div>
+                  <div class="tentativa-field">
+                    <label>Tentativa 2</label>
+                    <div class="input-wrapper">
+                      <input type="number" step="1" min="0" placeholder="0" class="input-t2" id="t2-abdominais1min">
+                      <span class="unit">reps</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="best-result-bar" id="result-abdominais1min">
+                  <span class="label"><i class="fa-solid fa-trophy"></i> Maior Desempenho:</span>
+                  <span class="value" id="val-abdominais1min">-- reps</span>
+                </div>
+                <div class="proesp-health-badge" id="badge-proesp-abdominais1min"></div>
+              </div>
+            </div>
+
+            <!-- 3. Corrida de 20 metros -->
+            <div class="test-card" data-teste="corrida20m" data-tipo="menor">
+              <div>
+                <div class="test-card-header">
+                  <div class="test-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                  <div class="test-info">
+                    <h4>3. Corrida de 20 Metros</h4>
+                    <p>Velocidade de Deslocamento (Pág. 16 do Manual)</p>
+                    <a href="https://www.youtube.com/watch?v=G3BoIAaTX-U" target="_blank" class="test-video-link">
+                      <i class="fa-brands fa-youtube"></i> Ver vídeo do teste
+                    </a>
+                  </div>
+                </div>
+
+                <div class="tentativas-row">
+                  <div class="tentativa-field">
+                    <label>Tentativa 1</label>
+                    <div class="input-wrapper">
+                      <input type="number" step="0.01" min="0" placeholder="0.00" class="input-t1" id="t1-corrida20m">
+                      <span class="unit">s</span>
+                    </div>
+                  </div>
+                  <div class="tentativa-field">
+                    <label>Tentativa 2</label>
+                    <div class="input-wrapper">
+                      <input type="number" step="0.01" min="0" placeholder="0.00" class="input-t2" id="t2-corrida20m">
+                      <span class="unit">s</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="best-result-bar" id="result-corrida20m">
+                  <span class="label"><i class="fa-solid fa-trophy"></i> Maior Desempenho (Mais Rápido):</span>
+                  <span class="value" id="val-corrida20m">-- s</span>
+                </div>
+                <div class="proesp-health-badge" id="badge-proesp-corrida20m"></div>
+              </div>
+            </div>
+
+            <!-- 4. Sentar e alcançar -->
+            <div class="test-card" data-teste="sentarAlcancar" data-tipo="maior">
+              <div>
+                <div class="test-card-header">
+                  <div class="test-icon"><i class="fa-solid fa-arrows-left-right-to-line"></i></div>
+                  <div class="test-info">
+                    <h4>4. Sentar e Alcançar</h4>
+                    <p>Flexibilidade sem Banco (Pág. 10 do Manual)</p>
+                    <a href="https://www.youtube.com/watch?v=cdugHSL6C_o" target="_blank" class="test-video-link">
+                      <i class="fa-brands fa-youtube"></i> Ver vídeo do teste
+                    </a>
+                  </div>
+                </div>
+
+                <div class="tentativas-row">
+                  <div class="tentativa-field">
+                    <label>Tentativa 1</label>
+                    <div class="input-wrapper">
+                      <input type="number" step="0.1" placeholder="0.0" class="input-t1" id="t1-sentarAlcancar">
+                      <span class="unit">cm</span>
+                    </div>
+                  </div>
+                  <div class="tentativa-field">
+                    <label>Tentativa 2</label>
+                    <div class="input-wrapper">
+                      <input type="number" step="0.1" placeholder="0.0" class="input-t2" id="t2-sentarAlcancar">
+                      <span class="unit">cm</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="best-result-bar" id="result-sentarAlcancar">
+                  <span class="label"><i class="fa-solid fa-trophy"></i> Maior Desempenho:</span>
+                  <span class="value" id="val-sentarAlcancar">-- cm</span>
+                </div>
+                <div class="proesp-health-badge" id="badge-proesp-sentarAlcancar"></div>
+              </div>
+            </div>
+
+            <!-- 5. Arremesso de Medicine Ball -->
+            <div class="test-card" data-teste="arremessoMedBall" data-tipo="maior">
+              <div>
+                <div class="test-card-header">
+                  <div class="test-icon"><i class="fa-solid fa-volleyball"></i></div>
+                  <div class="test-info">
+                    <h4>5. Arremesso de Medicine Ball 2kg</h4>
+                    <p>Potência Superior e Saúde Óssea (Pág. 13 do Manual)</p>
+                    <a href="https://www.youtube.com/watch?v=MiIxu4vovzI" target="_blank" class="test-video-link">
+                      <i class="fa-brands fa-youtube"></i> Ver vídeo do teste
+                    </a>
+                  </div>
+                </div>
+
+                <div class="tentativas-row">
+                  <div class="tentativa-field">
+                    <label>Tentativa 1</label>
+                    <div class="input-wrapper">
+                      <input type="number" step="0.1" min="0" placeholder="0.0" class="input-t1" id="t1-arremessoMedBall">
+                      <span class="unit">cm</span>
+                    </div>
+                  </div>
+                  <div class="tentativa-field">
+                    <label>Tentativa 2</label>
+                    <div class="input-wrapper">
+                      <input type="number" step="0.1" min="0" placeholder="0.0" class="input-t2" id="t2-arremessoMedBall">
+                      <span class="unit">cm</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="best-result-bar" id="result-arremessoMedBall">
+                  <span class="label"><i class="fa-solid fa-trophy"></i> Maior Desempenho:</span>
+                  <span class="value" id="val-arremessoMedBall">-- cm</span>
+                </div>
+                <div class="proesp-health-badge" id="badge-proesp-arremessoMedBall"></div>
+              </div>
+            </div>
+
+            <!-- 6. Salto Horizontal -->
+            <div class="test-card" data-teste="saltoHorizontal" data-tipo="maior">
+              <div>
+                <div class="test-card-header">
+                  <div class="test-icon"><i class="fa-solid fa-child-reaching"></i></div>
+                  <div class="test-info">
+                    <h4>6. Salto Horizontal</h4>
+                    <p>Potência de Membros Inferiores (Pág. 14 do Manual)</p>
+                    <a href="https://www.youtube.com/watch?v=XhYAobKfh9M" target="_blank" class="test-video-link">
+                      <i class="fa-brands fa-youtube"></i> Ver vídeo do teste
+                    </a>
+                  </div>
+                </div>
+
+                <div class="tentativas-row">
+                  <div class="tentativa-field">
+                    <label>Tentativa 1</label>
+                    <div class="input-wrapper">
+                      <input type="number" step="0.1" min="0" placeholder="0.0" class="input-t1" id="t1-saltoHorizontal">
+                      <span class="unit">cm</span>
+                    </div>
+                  </div>
+                  <div class="tentativa-field">
+                    <label>Tentativa 2</label>
+                    <div class="input-wrapper">
+                      <input type="number" step="0.1" min="0" placeholder="0.0" class="input-t2" id="t2-saltoHorizontal">
+                      <span class="unit">cm</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="best-result-bar" id="result-saltoHorizontal">
+                  <span class="label"><i class="fa-solid fa-trophy"></i> Maior Desempenho:</span>
+                  <span class="value" id="val-saltoHorizontal">-- cm</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7. Teste do Quadrado 4x4 -->
+            <div class="test-card" data-teste="testeQuadrado" data-tipo="menor">
+              <div>
+                <div class="test-card-header">
+                  <div class="test-icon"><i class="fa-solid fa-square"></i></div>
+                  <div class="test-info">
+                    <h4>7. Teste do Quadrado de 4x4 Metros</h4>
+                    <p>Agilidade e Mudança de Direção (Pág. 15 do Manual)</p>
+                    <a href="https://www.youtube.com/watch?v=UmtKjnxLJGo" target="_blank" class="test-video-link">
+                      <i class="fa-brands fa-youtube"></i> Ver vídeo do teste
+                    </a>
+                  </div>
+                </div>
+
+                <div class="tentativas-row">
+                  <div class="tentativa-field">
+                    <label>Tentativa 1</label>
+                    <div class="input-wrapper">
+                      <input type="number" step="0.01" min="0" placeholder="0.00" class="input-t1" id="t1-testeQuadrado">
+                      <span class="unit">s</span>
+                    </div>
+                  </div>
+                  <div class="tentativa-field">
+                    <label>Tentativa 2</label>
+                    <div class="input-wrapper">
+                      <input type="number" step="0.01" min="0" placeholder="0.00" class="input-t2" id="t2-testeQuadrado">
+                      <span class="unit">s</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="best-result-bar" id="result-testeQuadrado">
+                  <span class="label"><i class="fa-solid fa-trophy"></i> Maior Desempenho (Mais Ágil):</span>
+                  <span class="value" id="val-testeQuadrado">-- s</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ==============================================
+               4. ADAPTAÇÃO E INCLUSÃO (ALUNOS COM DEFICIÊNCIA / PcD - RF33)
+               ============================================== -->
+          <div class="adaptation-card-box" style="margin-top: 24px; padding: 18px 20px; background: #faf5ff; border: 1.5px solid #d8b4fe; border-radius: var(--radius-md);">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-universal-access" style="font-size: 22px; color: #7e22ce;"></i>
+                <div>
+                  <strong style="font-size: 14.5px; color: #581c87; display: block;">Inclusão e Adaptação de Testes (Aluno PcD - RF33)</strong>
+                  <span style="font-size: 12px; color: #7e22ce;">Em conformidade com as diretrizes de Inclusão do Manual PROESP-Br 2021 (pág. 34)</span>
+                </div>
+              </div>
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #6b21a8; cursor: pointer;">
+                <input type="checkbox" id="check-avaliacao-adaptada" style="width: 18px; height: 18px; accent-color: #7e22ce;">
+                <span>Esta é uma Avaliação Adaptada</span>
+              </label>
+            </div>
+
+            <div id="container-campos-adaptados" style="display: none; margin-top: 16px; padding-top: 14px; border-top: 1px dashed #d8b4fe;">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="select-tipo-deficiencia">Tipo de Deficiência / Necessidade:</label>
+                  <select class="form-control" id="select-tipo-deficiencia" style="background: #ffffff;">
+                    <option value="Física / Motora">Deficiência Física / Motora</option>
+                    <option value="Visual (Baixa Visão / Cegueira)">Deficiência Visual (Baixa Visão ou Cegueira)</option>
+                    <option value="Auditiva (Surdez)">Deficiência Auditiva</option>
+                    <option value="Intelectual / Cognitiva">Deficiência Intelectual / Cognitiva</option>
+                    <option value="Síndrome de Down">Síndrome de Down</option>
+                    <option value="Transtorno do Espectro Autista (TEA)">Transtorno do Espectro Autista (TEA)</option>
+                    <option value="Outra Adaptação Específica">Outra Adaptação Específica</option>
+                  </select>
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                  <label class="form-label" for="input-detalhes-adaptacao">Descrição das Adaptações Metodológicas Realizadas:</label>
+                  <input type="text" class="form-control" id="input-detalhes-adaptacao" placeholder="Ex: Corrida com guia sonoro, fita tátil, apoio lateral no abdominal, pista reduzida..." style="background: #ffffff;">
+                </div>
+              </div>
+              <span style="font-size: 11.5px; color: #7e22ce; display: block; margin-top: 6px;">
+                <i class="fa-solid fa-circle-info"></i> O registro de adaptações metodológicas preserva o histórico e não impede a geração dos laudos de evolução física.
+              </span>
+            </div>
+          </div>
+
+          <!-- Observações Gerais da Avaliação -->
+          <div class="form-group" style="margin-top: 24px;">
+            <label class="form-label" for="observacoes-avaliacao">
+              Observações Gerais do Avaliador (Condições de temperatura, quadra ou anamnese)
+            </label>
+            <textarea class="form-control" id="observacoes-avaliacao" rows="3" placeholder="Comentários sobre a postura do estudante, cansaço, temperatura climática ou recomendações para treinos futuros..."></textarea>
+          </div>
+        </section>
+
+        <!-- Barra de Ações -->
+        <div class="form-actions-bottom">
+          <button type="button" class="btn btn-outline" id="btn-limpar-formulario">
+            <i class="fa-solid fa-rotate-left"></i> Limpar Ficha
+          </button>
+          <button type="submit" class="btn btn-primary btn-lg" id="btn-salvar-avaliacao">
+            <i class="fa-solid fa-check-double"></i> Concluir e Salvar Avaliação PROESP
+          </button>
+        </div>
+
+      </form>
+
+    </main>
+
+  </div>
+
+  <!-- Barra Inferior de Navegação Mobile (Bottom Nav) -->
+  <nav class="mobile-bottom-nav">
+    <a href="../Dashboard/Dashboard.html" class="bottom-nav-item">
+      <i class="fa-solid fa-house"></i>
+      <span>Início</span>
+    </a>
+    <a href="../Alunos/alunos.html" class="bottom-nav-item">
+      <i class="fa-solid fa-user-graduate"></i>
+      <span>Alunos</span>
+    </a>
+    <a href="avaliacao.html" class="bottom-nav-item active">
+      <i class="fa-solid fa-clipboard-check"></i>
+      <span>Avaliar</span>
+    </a>
+    <a href="../Historico/historico.html" class="bottom-nav-item">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <span>Histórico</span>
+    </a>
+    <a href="../Guia/guia.html" class="bottom-nav-item">
+      <i class="fa-solid fa-book-bookmark"></i>
+      <span>Manual</span>
+    </a>
+  </nav>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/nav.js"></script>
+  <script src="avaliacao.js"></script>
+</body>
+</html>
