@@ -31,3 +31,10 @@ build/
 
 ### VS Code ###
 .vscode/
+
+
+### Vercel ###
+.vercel
+
+### Pastas de terceiros / extras ###
+cha-de-bebe-dos-sonhos/
