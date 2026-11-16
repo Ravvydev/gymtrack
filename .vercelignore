@@ -2,3 +2,5 @@ backend/
 documentacao/
 cha-de-bebe-dos-sonhos/
 *.puml
+fontawesome-free-7.3.0-web/
+server.js
