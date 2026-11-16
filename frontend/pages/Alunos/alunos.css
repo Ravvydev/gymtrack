@@ -237,3 +237,37 @@
   max-width: 360px;
   margin: 0 auto 20px auto;
 }
+
+/* ==========================================================================
+   Responsividade Mobile (Alunos)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .alunos-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .search-box {
+    max-width: 100%;
+    width: 100%;
+  }
+  .filter-group {
+    width: 100%;
+    flex-direction: row;
+    gap: 8px;
+  }
+  .filter-group select {
+    flex: 1;
+    width: 50% !important;
+    font-size: 12px;
+    padding: 9px 10px;
+  }
+  .table-actions {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .table-actions .btn {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+}

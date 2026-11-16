@@ -25,18 +25,44 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Toggle do menu mobile
+  // Toggle do menu mobile com Backdrop profissional
   const toggleBtn = document.querySelector('.mobile-toggle');
   const sidebar = document.querySelector('.sidebar');
   if (toggleBtn && sidebar) {
-    toggleBtn.addEventListener('click', () => {
-      sidebar.classList.toggle('open');
+    let backdrop = document.querySelector('.sidebar-backdrop');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.className = 'sidebar-backdrop';
+      document.body.appendChild(backdrop);
+    }
+
+    function toggleSidebar(open) {
+      const shouldOpen = typeof open === 'boolean' ? open : !sidebar.classList.contains('open');
+      sidebar.classList.toggle('open', shouldOpen);
+      backdrop.classList.toggle('active', shouldOpen);
+      document.body.classList.toggle('sidebar-locked', shouldOpen);
+    }
+
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleSidebar();
     });
 
-    // Fechar ao clicar fora no mobile
-    document.addEventListener('click', (e) => {
-      if (window.innerWidth <= 992 && !sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
-        sidebar.classList.remove('open');
+    backdrop.addEventListener('click', () => toggleSidebar(false));
+
+    // Fechar ao clicar em qualquer link da sidebar no mobile
+    sidebar.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 992) {
+          toggleSidebar(false);
+        }
+      });
+    });
+
+    // Fechar com a tecla ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+        toggleSidebar(false);
       }
     });
   }

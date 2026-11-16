@@ -350,3 +350,30 @@
   color: var(--zona-saudavel);
   font-size: 11px;
 }
+
+/* Responsividade Mobile (Guia PROESP) */
+@media (max-width: 768px) {
+  .guia-hero-banner {
+    padding: 20px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .protocol-nav-tabs, .guia-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    gap: 8px;
+    width: 100%;
+  }
+  .protocol-tab-btn, .guia-tab-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .timeline-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
