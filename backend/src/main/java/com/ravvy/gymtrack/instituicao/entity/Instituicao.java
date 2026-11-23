@@ -26,7 +26,10 @@ public class Instituicao {
     @Column(length = 50, nullable = false)
     private String nome;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne(
+            cascade = {CascadeType.PERSIST, CascadeType.REMOVE},
+            fetch = FetchType.LAZY
+    )
     @JoinColumn(name = "endereco_id", unique = true)
     private Endereco endereco;
 

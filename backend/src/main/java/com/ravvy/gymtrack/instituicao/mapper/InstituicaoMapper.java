@@ -1,9 +1,9 @@
 package com.ravvy.gymtrack.instituicao.mapper;
 
+import com.ravvy.gymtrack.endereco.mapper.EnderecoMapper;
 import com.ravvy.gymtrack.instituicao.dto.InstituicaoCreateRequest;
 import com.ravvy.gymtrack.instituicao.dto.InstituicaoResponse;
 import com.ravvy.gymtrack.instituicao.dto.InstituicaoUpdateRequest;
-import com.ravvy.gymtrack.endereco.entity.Endereco;
 import com.ravvy.gymtrack.instituicao.entity.Instituicao;
 import com.ravvy.gymtrack.shared.util.Email;
 import com.ravvy.gymtrack.shared.util.Telefone;
@@ -14,7 +14,8 @@ import org.mapstruct.MappingTarget;
 import org.mapstruct.Named;
 
 @Mapper(
-        componentModel = "spring"
+        componentModel = "spring",
+        uses = EnderecoMapper.class
 )
 public interface InstituicaoMapper {
 
@@ -23,8 +24,7 @@ public interface InstituicaoMapper {
     @Mapping(target = "professores", ignore = true)
 
     @Mapping(source = "request.nome", target = "nome")
-
-    @Mapping(source = "endereco", target = "endereco")
+    @Mapping(source = "request.endereco", target = "endereco")
     @Mapping(source = "usuario", target = "usuario")
 
     @Mapping(
@@ -34,7 +34,6 @@ public interface InstituicaoMapper {
     )
     Instituicao toEntity(
             InstituicaoCreateRequest request,
-            Endereco endereco,
             Usuario usuario
     );
 
@@ -49,16 +48,13 @@ public interface InstituicaoMapper {
     @Mapping(target = "professores", ignore = true)
     @Mapping(target = "usuario", ignore = true)
 
-    @Mapping(source = "endereco", target = "endereco")
-
     @Mapping(
             source = "request.telefone",
             target = "telefone",
             qualifiedByName = "toTelefone"
     )
     void updateEntity(InstituicaoUpdateRequest request,
-                      @MappingTarget Instituicao instituicao,
-                      Endereco endereco);
+                      @MappingTarget Instituicao instituicao);
 
     @Named("toTelefone")
     default Telefone toTelefone(String numero) {

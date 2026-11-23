@@ -48,7 +48,10 @@ public class Professor {
     @Embedded
     private Telefone telefone;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne(
+            cascade = {CascadeType.PERSIST, CascadeType.REMOVE},
+            fetch = FetchType.LAZY
+    )
     @JoinColumn(name = "endereco_id", unique = true)
     private Endereco endereco;
 

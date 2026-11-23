@@ -1,7 +1,7 @@
 package com.ravvy.gymtrack.service;
 
 import com.ravvy.gymtrack.testes.classificacao.ClassificacaoSaudeService;
-import com.ravvy.gymtrack.shared.exception.RegraDeNegocioExeption;
+import com.ravvy.gymtrack.shared.exception.RegraDeNegocioExeception;
 import com.ravvy.gymtrack.avaliacao.enums.TipoSaude;
 import com.ravvy.gymtrack.aluno.enums.TipoSexoBiologico;
 import com.ravvy.gymtrack.avaliacao.enums.TipoTesteFisico;
@@ -259,7 +259,7 @@ class ClassificacaoSaudeServiceTest {
     void deveLancarRegraNegocioExceptionQuandoNaoExisteReferenciaDeSaude() {
 
         assertThrows(
-                RegraDeNegocioExeption.class,
+                RegraDeNegocioExeception.class,
                 () -> service.classificar(
                         TipoTesteFisico.CORRIDA_20_METROS,
                         TipoSexoBiologico.MASCULINO,
@@ -273,7 +273,7 @@ class ClassificacaoSaudeServiceTest {
     void deveLancarExcecaoQuandoParametrosDeSaudeForemInvalidos() {
 
         assertThrows(
-                RegraDeNegocioExeption.class,
+                RegraDeNegocioExeception.class,
                 () -> service.classificar(
                         TipoTesteFisico.CORRIDA_20_METROS,
                         TipoSexoBiologico.MASCULINO,

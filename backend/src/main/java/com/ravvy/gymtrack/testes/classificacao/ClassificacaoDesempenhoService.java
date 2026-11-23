@@ -4,7 +4,7 @@ import com.ravvy.gymtrack.avaliacao.enums.DirecaoResultado;
 import com.ravvy.gymtrack.avaliacao.enums.TipoDesempenho;
 import com.ravvy.gymtrack.aluno.enums.TipoSexoBiologico;
 import com.ravvy.gymtrack.avaliacao.enums.TipoTesteFisico;
-import com.ravvy.gymtrack.shared.exception.RegraDeNegocioExeption;
+import com.ravvy.gymtrack.shared.exception.RegraDeNegocioExeception;
 import com.ravvy.gymtrack.testes.referencia.ReferenciaDesempenho;
 import com.ravvy.gymtrack.testes.tabela.desempenho.*;
 import org.springframework.stereotype.Service;
@@ -22,25 +22,25 @@ public class ClassificacaoDesempenhoService {
     ) {
 
         if (tipoTeste == null) {
-            throw new RegraDeNegocioExeption(
+            throw new RegraDeNegocioExeception(
                     "O tipo de teste não pode ser nulo."
             );
         }
 
         if (sexo == null) {
-            throw new RegraDeNegocioExeption(
+            throw new RegraDeNegocioExeception(
                     "O sexo biológico não pode ser nulo."
             );
         }
 
         if (idade < 6 || idade > 17) {
-            throw new RegraDeNegocioExeption(
+            throw new RegraDeNegocioExeception(
                     "A idade deve estar entre 6 e 17 anos."
             );
         }
 
         if (resultado < 0) {
-            throw new RegraDeNegocioExeption(
+            throw new RegraDeNegocioExeception(
                     "O resultado do teste não pode ser negativo."
             );
         }
@@ -120,7 +120,7 @@ public class ClassificacaoDesempenhoService {
 
             case QUADRADO_4X4_METROS -> referencias = TabelaQuadrado4x4Metros.obter();
 
-            default -> throw new RegraDeNegocioExeption(
+            default -> throw new RegraDeNegocioExeception(
                     "Tabela de desempenho não cadastrada para o teste: "
                             + tipoTeste
             );
@@ -133,7 +133,7 @@ public class ClassificacaoDesempenhoService {
                                 && referencia.idade() == idade
                 )
                 .findFirst()
-                .orElseThrow(() -> new RegraDeNegocioExeption(
+                .orElseThrow(() -> new RegraDeNegocioExeception(
                         "Não existe referência de desempenho para "
                                 + tipoTeste
                                 + ", sexo "

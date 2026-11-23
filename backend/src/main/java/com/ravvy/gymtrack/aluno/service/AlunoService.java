@@ -2,12 +2,13 @@ package com.ravvy.gymtrack.aluno.service;
 
 import com.ravvy.gymtrack.aluno.dto.AlunoCreateRequest;
 import com.ravvy.gymtrack.aluno.dto.AlunoResponse;
+import com.ravvy.gymtrack.aluno.dto.AlunoUpdateDadosSensiveisRequest;
 import com.ravvy.gymtrack.aluno.dto.AlunoUpdateRequest;
 import com.ravvy.gymtrack.aluno.entity.Aluno;
 import com.ravvy.gymtrack.aluno.mapper.AlunoMapper;
 import com.ravvy.gymtrack.aluno.repository.AlunoRepository;
 import com.ravvy.gymtrack.endereco.dto.EnderecoVinculoValidator;
-import com.ravvy.gymtrack.endereco.entity.Endereco;
+import com.ravvy.gymtrack.endereco.mapper.EnderecoMapper;
 import com.ravvy.gymtrack.endereco.service.EnderecoService;
 import com.ravvy.gymtrack.instituicao.entity.Instituicao;
 import com.ravvy.gymtrack.instituicao.repository.InstituicaoRepository;
@@ -15,6 +16,7 @@ import com.ravvy.gymtrack.instituicao.service.InstituicaoService;
 import com.ravvy.gymtrack.professor.entity.Professor;
 import com.ravvy.gymtrack.professor.repository.ProfessorRepository;
 import com.ravvy.gymtrack.professor.service.ProfessorService;
+import com.ravvy.gymtrack.shared.exception.ConflitoNegocioException;
 import com.ravvy.gymtrack.shared.exception.EmailDuplicadoException;
 import com.ravvy.gymtrack.shared.exception.SenhaAtualIncorretaException;
 import com.ravvy.gymtrack.shared.senhas.dto.UpdateSenhaRequest;
@@ -43,8 +45,9 @@ public class AlunoService {
     private final ProfessorRepository professorRepository;
     private final InstituicaoRepository instituicaoRepository;
     private final EnderecoVinculoValidator enderecoVinculoValidator;
+    private final EnderecoMapper enderecoMapper;
 
-    public AlunoService(PasswordEncoder passwordEncoder, AlunoRepository alunoRepository, EnderecoService enderecoService, ProfessorService professorService, InstituicaoService instituicaoService, AlunoMapper alunoMapper, UsuarioRepository usuarioRepository, ProfessorRepository professorRepository, InstituicaoRepository instituicaoRepository, EnderecoVinculoValidator enderecoVinculoValidator) {
+    public AlunoService(PasswordEncoder passwordEncoder, AlunoRepository alunoRepository, EnderecoService enderecoService, ProfessorService professorService, InstituicaoService instituicaoService, AlunoMapper alunoMapper, UsuarioRepository usuarioRepository, ProfessorRepository professorRepository, InstituicaoRepository instituicaoRepository, EnderecoVinculoValidator enderecoVinculoValidator, EnderecoMapper enderecoMapper) {
         this.passwordEncoder = passwordEncoder;
         this.alunoRepository = alunoRepository;
         this.enderecoService = enderecoService;
@@ -55,12 +58,11 @@ public class AlunoService {
         this.professorRepository = professorRepository;
         this.instituicaoRepository = instituicaoRepository;
         this.enderecoVinculoValidator = enderecoVinculoValidator;
+        this.enderecoMapper = enderecoMapper;
     }
 
     @Transactional
     public AlunoResponse save(AlunoCreateRequest request) {
-
-        enderecoVinculoValidator.garantirDisponivel(request.enderecoId());
 
         SenhaValidator.validar(request.senha());
         String senhaHash = passwordEncoder.encode(request.senha());
@@ -69,7 +71,7 @@ public class AlunoService {
                 request.email()
         );
 
-        if (usuarioRepository.existsByEmailEndereco(email)) {
+        if (usuarioRepository.existsByEmailEndereco(email.getEndereco())) {
             throw new EmailDuplicadoException();
         }
 
@@ -78,9 +80,6 @@ public class AlunoService {
                 senhaHash,
                 PapelUsuario.ALUNO
         );
-
-        Endereco endereco = enderecoService.buscarPorId(
-                request.enderecoId());
 
         Professor professor = professorService.buscarPorId(
                 request.professorId());
@@ -92,7 +91,6 @@ public class AlunoService {
 
         Aluno aluno = alunoMapper.toEntity(
                 request,
-                endereco,
                 professor,
                 instituicao,
                 cpf,
@@ -104,30 +102,18 @@ public class AlunoService {
         return alunoMapper.toResponse(alunoSalvo);
     }
 
-
     @Transactional
-    public void update(AlunoUpdateRequest request, Long id) {
+    public AlunoResponse update(AlunoUpdateRequest request, Long id) {
 
         Aluno aluno = buscarPorId(id);
 
-        Endereco endereco = enderecoService.buscarPorId(
-                request.enderecoId());
+        enderecoMapper.updateEntity(request.endereco(), aluno.getEndereco());
 
-        Professor professor = professorService.buscarPorId(
-                request.professorId());
+        alunoMapper.updateEntity(aluno, request);
 
-        Instituicao instituicao = instituicaoService.buscarPorId(
-                request.instituicaoId());
+        alunoRepository.save(aluno);
 
-        alunoMapper.updateEntity(
-                aluno,
-                request,
-                endereco,
-                professor,
-                instituicao
-        );
-
-        alunoMapper.toResponse(aluno);
+        return alunoMapper.toResponse(aluno);
     }
 
     @Transactional
@@ -149,6 +135,20 @@ public class AlunoService {
         aluno.getUsuario().alterarSenha(hashNovo);
 
         alunoRepository.save(aluno);
+    }
+
+    @Transactional
+    public void updateDadosSensiveis(AlunoUpdateDadosSensiveisRequest request,
+                                     Long id
+    ) {
+
+        Aluno aluno = buscarPorId(id);
+
+        aluno.setDataNascimento(request.dataNascimento());
+        aluno.setSexo(request.sexo());
+
+        alunoRepository.save(aluno);
+
     }
 
     @Transactional
@@ -185,8 +185,7 @@ public class AlunoService {
                 () -> new EntityNotFoundException("Professor não encontrado no id " + idProfessor));
 
         if (aluno.getProfessor() != null) {
-            // Use sua exceção de conflito (409) em vez de IllegalArgumentException
-            throw new IllegalArgumentException("O aluno já possui professor. Desvincule antes de trocar.");
+            throw new ConflitoNegocioException("O aluno já possui professor. Desvincule antes de trocar.");
         }
         aluno.setProfessor(professor);
     }
@@ -203,7 +202,7 @@ public class AlunoService {
                 () -> new EntityNotFoundException("Instituição não encontrada no id " + idInstituicao));
 
         if (aluno.getInstituicao() != null) {
-            throw new IllegalArgumentException("O aluno já possui instituição. Desvincule antes de trocar.");
+            throw new ConflitoNegocioException("O aluno já possui instituição. Desvincule antes de trocar.");
         }
         aluno.setInstituicao(instituicao);
     }

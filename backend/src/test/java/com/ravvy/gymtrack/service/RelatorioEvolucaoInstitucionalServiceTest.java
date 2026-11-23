@@ -12,7 +12,7 @@ import com.ravvy.gymtrack.relatorio.dto.RelatorioEvolucaoInstitucionalResponse;
 import com.ravvy.gymtrack.relatorio.dto.RelatorioMensalInstitucionalResponse;
 import com.ravvy.gymtrack.relatorio.faixasEtaria.FaixaEtaria;
 import com.ravvy.gymtrack.relatorio.service.RelatorioEvolucaoInstitucionalService;
-import com.ravvy.gymtrack.shared.exception.RegraDeNegocioExeption;
+import com.ravvy.gymtrack.shared.exception.RegraDeNegocioExeception;
 import com.ravvy.gymtrack.testes.classificacao.ClassificacaoImcService;
 import com.ravvy.gymtrack.testes.classificacao.ClassificacaoRceService;
 import org.junit.jupiter.api.BeforeEach;
@@ -66,7 +66,7 @@ class RelatorioEvolucaoInstitucionalServiceTest {
     @Test
     void deveLancarExcecaoQuandoIdInstituicaoForNulo() {
         assertThrows(
-                RegraDeNegocioExeption.class,
+                RegraDeNegocioExeception.class,
                 () -> relatorioService.getRelatorioInstituicao(null)
         );
 
@@ -84,7 +84,7 @@ class RelatorioEvolucaoInstitucionalServiceTest {
         prepararAvaliacoes();
 
         assertThrows(
-                RegraDeNegocioExeption.class,
+                RegraDeNegocioExeception.class,
                 () -> relatorioService.getRelatorioInstituicao(
                         ID_INSTITUICAO
                 )

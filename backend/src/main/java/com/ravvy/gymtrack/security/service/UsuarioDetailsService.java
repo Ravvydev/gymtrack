@@ -1,6 +1,7 @@
 package com.ravvy.gymtrack.security.service;
 
 import com.ravvy.gymtrack.security.autenticacao.UsuarioAutenticado;
+import com.ravvy.gymtrack.shared.exception.DadosInvalidosException;
 import com.ravvy.gymtrack.shared.util.Email;
 import com.ravvy.gymtrack.usuario.entity.Usuario;
 import com.ravvy.gymtrack.usuario.repository.UsuarioRepository;
@@ -29,7 +30,7 @@ public class UsuarioDetailsService implements UserDetailsService {
         try {
             // Normaliza (trim + minúsculas) e valida o formato.
             email = new Email(username);
-        } catch (IllegalArgumentException e) {
+        } catch (DadosInvalidosException e) {
             // E-mail malformado no login não pode virar erro 500.
             throw new UsernameNotFoundException(CREDENCIAIS_INVALIDAS);
         }

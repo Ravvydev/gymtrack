@@ -1,7 +1,7 @@
 package com.ravvy.gymtrack.exception;
 
 import com.ravvy.gymtrack.shared.exception.GlobalExceptionHandler;
-import com.ravvy.gymtrack.shared.exception.RegraDeNegocioExeption;
+import com.ravvy.gymtrack.shared.exception.RegraDeNegocioExeception;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -11,6 +11,14 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.bind.annotation.*;
+import com.ravvy.gymtrack.shared.exception.ConflitoNegocioException;
+import com.ravvy.gymtrack.shared.exception.DadosInvalidosException;
+import org.springframework.http.ResponseEntity;
+import org.springframework.mock.web.MockHttpServletRequest;
+import com.ravvy.gymtrack.shared.exception.ErroResponse;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -125,7 +133,7 @@ class GlobalExceptionHandlerTest {
         @GetMapping("/regra-negocio")
         public void regraNegocio() {
 
-            throw new RegraDeNegocioExeption(
+            throw new RegraDeNegocioExeception(
                     "Regra de negócio inválida"
             );
         }
@@ -143,5 +151,43 @@ class GlobalExceptionHandlerTest {
             String nome
 
     ) {
+    }
+
+    private final GlobalExceptionHandler handler = new GlobalExceptionHandler();
+
+    @Test
+    void erroInternoNaoVazaDetalhesDoBanco() {
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/aluno/1");
+        RuntimeException erro = new RuntimeException(
+                "org.hibernate.exception.SQLGrammarException: coluna secreta_x");
+
+        ResponseEntity<ErroResponse> resposta = handler.tratarErroInesperado(erro, request);
+
+        assertEquals(500, resposta.getStatusCode().value());
+        String mensagem = resposta.getBody().mensagem();
+        assertFalse(mensagem.toLowerCase().contains("hibernate"));
+        assertFalse(mensagem.contains("secreta_x"));
+        assertEquals("/aluno/1", resposta.getBody().path());
+    }
+
+    @Test
+    void dadosInvalidosRetorna400ComMensagemDoSistema() {
+        MockHttpServletRequest request = new MockHttpServletRequest("POST", "/aluno");
+
+        ResponseEntity<ErroResponse> resposta = handler.tratarDadosInvalidos(
+                new DadosInvalidosException("CPF inválido"), request);
+
+        assertEquals(400, resposta.getStatusCode().value());
+        assertEquals("CPF inválido", resposta.getBody().mensagem());
+    }
+
+    @Test
+    void conflitoDeNegocioRetorna409() {
+        MockHttpServletRequest request = new MockHttpServletRequest("PUT", "/aluno/1/professor/2");
+
+        ResponseEntity<ErroResponse> resposta = handler.tratarConflitoNegocio(
+                new ConflitoNegocioException("O aluno já possui professor."), request);
+
+        assertEquals(409, resposta.getStatusCode().value());
     }
 }

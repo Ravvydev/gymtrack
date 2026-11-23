@@ -1,5 +1,6 @@
 package com.ravvy.gymtrack.shared.util;
 
+import com.ravvy.gymtrack.shared.exception.DadosInvalidosException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import lombok.Getter;
@@ -20,7 +21,7 @@ public class Email {
     public Email(String endereco) {
 
         if (endereco == null || endereco.isBlank()) {
-            throw new IllegalArgumentException("E-mail é obrigatório");
+            throw new DadosInvalidosException("E-mail é obrigatório");
         }
 
         final String emailNormalizado =
@@ -28,7 +29,7 @@ public class Email {
 
         if (!emailNormalizado.matches(
                 "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
-            throw new IllegalArgumentException("E-mail inválido");
+            throw new DadosInvalidosException("E-mail inválido");
         }
 
         this.endereco = emailNormalizado;

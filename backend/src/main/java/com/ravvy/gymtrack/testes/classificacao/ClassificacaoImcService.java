@@ -1,6 +1,6 @@
 package com.ravvy.gymtrack.testes.classificacao;
 
-import com.ravvy.gymtrack.shared.exception.RegraDeNegocioExeption;
+import com.ravvy.gymtrack.shared.exception.RegraDeNegocioExeception;
 import com.ravvy.gymtrack.testes.referencia.FaixaIMC;
 import com.ravvy.gymtrack.avaliacao.enums.TipoClassificacao;
 import com.ravvy.gymtrack.aluno.enums.TipoSexoBiologico;
@@ -58,19 +58,19 @@ public class ClassificacaoImcService {
     ) {
 
         if (sexo == null) {
-            throw new RegraDeNegocioExeption(
+            throw new RegraDeNegocioExeception(
                     "O sexo biológico não pode ser nulo."
             );
         }
 
         if (idade == null || idade < 6 || idade > 17) {
-            throw new RegraDeNegocioExeption(
+            throw new RegraDeNegocioExeception(
                     "A idade deve estar entre 6 e 17 anos."
             );
         }
 
         if (imc == null || imc <= 0) {
-            throw new RegraDeNegocioExeption(
+            throw new RegraDeNegocioExeception(
                     "O IMC deve ser maior que zero."
             );
         }
@@ -79,7 +79,7 @@ public class ClassificacaoImcService {
                 TABELA_IMC.get(sexo);
 
         if (tabelaSexo == null) {
-            throw new RegraDeNegocioExeption(
+            throw new RegraDeNegocioExeception(
                     "Sexo biológico inválido para classificação do IMC."
             );
         }
@@ -87,7 +87,7 @@ public class ClassificacaoImcService {
         FaixaIMC faixa = tabelaSexo.get(idade);
 
         if (faixa == null) {
-            throw new RegraDeNegocioExeption(
+            throw new RegraDeNegocioExeception(
                     "Não existe referência de IMC para "
                             + sexo
                             + ", idade "

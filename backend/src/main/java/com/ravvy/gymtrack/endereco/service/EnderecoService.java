@@ -15,27 +15,11 @@ public class EnderecoService {
 
     private final EnderecoRepository enderecoRepository;
     private final EnderecoMapper enderecoMapper;
-    private final EnderecoVinculoValidator enderecoVinculoValidator;
-
     public EnderecoService(
-            EnderecoRepository enderecoRepository, EnderecoMapper enderecoMapper, EnderecoVinculoValidator enderecoVinculoValidator
+            EnderecoRepository enderecoRepository, EnderecoMapper enderecoMapper
     ) {
         this.enderecoRepository = enderecoRepository;
         this.enderecoMapper = enderecoMapper;
-        this.enderecoVinculoValidator = enderecoVinculoValidator;
-    }
-
-    @Transactional
-    public EnderecoResponse save(
-            EnderecoCreateRequest request
-    ) {
-        Endereco endereco = enderecoMapper.toEntity(request);
-
-        enderecoVinculoValidator.garantirDisponivel(endereco.getId());
-
-        Endereco enderecoSalvo = enderecoRepository.save(endereco);
-
-        return enderecoMapper.toResponse(enderecoSalvo);
     }
 
     @Transactional(readOnly = true)

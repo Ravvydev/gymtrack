@@ -9,7 +9,7 @@ import com.ravvy.gymtrack.instituicao.service.InstituicaoService;
 import com.ravvy.gymtrack.relatorio.dto.RelatorioEvolucaoInstitucionalResponse;
 import com.ravvy.gymtrack.relatorio.dto.RelatorioMensalInstitucionalResponse;
 import com.ravvy.gymtrack.relatorio.faixasEtaria.FaixaEtaria;
-import com.ravvy.gymtrack.shared.exception.RegraDeNegocioExeption;
+import com.ravvy.gymtrack.shared.exception.RegraDeNegocioExeception;
 import com.ravvy.gymtrack.testes.classificacao.ClassificacaoImcService;
 import com.ravvy.gymtrack.testes.classificacao.ClassificacaoRceService;
 import org.springframework.stereotype.Service;
@@ -44,7 +44,7 @@ public class RelatorioEvolucaoInstitucionalService {
 
         // Verifica se o ID da instituição é nulo.
         if (idInstituicao == null) {
-            throw new RegraDeNegocioExeption(
+            throw new RegraDeNegocioExeception(
                     "O id da instituição não pode ser nulo"
             );
         }
@@ -71,7 +71,7 @@ public class RelatorioEvolucaoInstitucionalService {
 
         // Verifica se a instituição tem avaliações e, consequentemente, alunos avaliados.
         if (avaliacoes.isEmpty()) {
-            throw new RegraDeNegocioExeption(
+            throw new RegraDeNegocioExeception(
                     "A instituição não tem avaliações cadastradas"
             );
         }

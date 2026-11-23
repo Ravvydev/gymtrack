@@ -4,6 +4,7 @@ import com.ravvy.gymtrack.aluno.entity.Aluno;
 import com.ravvy.gymtrack.aluno.repository.AlunoRepository;
 import com.ravvy.gymtrack.endereco.dto.EnderecoVinculoValidator;
 import com.ravvy.gymtrack.endereco.entity.Endereco;
+import com.ravvy.gymtrack.endereco.mapper.EnderecoMapper;
 import com.ravvy.gymtrack.endereco.service.EnderecoService;
 import com.ravvy.gymtrack.instituicao.entity.Instituicao;
 import com.ravvy.gymtrack.instituicao.service.InstituicaoService;
@@ -40,8 +41,9 @@ public class ProfessorService {
     private final ProfessorMapper professorMapper;
     private final UsuarioRepository usuarioRepository;
     private final EnderecoVinculoValidator enderecoVinculoValidator;
+    private final EnderecoMapper enderecoMapper;
 
-    public ProfessorService(PasswordEncoder passwordEncoder, ProfessorRepository professorRepository, AlunoRepository alunoRepository, EnderecoService enderecoService, InstituicaoService instituicaoService, ProfessorMapper professorMapper, UsuarioRepository usuarioRepository, EnderecoVinculoValidator enderecoVinculoValidator) {
+    public ProfessorService(PasswordEncoder passwordEncoder, ProfessorRepository professorRepository, AlunoRepository alunoRepository, EnderecoService enderecoService, InstituicaoService instituicaoService, ProfessorMapper professorMapper, UsuarioRepository usuarioRepository, EnderecoVinculoValidator enderecoVinculoValidator, EnderecoMapper enderecoMapper) {
         this.passwordEncoder = passwordEncoder;
         this.professorRepository = professorRepository;
         this.alunoRepository = alunoRepository;
@@ -50,11 +52,11 @@ public class ProfessorService {
         this.professorMapper = professorMapper;
         this.usuarioRepository = usuarioRepository;
         this.enderecoVinculoValidator = enderecoVinculoValidator;
+        this.enderecoMapper = enderecoMapper;
     }
 
+    @Transactional
     public ProfessorResponse save(ProfessorCreateRequest request) {
-
-        enderecoVinculoValidator.garantirDisponivel(request.enderecoId());
 
         SenhaValidator.validar(request.senha());
         String senhaHash = passwordEncoder.encode(request.senha());
@@ -63,7 +65,7 @@ public class ProfessorService {
                 request.email()
         );
 
-        if (usuarioRepository.existsByEmailEndereco(email)) {
+        if (usuarioRepository.existsByEmailEndereco(email.getEndereco())) {
             throw new EmailDuplicadoException();
         }
 
@@ -73,9 +75,6 @@ public class ProfessorService {
                 PapelUsuario.PROFESSOR
         );
 
-        Endereco endereco = enderecoService.buscarPorId(
-                request.enderecoId());
-
         Instituicao instituicao = instituicaoService.buscarPorId(
                 request.instituicaoId());
 
@@ -83,7 +82,6 @@ public class ProfessorService {
 
         Professor professor = professorMapper.toEntity(
                 request,
-                endereco,
                 instituicao,
                 cpf,
                 usuario
@@ -108,30 +106,6 @@ public class ProfessorService {
     }
 
     @Transactional
-    public ProfessorResponse update(ProfessorUpdateRequest request,
-                                    Long id) {
-
-        Professor professor = buscarPorId(id);
-
-        Endereco endereco = enderecoService.buscarPorId(
-                request.enderecoId());
-
-        Instituicao instituicao = instituicaoService.buscarPorId(
-                request.instituicaoId());
-
-        professorMapper.updateEntity(
-                request,
-                professor,
-                endereco,
-                instituicao
-        );
-
-        professorRepository.save(professor);
-
-        return professorMapper.toResponse(professor);
-    }
-
-    @Transactional
     public void updateSenha(UpdateSenhaRequest request,
                             Long id) {
         Professor professor = buscarPorId(id);
@@ -150,6 +124,20 @@ public class ProfessorService {
         professor.getUsuario().alterarSenha(hashNovo);
 
         professorRepository.save(professor);
+    }
+
+    @Transactional
+    public ProfessorResponse update(ProfessorUpdateRequest request, Long id) {
+
+        Professor professor = buscarPorId(id);
+
+        enderecoMapper.updateEntity(request.endereco(), professor.getEndereco());
+
+        professorMapper.updateEntity(request, professor);
+
+        professorRepository.save(professor);
+
+        return professorMapper.toResponse(professor);
     }
 
     @Transactional

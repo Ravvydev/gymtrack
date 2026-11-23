@@ -1,7 +1,7 @@
 package com.ravvy.gymtrack.service;
 
 import com.ravvy.gymtrack.testes.classificacao.ClassificacaoDesempenhoService;
-import com.ravvy.gymtrack.shared.exception.RegraDeNegocioExeption;
+import com.ravvy.gymtrack.shared.exception.RegraDeNegocioExeception;
 import com.ravvy.gymtrack.avaliacao.enums.TipoDesempenho;
 import com.ravvy.gymtrack.aluno.enums.TipoSexoBiologico;
 import com.ravvy.gymtrack.avaliacao.enums.TipoTesteFisico;
@@ -454,7 +454,7 @@ class ClassificacaoDesempenhoServiceTest {
     void deveLancarRegraDeNegocioExeptionQuandoNaoExisteReferenciaDeDesempenho() {
 
         assertThrows(
-                RegraDeNegocioExeption.class,
+                RegraDeNegocioExeception.class,
                 () -> service.classificar(
                         TipoTesteFisico.CORRIDA_20_METROS,
                         TipoSexoBiologico.MASCULINO,
@@ -468,7 +468,7 @@ class ClassificacaoDesempenhoServiceTest {
     void deveLancarExcecaoQuandoTipoTesteForNulo() {
 
         assertThrows(
-                RegraDeNegocioExeption.class,
+                RegraDeNegocioExeception.class,
                 () -> service.classificar(
                         null,
                         TipoSexoBiologico.MASCULINO,
@@ -482,7 +482,7 @@ class ClassificacaoDesempenhoServiceTest {
     void deveLancarExcecaoQuandoSexoForNulo() {
 
         assertThrows(
-                RegraDeNegocioExeption.class,
+                RegraDeNegocioExeception.class,
                 () -> service.classificar(
                         TipoTesteFisico.CORRIDA_20_METROS,
                         null,
@@ -496,7 +496,7 @@ class ClassificacaoDesempenhoServiceTest {
     void deveLancarExcecaoQuandoIdadeForInvalida() {
 
         assertThrows(
-                RegraDeNegocioExeption.class,
+                RegraDeNegocioExeception.class,
                 () -> service.classificar(
                         TipoTesteFisico.CORRIDA_20_METROS,
                         TipoSexoBiologico.MASCULINO,
@@ -510,7 +510,7 @@ class ClassificacaoDesempenhoServiceTest {
     void deveLancarExcecaoQuandoResultadoForNegativo() {
 
         assertThrows(
-                RegraDeNegocioExeption.class,
+                RegraDeNegocioExeception.class,
                 () -> service.classificar(
                         TipoTesteFisico.CORRIDA_20_METROS,
                         TipoSexoBiologico.MASCULINO,

@@ -1,14 +1,16 @@
 package com.ravvy.gymtrack.config; // ajuste para o seu pacote
 
-import java.util.Arrays;
-import java.util.List;
-
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ravvy.gymtrack.security.jwt.JwtAuthenticationFilter;
+import com.ravvy.gymtrack.shared.exception.ErroResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -24,7 +26,10 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
-import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.util.Arrays;
+import java.util.List;
 
 @Configuration
 @EnableWebSecurity
@@ -32,9 +37,11 @@ import jakarta.servlet.http.HttpServletResponse;
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
+    private final ObjectMapper objectMapper;
 
-    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter, ObjectMapper objectMapper) {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+        this.objectMapper = objectMapper;
     }
 
     @Bean
@@ -48,26 +55,31 @@ public class SecurityConfig {
                 // CSRF protege sessões baseadas em cookie. Aqui não há sessão nem cookie:
                 // o token vai no header Authorization, que o navegador não envia sozinho.
                 .csrf(AbstractHttpConfigurer::disable)
-                .cors(cors -> {})   // usa o bean corsConfigurationSource abaixo
+                .cors(cors -> {
+                })   // usa o bean corsConfigurationSource abaixo
                 .sessionManagement(sessao ->
                         sessao.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+
                         // Entrada no sistema: login e cadastros
                         .requestMatchers(HttpMethod.POST,
                                 "/auth/login", "/aluno", "/professor", "/instituicao").permitAll()
-                        .requestMatchers(HttpMethod.POST,
-                                "/auth/login", "/aluno", "/professor", "/instituicao", "/endereco").permitAll()
+
                         // Necessário para respostas de erro do Spring não virarem 401 falso
                         .requestMatchers("/error").permitAll()
-                        // Swagger (desligar fora de desenvolvimento, veja application-prod)
+
+                        // Swagger (desligar fora de desenvolvimento, veja application-properties)
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+
                         // Todo o resto exige token válido
                         .anyRequest().authenticated())
                 .exceptionHandling(erros -> erros
                         .authenticationEntryPoint((request, response, ex) ->
-                                escreverErro(response, HttpStatus.UNAUTHORIZED, "Não autenticado"))
+                                escreverErro(request, response, HttpStatus.UNAUTHORIZED,
+                                        "Não autenticado", "Faça login para acessar este recurso."))
                         .accessDeniedHandler((request, response, ex) ->
-                                escreverErro(response, HttpStatus.FORBIDDEN, "Acesso negado")))
+                                escreverErro(request, response, HttpStatus.FORBIDDEN,
+                                        "Acesso negado", "Você não tem permissão para esta ação.")))
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
@@ -99,12 +111,20 @@ public class SecurityConfig {
         return fonte;
     }
 
-    private static void escreverErro(HttpServletResponse response, HttpStatus status, String mensagem)
-            throws java.io.IOException {
+    private void escreverErro(HttpServletRequest request, HttpServletResponse response,
+                              HttpStatus status, String titulo, String mensagem) throws IOException {
         response.setStatus(status.value());
-        response.setContentType("application/json");
+        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setCharacterEncoding("UTF-8");
-        response.getWriter().write(
-                "{\"status\":" + status.value() + ",\"mensagem\":\"" + mensagem + "\"}");
+
+        ErroResponse erro = new ErroResponse(
+                LocalDateTime.now(),
+                status.value(),
+                titulo,
+                mensagem,
+                request.getRequestURI()
+        );
+
+        objectMapper.writeValue(response.getWriter(), erro);
     }
 }

@@ -5,7 +5,7 @@ import com.ravvy.gymtrack.aluno.entity.Aluno;
 import com.ravvy.gymtrack.aluno.mapper.AlunoMapper;
 import com.ravvy.gymtrack.aluno.repository.AlunoRepository;
 import com.ravvy.gymtrack.endereco.dto.EnderecoVinculoValidator;
-import com.ravvy.gymtrack.endereco.entity.Endereco;
+import com.ravvy.gymtrack.endereco.mapper.EnderecoMapper;
 import com.ravvy.gymtrack.endereco.service.EnderecoService;
 import com.ravvy.gymtrack.instituicao.dto.InstituicaoCreateRequest;
 import com.ravvy.gymtrack.instituicao.dto.InstituicaoResponse;
@@ -47,8 +47,9 @@ public class InstituicaoService {
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncode;
     private final EnderecoVinculoValidator enderecoVinculoValidator;
+    private final EnderecoMapper enderecoMapper;
 
-    public InstituicaoService(PasswordEncoder passwordEncoder, InstituicaoRepository instituicaoRepository, EnderecoService enderecoService, InstituicaoMapper instituicaoMapper, ProfessorRepository professorRepository, AlunoRepository alunoRepository, AlunoMapper alunoMapper, ProfessorMapper professorMapper, UsuarioRepository usuarioRepository, PasswordEncoder passwordEncode, EnderecoVinculoValidator enderecoVinculoValidator) {
+    public InstituicaoService(PasswordEncoder passwordEncoder, InstituicaoRepository instituicaoRepository, EnderecoService enderecoService, InstituicaoMapper instituicaoMapper, ProfessorRepository professorRepository, AlunoRepository alunoRepository, AlunoMapper alunoMapper, ProfessorMapper professorMapper, UsuarioRepository usuarioRepository, PasswordEncoder passwordEncode, EnderecoVinculoValidator enderecoVinculoValidator, EnderecoMapper enderecoMapper) {
         this.passwordEncoder = passwordEncoder;
         this.instituicaoRepository = instituicaoRepository;
         this.alunoRepository = alunoRepository;
@@ -60,12 +61,11 @@ public class InstituicaoService {
         this.usuarioRepository = usuarioRepository;
         this.passwordEncode = passwordEncode;
         this.enderecoVinculoValidator = enderecoVinculoValidator;
+        this.enderecoMapper = enderecoMapper;
     }
 
     @Transactional
     public InstituicaoResponse save(InstituicaoCreateRequest request) {
-
-        enderecoVinculoValidator.garantirDisponivel(request.enderecoId());
 
         SenhaValidator.validar(request.senha());
         String senhaHash = passwordEncoder.encode(request.senha());
@@ -74,7 +74,7 @@ public class InstituicaoService {
                 request.email()
         );
 
-        if (usuarioRepository.existsByEmailEndereco(email)) {
+        if (usuarioRepository.existsByEmailEndereco(email.getEndereco())) {
             throw new EmailDuplicadoException();
         }
 
@@ -84,12 +84,8 @@ public class InstituicaoService {
                 PapelUsuario.INSTITUICAO
         );
 
-        Endereco endereco = enderecoService.buscarPorId(
-                request.enderecoId());
-
         Instituicao instituicao = instituicaoMapper.toEntity(
                 request,
-                endereco,
                 usuario
         );
 
@@ -201,14 +197,12 @@ public class InstituicaoService {
 
         Instituicao instituicao = buscarPorId(id);
 
-        Endereco endereco = enderecoService.buscarPorId(request.enderecoId());
+        enderecoMapper.updateEntity(request.endereco(), instituicao.getEndereco());
 
-        instituicaoMapper.updateEntity(
-                request,
-                instituicao,
-                endereco);
+        instituicaoMapper.updateEntity(request, instituicao);
 
         instituicaoRepository.save(instituicao);
+
         return instituicaoMapper.toResponse(instituicao);
     }
 

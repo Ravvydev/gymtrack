@@ -53,8 +53,11 @@ public class Aluno {
     @Embedded
     private Cpf cpf;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "endereco_id", nullable = false, unique = true)
+    @OneToOne(
+            cascade = {CascadeType.PERSIST, CascadeType.REMOVE},
+            fetch = FetchType.LAZY
+    )
+    @JoinColumn(name = "endereco_id", unique = true, nullable = false)
     private Endereco endereco;
 
     @ManyToOne(fetch = FetchType.LAZY)

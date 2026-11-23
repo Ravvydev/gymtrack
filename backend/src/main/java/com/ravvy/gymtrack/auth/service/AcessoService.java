@@ -86,4 +86,10 @@ public class AcessoService {
         }
         return null;
     }
+
+    public boolean professorDoAluno(Long alunoId) {
+        Long usuarioId = usuarioLogadoId();
+        return usuarioId != null && alunoId != null
+                && alunoRepository.existsByIdAndProfessorUsuarioId(alunoId, usuarioId);
+    }
 }

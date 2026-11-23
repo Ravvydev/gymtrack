@@ -2,6 +2,7 @@ package com.ravvy.gymtrack.aluno.controller;
 
 import com.ravvy.gymtrack.aluno.dto.AlunoCreateRequest;
 import com.ravvy.gymtrack.aluno.dto.AlunoResponse;
+import com.ravvy.gymtrack.aluno.dto.AlunoUpdateDadosSensiveisRequest;
 import com.ravvy.gymtrack.aluno.dto.AlunoUpdateRequest;
 import com.ravvy.gymtrack.aluno.service.AlunoService;
 import com.ravvy.gymtrack.shared.senhas.dto.UpdateSenhaRequest;
@@ -61,6 +62,15 @@ public class AlunoController {
         alunoService.updateSenha(request, id);
         return ResponseEntity.noContent().build();
 
+    }
+
+    @PreAuthorize("hasRole('ADMIN') or @acesso.professorDoAluno(#id)")
+    @PutMapping("/{id}/dados-sensiveis")
+    public ResponseEntity<Void> updateDadosSensiveis(
+            @RequestBody @Valid AlunoUpdateDadosSensiveisRequest request,
+            @PathVariable Long id) {
+        alunoService.updateDadosSensiveis(request, id);
+        return ResponseEntity.noContent().build();
     }
 
     // ===== AlunoController: novos endpoints (o aluno escolhe o próprio vínculo) =====

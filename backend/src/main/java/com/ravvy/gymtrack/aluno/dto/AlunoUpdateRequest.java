@@ -1,9 +1,11 @@
 package com.ravvy.gymtrack.aluno.dto;
 
-import com.ravvy.gymtrack.aluno.enums.TipoSexoBiologico;
-import jakarta.validation.constraints.*;
-
-import java.time.LocalDate;
+import com.ravvy.gymtrack.endereco.dto.EnderecoCreateRequest;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 public record AlunoUpdateRequest(
 
@@ -11,25 +13,13 @@ public record AlunoUpdateRequest(
         @Size(min = 3, max = 100)
         String nome,
 
-        @NotNull
-        @Past
-        LocalDate dataNascimento,
-
-        @NotNull
-        TipoSexoBiologico sexo,
-
         @NotBlank
         @Pattern(regexp = "\\d{10,11}")
         String telefone,
 
         @NotNull
-        Long enderecoId,
-
-        @NotNull
-        Long professorId,
-
-        @NotNull
-        Long instituicaoId
+        @Valid
+        EnderecoCreateRequest endereco
 
 ) {
 }

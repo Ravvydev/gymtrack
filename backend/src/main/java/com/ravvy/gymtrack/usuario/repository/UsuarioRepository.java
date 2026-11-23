@@ -9,8 +9,8 @@ import java.util.Optional;
 
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
-    boolean existsByEmailEndereco(Email email);
-
+    boolean existsByEmailEndereco(String endereco);
+    
     boolean existsByPapel(PapelUsuario papel);
 
     Optional<Usuario> findByEmailEndereco(String endereco);

@@ -1,6 +1,7 @@
 package com.ravvy.gymtrack.professor.mapper;
 
 import com.ravvy.gymtrack.endereco.entity.Endereco;
+import com.ravvy.gymtrack.endereco.mapper.EnderecoMapper;
 import com.ravvy.gymtrack.instituicao.entity.Instituicao;
 import com.ravvy.gymtrack.professor.dto.ProfessorCreateRequest;
 import com.ravvy.gymtrack.professor.dto.ProfessorResponse;
@@ -18,7 +19,8 @@ import org.mapstruct.Named;
 
 @Mapper(
         componentModel = "spring",
-        imports = YearOldService.class
+        imports = YearOldService.class,
+        uses = EnderecoMapper.class
 )
 public interface ProfessorMapper {
 
@@ -28,8 +30,8 @@ public interface ProfessorMapper {
     @Mapping(source = "request.nome", target = "nome")
     @Mapping(source = "request.sexo", target = "sexo")
     @Mapping(source = "request.dataNascimento", target = "dataNascimento")
+    @Mapping(source = "request.endereco", target = "endereco")
 
-    @Mapping(source = "endereco", target = "endereco")
     @Mapping(source = "instituicao", target = "instituicao")
     @Mapping(source = "cpf", target = "cpf")
     @Mapping(source = "usuario", target = "usuario")
@@ -40,7 +42,6 @@ public interface ProfessorMapper {
             qualifiedByName = "toTelefone"
     )
     Professor toEntity(ProfessorCreateRequest request,
-                       Endereco endereco,
                        Instituicao instituicao,
                        Cpf cpf,
                        Usuario usuario);
@@ -58,13 +59,11 @@ public interface ProfessorMapper {
     @Mapping(target = "cpf", ignore = true)
     @Mapping(target = "alunos", ignore = true)
     @Mapping(target = "usuario", ignore = true)
+    @Mapping(target = "instituicao", ignore = true)
 
     @Mapping(source = "request.nome", target = "nome")
     @Mapping(source = "request.sexo", target = "sexo")
     @Mapping(source = "request.dataNascimento", target = "dataNascimento")
-
-    @Mapping(source = "endereco", target = "endereco")
-    @Mapping(source = "instituicao", target = "instituicao")
 
     @Mapping(
             source = "request.telefone",
@@ -72,9 +71,7 @@ public interface ProfessorMapper {
             qualifiedByName = "toTelefone"
     )
     void updateEntity(ProfessorUpdateRequest request,
-                      @MappingTarget Professor professor,
-                      Endereco endereco,
-                      Instituicao instituicao);
+                      @MappingTarget Professor professor);
 
     @Named("toTelefone")
     default Telefone toTelefone(String numero) {
