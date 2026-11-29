@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymTrack - Portal do Estudante</title>
+
+  <!-- PWA Manifest & Theme -->
+  <link rel="manifest" href="../../manifest.json">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <!-- Fontes & Ícones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="portal-aluno.css">
+</head>
+<body style="display: block; background-color: var(--bg-body);">
+
+  <!-- Barra Superior do Estudante -->
+  <header class="aluno-header-top">
+    <div class="aluno-brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-person-running"></i>
+      </div>
+      <div>
+        <h1>GymTrack</h1>
+        <span>Portal do Estudante • PROESP-Br</span>
+      </div>
+    </div>
+
+    <div class="aluno-top-actions">
+      <span class="student-badge-pill" id="header-student-turma">
+        <i class="fa-solid fa-graduation-cap"></i> 1º Ano Info (IFAL)
+      </span>
+      <button type="button" class="btn btn-sm btn-outline-primary" id="btn-imprimir-boletim-top" title="Gerar e imprimir boletim oficial PROESP">
+        <i class="fa-solid fa-file-pdf" style="color: #dc2626;"></i> Gerar Ficha
+      </button>
+      <a href="../login/login.html" class="btn btn-sm btn-outline" title="Encerrar sessão" style="border-radius: 20px;">
+        <i class="fa-solid fa-right-from-bracket"></i> Sair
+      </a>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="main-content" style="max-width: 1200px; padding-top: 24px;">
+
+    <!-- Banner Hero do Estudante -->
+    <section class="aluno-hero-banner">
+      <div class="aluno-hero-info">
+        <div class="aluno-hero-avatar" id="hero-avatar">GL</div>
+        <div class="aluno-hero-text">
+          <div style="font-size: 11.5px; font-weight: 800; text-transform: uppercase; color: #fbbf24; letter-spacing: 0.5px;">
+            Aptidão Física & Saúde Escolar
+          </div>
+          <h2 id="hero-nome">Gabriel Torres de Lima</h2>
+          <p id="hero-subtitle">Estudante matriculado no Instituto Federal de Alagoas - IFAL Campus Palmeira dos Índios</p>
+          <div class="aluno-hero-meta">
+            <span id="hero-matricula"><i class="fa-solid fa-id-card"></i> Matrícula: 2026-IFAL-001</span>
+            <span id="hero-turma"><i class="fa-solid fa-users"></i> 1º Ano Info (Manhã)</span>
+            <span id="hero-professor"><i class="fa-solid fa-chalkboard-user"></i> Prof. Marcos André</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="z-index: 2;">
+        <button type="button" class="btn btn-warning" id="btn-hero-ficha" style="font-weight: 800; padding: 12px 20px; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);">
+          <i class="fa-solid fa-award"></i> Ver Minha Ficha Oficial
+        </button>
+      </div>
+    </section>
+
+    <!-- Callout de Evolução Físico-Motora -->
+    <section class="evolution-callout-card" id="evolution-card">
+      <div class="evolution-callout-content">
+        <h3><i class="fa-solid fa-chart-line"></i> Sua Evolução no Período Escolar</h3>
+        <p id="evolution-desc">
+          Parabéns! Na última avaliação realizada com o Prof. Marcos André, você demonstrou melhora positiva na sua corrida de 6 minutos (+70m), aumento de força no salto horizontal e manteve seu IMC em plena Zona Saudável.
+        </p>
+      </div>
+      <div>
+        <button type="button" class="btn btn-sm btn-outline-success" id="btn-ver-comparativo-modal" style="font-weight: 700; white-space: nowrap;">
+          <i class="fa-solid fa-code-compare"></i> Comparar Ciclos
+        </button>
+      </div>
+    </section>
+
+    <!-- Grid Principal do Aluno -->
+    <div class="aluno-main-grid">
+
+      <!-- Coluna 1: Sua Saúde & Antropometria -->
+      <section class="health-status-card">
+        <div>
+          <div class="health-status-header">
+            <h3><i class="fa-solid fa-heart-pulse" style="color: var(--zona-saudavel);"></i> Sua Saúde Hoje</h3>
+            <span class="badge badge-saudavel" id="badge-status-saude">Zona Saudável</span>
+          </div>
+
+          <!-- Banner da Zona PROESP-Br -->
+          <div class="health-banner-zone saudavel" id="zone-banner">
+            <i class="fa-solid fa-circle-check icon-zone" id="zone-icon"></i>
+            <div>
+              <h4 id="zone-title">Aptidão Física Recomendada (Zona Saudável)</h4>
+              <p id="zone-text">Seus índices corporais estão dentro dos padrões saudáveis de proteção contra doenças cardiovasculares e sobrepeso do PROESP-Br.</p>
+            </div>
+          </div>
+
+          <!-- Métricas Antropométricas -->
+          <div class="health-metrics-row">
+            <div class="health-metric-box">
+              <span class="label">Massa (Peso)</span>
+              <span class="value" id="val-peso">63.5 kg</span>
+            </div>
+            <div class="health-metric-box">
+              <span class="label">Estatura</span>
+              <span class="value" id="val-altura">173.5 cm</span>
+            </div>
+            <div class="health-metric-box">
+              <span class="label">IMC Oficial</span>
+              <span class="value" id="val-imc" style="color: var(--proesp-blue);">21.1 kg/m²</span>
+            </div>
+            <div class="health-metric-box">
+              <span class="label">Cintura</span>
+              <span class="value" id="val-cintura">71.5 cm</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 12px; color: var(--text-muted);">
+            <i class="fa-solid fa-shield-halved"></i> Critérios Oficiais PROESP-Br 2021
+          </span>
+          <a href="../Guia/guia.html" target="_blank" style="font-size: 12.5px; color: var(--proesp-blue); font-weight: 700; text-decoration: none;">
+            Entenda os Pontos de Corte &rarr;
+          </a>
+        </div>
+      </section>
+
+      <!-- Coluna 2: Suas Capacidades Físicas (Testes Motores) -->
+      <section class="tests-summary-card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="font-size: 17px; font-weight: 800; color: var(--text-primary); margin: 0; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-medal" style="color: #f59e0b;"></i> Seus Testes Motores
+          </h3>
+          <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);" id="test-cycle-tag">
+            2º Ciclo Semestral
+          </span>
+        </div>
+
+        <div class="tests-list-grid" id="tests-list-container">
+          <!-- Renderizado via JavaScript com os 7 testes oficiais -->
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Barra de Dicas e LGPD -->
+    <section class="card" style="padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <i class="fa-solid fa-user-shield" style="font-size: 26px; color: var(--proesp-blue);"></i>
+        <div>
+          <strong style="display: block; font-size: 13.5px; color: var(--text-primary);">Privacidade e Proteção de Dados (LGPD)</strong>
+          <span style="font-size: 12px; color: var(--text-muted);">Seus dados físicos escolares são sigilosos e de uso estritamente pedagógico pelo seu professor.</span>
+        </div>
+      </div>
+      <div>
+        <button type="button" class="btn btn-outline" onclick="abrirModalLGPD()" style="font-size: 12.5px;">
+          <i class="fa-solid fa-file-contract"></i> Ler Termo LGPD
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================
+       MODAL: FICHA / BOLETIM OFICIAL PROESP-Br (IMPRESSÃO / PDF)
+       ======================================================== -->
+  <div class="modal-overlay" id="modal-boletim-proesp">
+    <div class="modal-content" style="max-width: 820px; max-height: 94vh;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <i class="fa-solid fa-file-pdf" style="color: #dc2626; font-size: 20px;"></i>
+          <h3 style="font-size: 17px; margin: 0;">Boletim Oficial de Aptidão Física PROESP-Br</h3>
+        </div>
+        <button type="button" class="btn-close-modal" id="btn-fechar-modal-boletim">&times;</button>
+      </div>
+
+      <div class="modal-body" id="boletim-print-area" style="padding: 24px; overflow-y: auto;">
+        
+        <!-- Documento Ficha Oficial -->
+        <div style="border: 2px solid #0f172a; padding: 24px; border-radius: 8px; background: #ffffff;">
+          
+          <!-- Cabeçalho Institucional -->
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 14px; margin-bottom: 16px;">
+            <div>
+              <h2 style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 0; text-transform: uppercase;">Instituto Federal de Alagoas - IFAL</h2>
+              <span style="font-size: 12.5px; font-weight: 700; color: #1d4ed8;">Campus Palmeira dos Índios • Departamento de Educação Física</span>
+            </div>
+            <div style="text-align: right;">
+              <span style="background: #1d4ed8; color: #ffffff; padding: 4px 10px; font-size: 11px; font-weight: 800; border-radius: 4px; text-transform: uppercase;">
+                PROESP-Br 2021
+              </span>
+              <small style="display: block; font-size: 10.5px; color: #64748b; margin-top: 4px;">Projeto Esporte Brasil • UFRGS</small>
+            </div>
+          </div>
+
+          <div style="text-align: center; margin-bottom: 18px;">
+            <h3 style="font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin: 0; color: #0f172a;">
+              FICHA INDIVIDUAL DE AVALIAÇÃO DA APTIDÃO FÍSICA E SAÚDE
+            </h3>
+          </div>
+
+          <!-- Dados do Estudante e Avaliador -->
+          <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 16px; margin-bottom: 16px; font-size: 12.5px; line-height: 1.6;">
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px;">
+              <div><strong>Estudante:</strong> <span id="bol-nome">Gabriel Torres de Lima</span></div>
+              <div><strong>Matrícula:</strong> <span id="bol-matricula">2026-IFAL-001</span></div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 4px;">
+              <div><strong>Turma / Série:</strong> <span id="bol-turma">1º Ano Info</span></div>
+              <div><strong>Turno:</strong> <span id="bol-turno">Manhã</span></div>
+              <div><strong>Idade / Sexo:</strong> <span id="bol-idade-sexo">16 anos • Rapaz (M)</span></div>
+            </div>
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-top: 4px;">
+              <div><strong>Professor Responsável:</strong> <span id="bol-prof">Prof. Marcos André (CREF: 004512-G/AL)</span></div>
+              <div><strong>Data da Avaliação:</strong> <span id="bol-data">10/08/2026</span></div>
+            </div>
+          </div>
+
+          <!-- Tabela Antropométrica de Saúde -->
+          <h4 style="font-size: 13.5px; font-weight: 800; text-transform: uppercase; margin: 14px 0 8px 0; color: #1d4ed8;">
+            1. Medidas Antropométricas e Indicadores de Saúde
+          </h4>
+          <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 16px; border: 1px solid #cbd5e1;">
+            <thead>
+              <tr style="background: #f1f5f9; text-align: left;">
+                <th style="padding: 8px; border: 1px solid #cbd5e1;">Massa Corporal</th>
+                <th style="padding: 8px; border: 1px solid #cbd5e1;">Estatura</th>
+                <th style="padding: 8px; border: 1px solid #cbd5e1;">Envergadura</th>
+                <th style="padding: 8px; border: 1px solid #cbd5e1;">Perímetro Cintura</th>
+                <th style="padding: 8px; border: 1px solid #cbd5e1;">IMC (kg/m²)</th>
+                <th style="padding: 8px; border: 1px solid #cbd5e1;">Classificação Saúde</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding: 8px; border: 1px solid #cbd5e1;" id="bol-massa">63.5 kg</td>
+                <td style="padding: 8px; border: 1px solid #cbd5e1;" id="bol-estatura">173.5 cm</td>
+                <td style="padding: 8px; border: 1px solid #cbd5e1;" id="bol-envergadura">175.5 cm</td>
+                <td style="padding: 8px; border: 1px solid #cbd5e1;" id="bol-cintura">71.5 cm</td>
+                <td style="padding: 8px; border: 1px solid #cbd5e1; font-weight: 700;" id="bol-imc">21.1 kg/m²</td>
+                <td style="padding: 8px; border: 1px solid #cbd5e1; font-weight: 800; color: #059669;" id="bol-classif-saude">ZONA SAUDÁVEL</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Tabela dos 7 Testes Físicos Motores -->
+          <h4 style="font-size: 13.5px; font-weight: 800; text-transform: uppercase; margin: 14px 0 8px 0; color: #1d4ed8;">
+            2. Desempenho Físico-Motor (Bateria Oficial PROESP-Br)
+          </h4>
+          <table style="width: 100%; border-collapse: collapse; font-size: 11.5px; margin-bottom: 18px; border: 1px solid #cbd5e1;">
+            <thead>
+              <tr style="background: #f1f5f9; text-align: left;">
+                <th style="padding: 6px 8px; border: 1px solid #cbd5e1;">Capacidade / Teste</th>
+                <th style="padding: 6px 8px; border: 1px solid #cbd5e1;">1ª Tent.</th>
+                <th style="padding: 6px 8px; border: 1px solid #cbd5e1;">2ª Tent.</th>
+                <th style="padding: 6px 8px; border: 1px solid #cbd5e1;">Melhor Marca</th>
+                <th style="padding: 6px 8px; border: 1px solid #cbd5e1;">Percentil</th>
+                <th style="padding: 6px 8px; border: 1px solid #cbd5e1;">Nível Motor Oficial</th>
+              </tr>
+            </thead>
+            <tbody id="bol-tabela-testes">
+              <!-- Inserido dinamicamente -->
+            </tbody>
+          </table>
+
+          <!-- Parecer Pedagógico e Assinaturas -->
+          <div style="border-top: 1px dashed #cbd5e1; padding-top: 14px; margin-top: 18px;">
+            <p style="font-size: 11.5px; color: #475569; margin-bottom: 24px;">
+              <strong>Parecer do Docente:</strong> Estudante com excelente aptidão física geral, demonstrando níveis compatíveis com a Zona Saudável e marcas superiores à média nacional em corrida e força de membros inferiores. Apto a todas as práticas corporais e treinamentos esportivos do IFAL.
+            </p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; text-align: center; font-size: 11.5px; color: #0f172a; margin-top: 36px;">
+              <div style="border-top: 1px solid #0f172a; padding-top: 6px;">
+                <strong>Prof. Marcos André</strong><br>
+                <span>Professor de Educação Física • CREF 004512-G/AL</span>
+              </div>
+              <div style="border-top: 1px solid #0f172a; padding-top: 6px;">
+                <strong>Assinatura do Responsável Legal</strong><br>
+                <span>Ciente dos resultados do estudante (LGPD)</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer" style="padding: 14px 24px; display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" class="btn btn-outline" id="btn-fechar-boletim-rodape">Fechar</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">
+          <i class="fa-solid fa-print"></i> Imprimir / Salvar em PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation para Mobile no Portal do Aluno -->
+  <nav class="mobile-bottom-nav">
+    <a href="#hero-avatar" class="bottom-nav-item active">
+      <i class="fa-solid fa-user"></i>
+      <span>Meu Perfil</span>
+    </a>
+    <a href="#zone-banner" class="bottom-nav-item">
+      <i class="fa-solid fa-heart-pulse"></i>
+      <span>Minha Saúde</span>
+    </a>
+    <a href="#tests-list-container" class="bottom-nav-item">
+      <i class="fa-solid fa-medal"></i>
+      <span>Meus Testes</span>
+    </a>
+    <a href="javascript:void(0)" onclick="abrirBoletimModal()" class="bottom-nav-item">
+      <i class="fa-solid fa-file-pdf"></i>
+      <span>Boletim</span>
+    </a>
+    <a href="../login/login.html" class="bottom-nav-item">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      <span>Sair</span>
+    </a>
+  </nav>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/nav.js"></script>
+  <script src="portal-aluno.js"></script>
+</body>
+</html>

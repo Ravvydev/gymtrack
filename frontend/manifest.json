@@ -1,0 +1,20 @@
+{
+  "name": "GymTrack - PROESP-Br",
+  "short_name": "GymTrack",
+  "description": "Sistema Oficial de Avaliação e Acompanhamento de Aptidão Física Escolar PROESP-Br",
+  "start_url": "/frontend/pages/Dashboard/Dashboard.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1d4ed8",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/frontend/assets/images/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "sports", "health"]
+}

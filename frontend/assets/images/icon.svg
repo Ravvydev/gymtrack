@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="gymGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="50%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="url(#gymGrad)" />
+  <path d="M256 64 L400 136 V272 C400 368 336 432 256 464 C176 432 112 368 112 272 V136 Z" fill="#0f172a" opacity="0.25" />
+  <g filter="url(#shadow)">
+    <!-- Raio estilizado de velocidade/potência atlética -->
+    <path d="M288 120 L168 280 H264 L224 408 L344 248 H248 Z" fill="#ffffff" stroke="#fbbf24" stroke-width="8" stroke-linejoin="round" />
+  </g>
+</svg>

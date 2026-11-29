@@ -330,3 +330,56 @@
     justify-content: space-between;
   }
 }
+
+/* Regras de Impressão A4 para a Ficha / Boletim Escolar PROESP-Br */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .sidebar,
+  .profile-top-bar,
+  .profile-hero-card,
+  .profile-tabs,
+  .tab-pane,
+  .mobile-bottom-nav,
+  .modal-header,
+  .modal-footer,
+  .modal-close,
+  #btn-fechar-perfil-modal,
+  #btn-fechar-perfil-modal-footer,
+  .app-header {
+    display: none !important;
+  }
+
+  .main-content {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .modal-overlay {
+    position: static !important;
+    background: none !important;
+    padding: 0 !important;
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  .modal-content {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  .modal-body {
+    padding: 0 !important;
+  }
+
+  .boletim-oficial-print {
+    border: 2px solid #000000 !important;
+    page-break-inside: avoid;
+  }
+}

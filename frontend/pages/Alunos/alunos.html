@@ -85,6 +85,7 @@
       </div>
 
       <div class="sidebar-footer">
+        <a href="javascript:void(0)" onclick="abrirModalLGPD()"><i class="fa-solid fa-shield-halved"></i> Privacidade (LGPD)</a>
         <a href="../onboarding/index.html?forcar=true"><i class="fa-solid fa-compass"></i> Onboarding</a>
         <a href="../Guia/guia.html"><i class="fa-solid fa-circle-question"></i> Central de Ajuda</a>
         <a href="../login/login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
@@ -288,6 +289,16 @@
               <option value="Ativo">Ativo (Apto às avaliações PROESP)</option>
               <option value="Pendente">Pendente (Aguardando documentação)</option>
             </select>
+          </div>
+
+          <!-- Conformidade LGPD (Art. 14 da Lei 13.709/2018) -->
+          <div class="form-group" style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: var(--radius-sm); margin-top: 8px;">
+            <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 12px; color: var(--text-secondary); line-height: 1.4;">
+              <input type="checkbox" id="aluno-lgpd-consent" checked style="margin-top: 2px;">
+              <span>
+                <strong>Termo de Consentimento LGPD:</strong> Declaro que a instituição possui anuência do responsável legal para tratamento de dados físicos e antropométricos escolares. <a href="javascript:void(0)" onclick="abrirModalLGPD()" style="color: var(--proesp-blue); text-decoration: underline; font-weight: 600;">Ver Termo</a>
+              </span>
+            </label>
           </div>
 
         </div>

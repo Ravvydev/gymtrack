@@ -92,6 +92,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Botão Gerar Ficha Oficial / Boletim Escolar (PDF)
+  const btnGerarFicha = document.getElementById('btn-gerar-ficha-perfil');
+  if (btnGerarFicha) {
+    btnGerarFicha.addEventListener('click', () => {
+      const avals = GymTrack.getAvaliacoesPorAluno(aluno.id);
+      if (!avals || avals.length === 0) {
+        if (window.showToast) window.showToast('Este estudante não possui avaliações físicas para gerar a ficha.', 'warning');
+        return;
+      }
+      abrirModalFichaIndividual(avals[avals.length - 1].id);
+    });
+  }
+
   // Eventos de Abas
   tabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -473,42 +486,99 @@ document.addEventListener('DOMContentLoaded', () => {
     const classifIMC = GymTrack.classificarSaudePROESP('imc', m.imc, idade, sexo);
 
     modalBody.innerHTML = `
-      <div style="background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 18px; border-radius: 10px; margin-bottom: 18px;">
-        <span style="font-size: 11px; text-transform: uppercase; color: #fbbf24; font-weight: 800;">PROESP-Br • ${av.etiquetaCiclo || 'Avaliação Física'}</span>
-        <h3 style="font-size: 18px; font-weight: 800; margin-top: 4px;">${av.alunoNome}</h3>
-        <p style="font-size: 12px; color: #cbd5e1; margin-top: 2px;">
-          Data: <strong>${formatarData(av.dataAvaliacao)}</strong> | Local: <strong>${av.cidade || '-'}/${av.estado || '-'}</strong> | Avaliador: <strong>${av.avaliadorNome || '-'}</strong>
-        </p>
-      </div>
-
-      <h4 style="font-size: 14px; font-weight: 800; margin-bottom: 8px;"><i class="fa-solid fa-ruler-combined" style="color: var(--proesp-blue);"></i> Medidas Antropométricas</h4>
-      <div class="results-summary-grid" style="padding-top: 0; margin-bottom: 16px;">
-        <div class="summary-pill"><span class="label">Massa</span><span class="val">${m.massaCorporal || '-'} kg</span></div>
-        <div class="summary-pill"><span class="label">Estatura</span><span class="val">${m.estatura || '-'} cm</span></div>
-        <div class="summary-pill"><span class="label">Envergadura</span><span class="val">${m.envergadura || '-'} cm</span></div>
-        <div class="summary-pill"><span class="label">Cintura</span><span class="val">${m.perimetroCintura || '-'} cm</span></div>
-        <div class="summary-pill">
-          <span class="label">IMC Oficial</span>
-          <span class="val" style="color: var(--proesp-blue);">${m.imc || '-'} kg/m²</span>
-          <span class="badge ${classifIMC.zona === 'saudavel' ? 'badge-saudavel' : 'badge-risco'}" style="margin-top: 3px;">${classifIMC.status}</span>
+      <div class="boletim-oficial-print" style="border: 2px solid #0f172a; padding: 20px; border-radius: 8px; background: #ffffff; color: #0f172a;">
+        
+        <!-- Cabeçalho Institucional IFAL & PROESP-Br -->
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 14px;">
+          <div>
+            <h2 style="font-size: 16px; font-weight: 800; color: #0f172a; margin: 0; text-transform: uppercase;">Instituto Federal de Alagoas - IFAL</h2>
+            <span style="font-size: 12px; font-weight: 700; color: #1d4ed8;">Campus Palmeira dos Índios • Departamento de Educação Física</span>
+          </div>
+          <div style="text-align: right;">
+            <span style="background: #1d4ed8; color: #ffffff; padding: 4px 10px; font-size: 11px; font-weight: 800; border-radius: 4px; text-transform: uppercase;">
+              PROESP-Br 2021
+            </span>
+            <small style="display: block; font-size: 10px; color: #64748b; margin-top: 3px;">Projeto Esporte Brasil • UFRGS</small>
+          </div>
         </div>
-      </div>
 
-      <h4 style="font-size: 14px; font-weight: 800; margin-bottom: 8px;"><i class="fa-solid fa-stopwatch-20" style="color: var(--proesp-blue);"></i> Resultados nos 7 Testes</h4>
-      <div style="overflow-x: auto; width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
-        <table class="detail-table" style="margin-top: 0;">
-          <thead>
-            <tr>
-              <th>Teste Motor</th>
-              <th>Tentativa 1</th>
-              <th>Tentativa 2</th>
-              <th>Melhor Marca & Classificação</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rowsHtml}
-          </tbody>
-        </table>
+        <div style="text-align: center; margin-bottom: 14px;">
+          <h3 style="font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin: 0; color: #0f172a;">
+            BOLETIM ESCOLAR INDIVIDUAL DE APTIDÃO FÍSICA E SAÚDE
+          </h3>
+          <span style="font-size: 11.5px; color: #475569; font-weight: 600;">Ciclo Avaliativo: ${av.etiquetaCiclo || '2º Ciclo Semestral 2026'}</span>
+        </div>
+
+        <!-- Identificação do Estudante e Avaliador -->
+        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; font-size: 12px; line-height: 1.6;">
+          <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 8px;">
+            <div><strong>Estudante:</strong> <span>${av.alunoNome || aluno.nome}</span></div>
+            <div><strong>Matrícula:</strong> <span>${aluno.matricula || '-'}</span></div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 3px;">
+            <div><strong>Turma / Série:</strong> <span>${aluno.turma || '1º Ano Info'}</span></div>
+            <div><strong>Turno:</strong> <span>${aluno.turno || 'Manhã'}</span></div>
+            <div><strong>Idade / Sexo:</strong> <span>${idade} anos • ${sexo === 'M' ? 'Rapaz (M)' : 'Moça (F)'}</span></div>
+          </div>
+          <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-top: 3px;">
+            <div><strong>Professor Responsável:</strong> <span>${aluno.professorNome || 'Prof. Marcos André (CREF: 004512-G/AL)'}</span></div>
+            <div><strong>Data da Avaliação:</strong> <span>${formatarData(av.dataAvaliacao)}</span></div>
+          </div>
+        </div>
+
+        <!-- 1. Medidas Antropométricas -->
+        <h4 style="font-size: 13px; font-weight: 800; text-transform: uppercase; margin: 12px 0 6px 0; color: #1d4ed8;">
+          1. Medidas Antropométricas e Indicadores de Saúde
+        </h4>
+        <div class="results-summary-grid" style="padding-top: 0; margin-bottom: 14px;">
+          <div class="summary-pill"><span class="label">Massa</span><span class="val">${m.massaCorporal || '-'} kg</span></div>
+          <div class="summary-pill"><span class="label">Estatura</span><span class="val">${m.estatura || '-'} cm</span></div>
+          <div class="summary-pill"><span class="label">Envergadura</span><span class="val">${m.envergadura || '-'} cm</span></div>
+          <div class="summary-pill"><span class="label">Cintura</span><span class="val">${m.perimetroCintura || '-'} cm</span></div>
+          <div class="summary-pill">
+            <span class="label">IMC Oficial</span>
+            <span class="val" style="color: var(--proesp-blue);">${m.imc || '-'} kg/m²</span>
+            <span class="badge ${classifIMC.zona === 'saudavel' ? 'badge-saudavel' : 'badge-risco'}" style="margin-top: 3px;">${classifIMC.status}</span>
+          </div>
+        </div>
+
+        <!-- 2. Testes Físico-Motores -->
+        <h4 style="font-size: 13px; font-weight: 800; text-transform: uppercase; margin: 12px 0 6px 0; color: #1d4ed8;">
+          2. Desempenho nos 7 Testes Físico-Motores (Normas PROESP-Br)
+        </h4>
+        <div style="overflow-x: auto; width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); margin-bottom: 14px;">
+          <table class="detail-table" style="margin-top: 0; width: 100%; border-collapse: collapse; font-size: 12px;">
+            <thead>
+              <tr style="background: #f1f5f9;">
+                <th style="padding: 6px 8px; border: 1px solid #cbd5e1;">Teste Motor</th>
+                <th style="padding: 6px 8px; border: 1px solid #cbd5e1;">Tentativa 1</th>
+                <th style="padding: 6px 8px; border: 1px solid #cbd5e1;">Tentativa 2</th>
+                <th style="padding: 6px 8px; border: 1px solid #cbd5e1;">Melhor Marca & Classificação</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 3. Parecer Pedagógico e Assinaturas Oficiais -->
+        <div style="border-top: 1px dashed #cbd5e1; padding-top: 12px; margin-top: 14px;">
+          <p style="font-size: 11.5px; color: #475569; margin-bottom: 24px; line-height: 1.5;">
+            <strong>Parecer do Docente:</strong> Avaliação realizada em conformidade com o Manual de Medidas e Testes PROESP-Br (UFRGS). Resultados arquivados no prontuário escolar para acompanhamento longitudinal da aptidão física e direcionamento das aulas de Educação Física Escolar.
+          </p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; text-align: center; font-size: 11.5px; color: #0f172a; margin-top: 28px;">
+            <div style="border-top: 1px solid #0f172a; padding-top: 6px;">
+              <strong>${aluno.professorNome || 'Prof. Marcos André'}</strong><br>
+              <span>Docente de Educação Física • CREF 004512-G/AL</span>
+            </div>
+            <div style="border-top: 1px solid #0f172a; padding-top: 6px;">
+              <strong>Assinatura do Pai / Responsável Legal</strong><br>
+              <span>Ciente do Boletim de Saúde Escolar (LGPD Art. 14)</span>
+            </div>
+          </div>
+        </div>
+
       </div>
     `;
 

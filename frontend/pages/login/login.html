@@ -235,7 +235,8 @@
           exibirToast('Login realizado com sucesso! Redirecionando...', 'success');
 
           setTimeout(() => {
-            window.location.href = '../Dashboard/Dashboard.html';
+            const isAluno = email.toLowerCase().includes('aluno') || email.toLowerCase().includes('gabriel') || email.toLowerCase().includes('lucas') || email.toLowerCase().includes('mariana');
+            window.location.href = isAluno ? '../AlunoPortal/portal-aluno.html' : '../Dashboard/Dashboard.html';
           }, 800);
         }, 600);
       });
