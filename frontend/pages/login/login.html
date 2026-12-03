@@ -86,7 +86,7 @@
               type="email" 
               id="login-email" 
               name="email" 
-              value="carlos.eduardo@gymtrack.edu.br" 
+              value="marcos.andre@ifal.edu.br" 
               placeholder="seu.email@escola.edu.br" 
               required
               autocomplete="email"
@@ -218,14 +218,26 @@
         btnSubmit.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Acessando...</span>`;
 
         setTimeout(() => {
+          const emailLower = email.toLowerCase();
+          let isAluno = emailLower.includes('aluno') || emailLower.includes('gabriel') || emailLower.includes('lucas') || emailLower.includes('mariana');
+
           // Atualiza perfil no storage
           if (window.GymTrack) {
-            const isAluno = email.toLowerCase().includes('aluno') || email.toLowerCase().includes('gabriel') || email.toLowerCase().includes('lucas');
+            window.GymTrack.init();
+            const alunoEncontrado = window.GymTrack.getAlunos().find(
+              a => a.email && a.email.toLowerCase() === emailLower
+            );
+            if (alunoEncontrado) isAluno = true;
+
             window.GymTrack.setUsuario({
-              nome: isAluno ? 'Gabriel Torres de Lima' : 'Prof. Marcos André',
-              papel: isAluno ? 'Estudante (1º Ano Info - IFAL)' : 'Professor de Educação Física (IFAL Palmeira dos Índios)',
+              nome: isAluno ? (alunoEncontrado ? alunoEncontrado.nome : 'Gabriel Torres de Lima') : 'Prof. Marcos André',
+              papel: isAluno
+                ? `Estudante (${alunoEncontrado && alunoEncontrado.turma ? alunoEncontrado.turma : '1º Ano Info'} - IFAL)`
+                : 'Professor de Educação Física (IFAL Palmeira dos Índios)',
               email: email,
-              escola: 'Instituto Federal de Alagoas - IFAL Campus Palmeira dos Índios',
+              escola: alunoEncontrado && alunoEncontrado.escola
+                ? alunoEncontrado.escola
+                : 'Instituto Federal de Alagoas - IFAL Campus Palmeira dos Índios',
               cidade: 'Palmeira dos Índios',
               estado: 'AL',
               tipo: isAluno ? 'aluno' : 'professor'
@@ -235,7 +247,6 @@
           exibirToast('Login realizado com sucesso! Redirecionando...', 'success');
 
           setTimeout(() => {
-            const isAluno = email.toLowerCase().includes('aluno') || email.toLowerCase().includes('gabriel') || email.toLowerCase().includes('lucas') || email.toLowerCase().includes('mariana');
             window.location.href = isAluno ? '../AlunoPortal/portal-aluno.html' : '../Dashboard/Dashboard.html';
           }, 800);
         }, 600);

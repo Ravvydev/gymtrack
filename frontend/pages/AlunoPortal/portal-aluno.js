@@ -74,6 +74,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 5. Preencher os 7 Testes Motores
+    const testCycleTag = document.getElementById('test-cycle-tag');
+    if (testCycleTag) {
+      testCycleTag.textContent = avalRecente.etiquetaCiclo || 'Última Avaliação';
+    }
     renderizarTestesMotores(avalRecente, idade, sexo);
 
     // 6. Configurar Evolução
@@ -95,8 +99,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   } else {
     // Aluno sem avaliações cadastradas ainda
+    document.getElementById('val-peso').textContent = '-';
+    document.getElementById('val-altura').textContent = '-';
+    document.getElementById('val-cintura').textContent = '-';
+    document.getElementById('val-imc').textContent = '-';
+    const testCycleTag = document.getElementById('test-cycle-tag');
+    if (testCycleTag) testCycleTag.textContent = 'Sem avaliações';
     document.getElementById('badge-status-saude').textContent = 'Pendente';
     document.getElementById('badge-status-saude').className = 'badge badge-warning';
+    document.getElementById('zone-banner').className = 'health-banner-zone';
+    document.getElementById('zone-icon').className = 'fa-solid fa-clock icon-zone';
     document.getElementById('zone-title').textContent = 'Nenhuma avaliação realizada ainda';
     document.getElementById('zone-text').textContent = 'O Prof. Marcos André em breve registrará sua primeira bateria de testes PROESP-Br no campus.';
     document.getElementById('evolution-card').style.display = 'none';
@@ -161,8 +173,8 @@ document.addEventListener('DOMContentLoaded', () => {
     listaTestes.forEach(item => {
       let badgeHtml = '';
       if (item.val !== '-') {
-        const perc = window.GymTrack.classificarPercentilPROESP(item.id, item.val, idade, sexo);
-        badgeHtml = `<span class="badge ${perc.classeBadge}"><i class="fa-solid fa-trophy"></i> ${perc.nivel}</span>`;
+        const desemp = window.GymTrack.classificarDesempenhoPROESP(item.id, item.val, idade, sexo);
+        badgeHtml = `<span class="badge ${desemp.badgeClasse}" title="Norma PROESP: ${desemp.percentil}"><i class="fa-solid ${desemp.icone || 'fa-trophy'}"></i> ${desemp.nivel}</span>`;
       } else {
         badgeHtml = `<span class="badge badge-desempenho-fraco">Não avaliado</span>`;
       }
@@ -237,9 +249,9 @@ document.addEventListener('DOMContentLoaded', () => {
       let nivelStr = '-';
       let percentilStr = '-';
       if (melhor !== '-') {
-        const perc = window.GymTrack.classificarPercentilPROESP(c.id, melhor, idade, sexo);
-        nivelStr = perc.nivel;
-        percentilStr = perc.percentilTexto || 'Padrão Oficial';
+        const desemp = window.GymTrack.classificarDesempenhoPROESP(c.id, melhor, idade, sexo);
+        nivelStr = desemp.nivel;
+        percentilStr = desemp.percentil || 'Padrão Oficial';
       }
 
       const tr = document.createElement('tr');
