@@ -66,81 +66,69 @@
   border-radius: 20px;
 }
 
-/* Hero do Aluno */
+/* Hero Minimalista do Aluno */
 .aluno-hero-banner {
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
-  color: #ffffff;
+  background: #ffffff;
+  color: var(--text-primary);
   border-radius: var(--radius-lg);
-  padding: 28px 32px;
+  padding: 24px 28px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 10px 25px rgba(30, 58, 138, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 20px;
   position: relative;
-  overflow: hidden;
-}
-
-.aluno-hero-banner::after {
-  content: "";
-  position: absolute;
-  top: -50%;
-  right: -10%;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
-  pointer-events: none;
 }
 
 .aluno-hero-info {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
 }
 
 .aluno-hero-avatar {
-  width: 72px;
-  height: 72px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #fbbf24, #f59e0b);
-  color: #0f172a;
-  font-size: 26px;
+  background: var(--proesp-blue);
+  color: #ffffff;
+  font-size: 22px;
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35);
   flex-shrink: 0;
-  border: 3px solid rgba(255, 255, 255, 0.4);
 }
 
 .aluno-hero-text h2 {
-  font-size: 24px;
+  font-size: 21px;
   font-weight: 800;
   letter-spacing: -0.4px;
   margin: 0;
+  color: var(--text-primary);
 }
 
 .aluno-hero-text p {
-  font-size: 13.5px;
-  color: #cbd5e1;
-  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 3px;
 }
 
 .aluno-hero-meta {
   display: flex;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
   margin-top: 10px;
 }
 
 .aluno-hero-meta span {
   font-size: 12px;
-  background: rgba(255, 255, 255, 0.15);
+  background: #f1f5f9;
+  color: var(--text-secondary);
   padding: 4px 10px;
-  border-radius: 20px;
-  backdrop-filter: blur(4px);
+  border-radius: 999px;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 6px;

@@ -36,6 +36,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const fieldObs = document.getElementById('aluno-observacoes');
   const fieldStatus = document.getElementById('aluno-status');
   const fieldLgpdConsent = document.getElementById('aluno-lgpd-consent');
+  const fieldCep = document.getElementById('aluno-cep');
+  const fieldUf = document.getElementById('aluno-uf');
+  const fieldCidade = document.getElementById('aluno-cidade');
+  const fieldBairro = document.getElementById('aluno-bairro');
+  const fieldRua = document.getElementById('aluno-rua');
+  const fieldNumero = document.getElementById('aluno-numero');
+  const fieldComplemento = document.getElementById('aluno-complemento');
   const btnExportar = document.getElementById('btn-exportar-alunos-btn');
 
   // Máscara automática de CPF
@@ -326,6 +333,14 @@ document.addEventListener('DOMContentLoaded', () => {
     fieldObs.value = aluno.observacoes || '';
     fieldStatus.value = aluno.status || 'Ativo';
     if (fieldLgpdConsent) fieldLgpdConsent.checked = aluno.consentimentoLgpd !== false;
+    const end = aluno.endereco || {};
+    if (fieldCep) fieldCep.value = end.cep || '';
+    if (fieldUf) fieldUf.value = end.uf || 'AL';
+    if (fieldCidade) fieldCidade.value = end.cidade || '';
+    if (fieldBairro) fieldBairro.value = end.bairro || '';
+    if (fieldRua) fieldRua.value = end.rua || '';
+    if (fieldNumero) fieldNumero.value = end.numeroCasa || '';
+    if (fieldComplemento) fieldComplemento.value = end.complemento || '';
 
     modalTitulo.innerHTML = '<i class="fa-solid fa-user-pen"></i> Editar Aluno';
     modal.classList.add('active');
@@ -385,6 +400,15 @@ document.addEventListener('DOMContentLoaded', () => {
       email: fieldEmail.value.trim(),
       observacoes: fieldObs.value.trim(),
       status: fieldStatus.value,
+      endereco: {
+        cep: fieldCep ? fieldCep.value.replace(/\D/g, '') : '',
+        uf: fieldUf ? fieldUf.value.trim().toUpperCase() : 'AL',
+        cidade: fieldCidade ? fieldCidade.value.trim() : '',
+        bairro: fieldBairro ? fieldBairro.value.trim() : '',
+        rua: fieldRua ? fieldRua.value.trim() : '',
+        numeroCasa: fieldNumero && fieldNumero.value ? parseInt(fieldNumero.value, 10) : null,
+        complemento: fieldComplemento ? fieldComplemento.value.trim() : ''
+      },
       consentimentoLgpd: fieldLgpdConsent ? fieldLgpdConsent.checked : true,
       dataConsentimentoLgpd: new Date().toISOString().split('T')[0]
     };

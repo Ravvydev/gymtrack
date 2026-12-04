@@ -77,11 +77,6 @@
             </li>
           </ul>
         </nav>
-
-        <div class="sidebar-quote">
-          “A simplicidade é o grau máximo de sofisticação.”
-          <strong>— Leonardo Da Vinci / PROESP-Br</strong>
-        </div>
       </div>
 
       <div class="sidebar-footer">
@@ -102,8 +97,8 @@
             <i class="fa-solid fa-bars"></i>
           </button>
           <div class="header-title-box">
-            <h1>Cadastro e Gestão de Alunos</h1>
-            <p>Cadastre os estudantes com idade e sexo para estratificação automática nos critérios de saúde PROESP-Br</p>
+            <h1>Estudantes</h1>
+            <p>Cadastro e acompanhamento das turmas</p>
           </div>
         </div>
 
@@ -269,18 +264,53 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label" for="aluno-telefone">Telefone / Responsável</label>
-              <input type="text" class="form-control" id="aluno-telefone" placeholder="(11) 99999-9999">
+              <label class="form-label" for="aluno-telefone">Celular (11 dígitos) <span class="required">*</span></label>
+              <input type="tel" class="form-control" id="aluno-telefone" placeholder="(82) 99999-9999" maxlength="15" required>
             </div>
             <div class="form-group">
-              <label class="form-label" for="aluno-email">E-mail (Login de Acesso - RF01) <span class="required">*</span></label>
-              <input type="email" class="form-control" id="aluno-email" placeholder="aluno@escola.edu.br" required>
+              <label class="form-label" for="aluno-email">E-mail <span class="required">*</span></label>
+              <input type="email" class="form-control" id="aluno-email" placeholder="aluno@escola.edu.br" maxlength="100" required>
             </div>
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="aluno-observacoes">Observações Médicas ou Deficiência (Pág. 34 do Manual)</label>
-            <textarea class="form-control" id="aluno-observacoes" rows="2" placeholder="Histórico de asma, deficiência visual, síndrome de Down ou recomendações especiais..."></textarea>
+          <!-- Endereço Completo (alinhado ao EnderecoCreateRequest do Backend) -->
+          <details class="address-collapse">
+            <summary><i class="fa-solid fa-location-dot" style="color: var(--proesp-blue);"></i> Endereço completo (CEP, rua, bairro, número)</summary>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="aluno-cep">CEP</label>
+                <input type="text" class="form-control" id="aluno-cep" placeholder="57600-000" maxlength="9">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="aluno-uf">UF</label>
+                <input type="text" class="form-control" id="aluno-uf" placeholder="AL" maxlength="2" value="AL">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="aluno-cidade">Cidade</label>
+                <input type="text" class="form-control" id="aluno-cidade" placeholder="Palmeira dos Índios">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="aluno-bairro">Bairro</label>
+                <input type="text" class="form-control" id="aluno-bairro" placeholder="São Cristóvão">
+              </div>
+              <div class="form-group" style="grid-column: span 2;">
+                <label class="form-label" for="aluno-rua">Rua / Logradouro</label>
+                <input type="text" class="form-control" id="aluno-rua" placeholder="Av. Alagoas">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="aluno-numero">Número</label>
+                <input type="number" class="form-control" id="aluno-numero" placeholder="120" min="1">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="aluno-complemento">Complemento</label>
+                <input type="text" class="form-control" id="aluno-complemento" placeholder="Casa / Apto">
+              </div>
+            </div>
+          </details>
+
+          <div class="form-group" style="margin-top: 10px;">
+            <label class="form-label" for="aluno-observacoes">Observações médicas (opcional)</label>
+            <textarea class="form-control" id="aluno-observacoes" rows="2" placeholder="Restrições médicas ou adaptações necessárias..."></textarea>
           </div>
 
           <div class="form-group">

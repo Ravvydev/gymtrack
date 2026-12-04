@@ -37,6 +37,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const instResponsavel = document.getElementById('inst-responsavel');
   const instTelefone = document.getElementById('inst-telefone');
   const instEmail = document.getElementById('inst-email');
+  const instCep = document.getElementById('inst-cep');
+  const instBairro = document.getElementById('inst-bairro');
+  const instRua = document.getElementById('inst-rua');
+  const instNumero = document.getElementById('inst-numero');
+  const instComplemento = document.getElementById('inst-complemento');
 
   // Elementos Professores
   const buscaProfs = document.getElementById('busca-profs');
@@ -53,9 +58,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const profNome = document.getElementById('prof-nome');
   const profCpf = document.getElementById('prof-cpf');
   const profCref = document.getElementById('prof-cref');
+  const profDataNasc = document.getElementById('prof-data-nascimento');
+  const profSexo = document.getElementById('prof-sexo');
   const profInstituicao = document.getElementById('prof-instituicao');
   const profEmail = document.getElementById('prof-email');
   const profTelefone = document.getElementById('prof-telefone');
+  const profCep = document.getElementById('prof-cep');
+  const profUf = document.getElementById('prof-uf');
+  const profCidade = document.getElementById('prof-cidade');
+  const profBairro = document.getElementById('prof-bairro');
+  const profRua = document.getElementById('prof-rua');
+  const profNumero = document.getElementById('prof-numero');
+  const profComplemento = document.getElementById('prof-complemento');
 
   // Helper de Toast com fallback
   function notificar(msg, tipo = 'success') {
@@ -232,10 +246,16 @@ document.addEventListener('DOMContentLoaded', () => {
       instNome.value = inst.nome || '';
       instRede.value = inst.rede || 'Pública Estadual';
       instCidade.value = inst.cidade || '';
-      instEstado.value = inst.estado || 'SP';
+      instEstado.value = inst.estado || 'AL';
       instResponsavel.value = inst.responsavel || '';
       instTelefone.value = inst.telefone || '';
       instEmail.value = inst.email || '';
+      const end = inst.endereco || {};
+      if (instCep) instCep.value = end.cep || '';
+      if (instBairro) instBairro.value = end.bairro || '';
+      if (instRua) instRua.value = end.rua || '';
+      if (instNumero) instNumero.value = end.numeroCasa || '';
+      if (instComplemento) instComplemento.value = end.complemento || '';
     } else {
       if (modalInstTitulo) modalInstTitulo.innerHTML = '<i class="fa-solid fa-school"></i> Nova Instituição de Ensino';
       instId.value = '';
@@ -282,7 +302,16 @@ document.addEventListener('DOMContentLoaded', () => {
         estado: instEstado.value,
         responsavel: instResponsavel.value.trim(),
         telefone: instTelefone.value.trim(),
-        email: instEmail.value.trim()
+        email: instEmail.value.trim(),
+        endereco: {
+          cep: instCep ? instCep.value.replace(/\D/g, '') : '',
+          uf: instEstado.value,
+          cidade: instCidade.value.trim(),
+          bairro: instBairro ? instBairro.value.trim() : '',
+          rua: instRua ? instRua.value.trim() : '',
+          numeroCasa: instNumero && instNumero.value ? parseInt(instNumero.value, 10) : null,
+          complemento: instComplemento ? instComplemento.value.trim() : ''
+        }
       };
 
       const res = GymTrack.saveInstituicao(dados);
@@ -421,9 +450,19 @@ document.addEventListener('DOMContentLoaded', () => {
       profNome.value = prof.nome || '';
       profCpf.value = prof.cpf || '';
       profCref.value = prof.cref || '';
+      if (profDataNasc) profDataNasc.value = prof.dataNascimento || '';
+      if (profSexo) profSexo.value = prof.sexo === 'F' || prof.sexo === 'FEMININO' ? 'FEMININO' : 'MASCULINO';
       profInstituicao.value = prof.instituicaoNome || prof.instituicao || '';
       profEmail.value = prof.email || '';
       profTelefone.value = prof.telefone || '';
+      const end = prof.endereco || {};
+      if (profCep) profCep.value = end.cep || '';
+      if (profUf) profUf.value = end.uf || 'AL';
+      if (profCidade) profCidade.value = end.cidade || '';
+      if (profBairro) profBairro.value = end.bairro || '';
+      if (profRua) profRua.value = end.rua || '';
+      if (profNumero) profNumero.value = end.numeroCasa || '';
+      if (profComplemento) profComplemento.value = end.complemento || '';
     } else {
       if (modalProfTitulo) modalProfTitulo.innerHTML = '<i class="fa-solid fa-chalkboard-user"></i> Novo Professor Avaliador';
       profId.value = '';
@@ -473,10 +512,21 @@ document.addEventListener('DOMContentLoaded', () => {
         nome: profNome.value.trim(),
         cpf: profCpf.value.trim(),
         cref: profCref.value.trim(),
+        dataNascimento: profDataNasc ? profDataNasc.value : '',
+        sexo: profSexo ? profSexo.value : 'MASCULINO',
         instituicaoNome: profInstituicao.value,
         instituicao: profInstituicao.value,
         email: profEmail.value.trim(),
-        telefone: profTelefone.value.trim()
+        telefone: profTelefone.value.trim(),
+        endereco: {
+          cep: profCep ? profCep.value.replace(/\D/g, '') : '',
+          uf: profUf ? profUf.value.trim().toUpperCase() : 'AL',
+          cidade: profCidade ? profCidade.value.trim() : '',
+          bairro: profBairro ? profBairro.value.trim() : '',
+          rua: profRua ? profRua.value.trim() : '',
+          numeroCasa: profNumero && profNumero.value ? parseInt(profNumero.value, 10) : null,
+          complemento: profComplemento ? profComplemento.value.trim() : ''
+        }
       };
 
       const res = GymTrack.saveProfessor(dados);

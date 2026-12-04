@@ -383,6 +383,45 @@ document.addEventListener('DOMContentLoaded', () => {
       observacoes: document.getElementById('observacoes-avaliacao').value.trim()
     };
 
+    // Contrato exato do Backend Spring Boot: AvaliacaoCreatedRequest + ResultadoTesteRequest
+    const MAPA_ENUM_TESTE_BACKEND = {
+      corrida6min: 'CORRIDA_6_MINUTOS',
+      abdominais1min: 'ABDOMINAIS_1_MINUTO',
+      corrida20m: 'CORRIDA_20_METROS',
+      sentarAlcancar: 'FLEXIBILIDADE',
+      arremessoMedBall: 'MEDICINE_BALL_2KG',
+      saltoHorizontal: 'SALTO_HORIZONTAL',
+      testeQuadrado: 'QUADRADO_4X4_METROS'
+    };
+
+    const testesRealizadosBackend = Object.entries(testesResultados)
+      .filter(([, dados]) => dados.melhor !== null && dados.melhor > 0)
+      .map(([idTeste, dados]) => ({
+        tipoTeste: MAPA_ENUM_TESTE_BACKEND[idTeste],
+        tentativa1: dados.t1,
+        tentativa2: dados.t2,
+        resultado: dados.melhor,
+        tentativaVencedora: dados.tentativaVencedora
+      }));
+
+    const avaliacaoBackendPayload = {
+      alunoId: aluno.id,
+      professorId: profIdSalvo,
+      cidade: inputCidade.value.trim(),
+      estado: selectEstado.value,
+      etiquetaCiclo: inputCiclo ? inputCiclo.value : 'Avaliação Periódica',
+      peso: massa,
+      altura: estatura,
+      envergadura: envergadura,
+      perimetroCintura: cintura,
+      adaptada: checkAdaptada ? checkAdaptada.checked : false,
+      tipoDeficiencia: (checkAdaptada && checkAdaptada.checked && selectDeficiencia) ? selectDeficiencia.value : null,
+      detalhesAdaptacao: (checkAdaptada && checkAdaptada.checked && inputDetalhesAdaptacao) ? inputDetalhesAdaptacao.value.trim() : null,
+      observacoes: document.getElementById('observacoes-avaliacao').value.trim() || null,
+      testesRealizados: testesRealizadosBackend
+    };
+    window.__GYMTRACK_ULTIMA_AVALIACAO_BACKEND__ = avaliacaoBackendPayload;
+
     GymTrack.saveAvaliacao(novaAvaliacao);
     window.showToast('Avaliação física concluída e arquivada com sucesso!');
 

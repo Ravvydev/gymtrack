@@ -38,16 +38,16 @@
   --sidebar-bg: #0f172a;
   --sidebar-hover: rgba(255, 255, 255, 0.08);
 
-  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.07), 0 1px 2px -1px rgba(0, 0, 0, 0.07);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  --shadow-xs: 0 1px 2px 0 rgba(15, 23, 42, 0.03);
+  --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 10px 20px -4px rgba(15, 23, 42, 0.08);
+  --shadow-xl: 0 20px 30px -8px rgba(15, 23, 42, 0.12);
 
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
 }
 
 * {
@@ -60,6 +60,7 @@
 
 body {
   background-color: var(--bg-body);
+  background-image: radial-gradient(circle at 60% 0%, rgba(29, 78, 216, 0.045) 0%, transparent 45%);
   color: var(--text-primary);
   min-height: 100vh;
   display: flex;
@@ -101,16 +102,15 @@ body {
 }
 
 .brand-icon-box {
-  width: 42px;
-  height: 42px;
-  background: var(--proesp-gradient);
-  border-radius: 12px;
+  width: 36px;
+  height: 36px;
+  background: var(--proesp-blue);
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
+  font-size: 16px;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
 }
 
 .brand-title-box {
@@ -192,9 +192,8 @@ body {
 }
 
 .nav-menu li.active a {
-  background: var(--proesp-gradient);
+  background: var(--proesp-blue);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
 }
 
 .nav-menu li.active a i {
@@ -204,7 +203,7 @@ body {
 .badge-nav {
   margin-left: auto;
   font-size: 11px;
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 255, 255, 0.14);
   color: #ffffff;
   padding: 2px 7px;
   border-radius: 12px;
@@ -212,23 +211,7 @@ body {
 }
 
 .sidebar-quote {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: var(--radius-sm);
-  padding: 12px;
-  margin: 16px 0;
-  font-size: 11px;
-  color: #94a3b8;
-  line-height: 1.4;
-  font-style: italic;
-}
-
-.sidebar-quote strong {
-  display: block;
-  font-style: normal;
-  color: #e2e8f0;
-  margin-top: 4px;
-  font-size: 10px;
+  display: none;
 }
 
 .sidebar-footer {
@@ -401,15 +384,42 @@ body {
 }
 
 .btn-primary {
-  background: var(--proesp-gradient);
+  background: var(--proesp-blue);
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
 }
 
 .btn-primary:hover {
-  filter: brightness(1.08);
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
-  transform: translateY(-1px);
+  background: #1e40af;
+}
+
+/* Bloco expansível discreto para Endereço nos modais (alinhado ao Backend) */
+.address-collapse {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: #f8fafc;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+
+.address-collapse summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.address-collapse summary::-webkit-details-marker {
+  display: none;
+}
+
+.address-collapse[open] summary {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .btn-secondary {
