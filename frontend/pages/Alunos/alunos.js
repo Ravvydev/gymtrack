@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const fieldEmail = document.getElementById('aluno-email');
   const fieldObs = document.getElementById('aluno-observacoes');
   const fieldStatus = document.getElementById('aluno-status');
+  const fieldLgpdConsent = document.getElementById('aluno-lgpd-consent');
   const btnExportar = document.getElementById('btn-exportar-alunos-btn');
 
   // Máscara automática de CPF
@@ -273,6 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fieldStatus.value = 'Ativo';
     fieldSexo.value = 'M';
     fieldTurno.value = 'Manhã';
+    if (fieldLgpdConsent) fieldLgpdConsent.checked = true;
     carregarSelectsInstituicoesProfessores();
     modalTitulo.innerHTML = '<i class="fa-solid fa-user-plus"></i> Novo Aluno (PROESP-Br)';
     modal.classList.add('active');
@@ -323,6 +325,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fieldEmail.value = aluno.email || '';
     fieldObs.value = aluno.observacoes || '';
     fieldStatus.value = aluno.status || 'Ativo';
+    if (fieldLgpdConsent) fieldLgpdConsent.checked = aluno.consentimentoLgpd !== false;
 
     modalTitulo.innerHTML = '<i class="fa-solid fa-user-pen"></i> Editar Aluno';
     modal.classList.add('active');
@@ -334,6 +337,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function salvarAlunoHandler(e) {
     e.preventDefault();
+
+    if (fieldLgpdConsent && !fieldLgpdConsent.checked) {
+      alert('É obrigatório confirmar o Termo de Consentimento LGPD (Art. 14) para cadastrar ou atualizar o estudante.');
+      fieldLgpdConsent.focus();
+      return;
+    }
 
     const cpfDigitado = fieldCpf.value.trim();
     if (cpfDigitado && !GymTrack.validarCPF(cpfDigitado)) {
@@ -375,7 +384,9 @@ document.addEventListener('DOMContentLoaded', () => {
       telefone: fieldTelefone.value.trim(),
       email: fieldEmail.value.trim(),
       observacoes: fieldObs.value.trim(),
-      status: fieldStatus.value
+      status: fieldStatus.value,
+      consentimentoLgpd: fieldLgpdConsent ? fieldLgpdConsent.checked : true,
+      dataConsentimentoLgpd: new Date().toISOString().split('T')[0]
     };
 
     if (id) alunoData.id = id;

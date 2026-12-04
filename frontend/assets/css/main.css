@@ -442,6 +442,29 @@ body {
   background-color: var(--proesp-blue-light);
 }
 
+.btn-outline-success {
+  background-color: #ffffff;
+  border-color: var(--zona-saudavel);
+  color: #047857;
+}
+
+.btn-outline-success:hover {
+  background-color: #ecfdf5;
+  border-color: #047857;
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+.btn-warning:hover {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  border-color: #b45309;
+  transform: translateY(-1px);
+}
+
 .btn-success {
   background-color: var(--zona-saudavel);
   color: #ffffff;

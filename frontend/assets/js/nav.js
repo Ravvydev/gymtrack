@@ -112,7 +112,7 @@ window.abrirModalLGPD = function() {
             <i class="fa-solid fa-shield-halved" style="color: var(--proesp-blue); font-size: 22px;"></i>
             <h3 style="font-size: 18px; margin: 0;">Termo de Privacidade e Proteção de Dados (LGPD)</h3>
           </div>
-          <button type="button" class="btn-close-modal" onclick="fecharModalLGPD()" aria-label="Fechar">&times;</button>
+          <button type="button" class="modal-close" onclick="fecharModalLGPD()" aria-label="Fechar">&times;</button>
         </div>
         <div class="modal-body" style="font-size: 13.5px; line-height: 1.6; color: var(--text-secondary); max-height: 65vh; overflow-y: auto;">
           <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px 16px; border-radius: 8px; margin-bottom: 14px; color: #166534; font-weight: 600;">
@@ -128,6 +128,9 @@ window.abrirModalLGPD = function() {
         </div>
       </div>
     `;
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) fecharModalLGPD();
+    });
     document.body.appendChild(modal);
   }
   modal.style.display = 'flex';
