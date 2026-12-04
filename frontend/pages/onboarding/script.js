@@ -1,10 +1,10 @@
 /**
- * GymTrack - Fluxo Pós-Cadastro (Completar Perfil)
- * Coleta em etapas leves os atributos exigidos pelos DTOs do Backend Spring Boot:
- *   - POST /endereco    -> EnderecoCreateRequest
- *   - POST /aluno       -> AlunoCreateRequest
- *   - POST /professor   -> ProfessorCreateRequest
- *   - POST /instituicao -> InstituicaoCreateRequest
+ * GymTrack - Onboarding Minimalista Pós-Cadastro
+ * Coleta em etapas curtas os campos exigidos pelos DTOs do Backend Spring Boot:
+ *   - EnderecoCreateRequest (POST /endereco)
+ *   - AlunoCreateRequest (POST /aluno)
+ *   - ProfessorCreateRequest (POST /professor)
+ *   - InstituicaoCreateRequest (POST /instituicao)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -36,46 +36,57 @@ document.addEventListener('DOMContentLoaded', () => {
   let selectedRole = (tipoParam && ['professor', 'aluno', 'instituicao'].includes(tipoParam))
     ? tipoParam
     : (usuario && usuario.tipo === 'aluno' ? 'aluno' : 'professor');
-  let currentStep = 1; // 1: Perfil, 2: Dados, 3: Vínculo (pula se instituição), 4: Endereço, 5: Sucesso
+  let currentStep = 1;
 
-  // Elementos de navegação
+  // Navegação e feedback
   const btnPrev = document.getElementById('btn-onb-voltar');
   const btnNext = document.getElementById('btn-onb-avancar');
   const btnSkip = document.getElementById('btn-skip');
   const footerBar = document.getElementById('onb-footer');
   const progressContainer = document.getElementById('progress-container');
   const progressBarFill = document.getElementById('progress-bar-fill');
-  const stepIndicatorText = document.getElementById('step-indicator-text');
-  const stepPercentageText = document.getElementById('step-percentage-text');
+  const toastEl = document.getElementById('onb-toast');
+  const toastMsg = document.getElementById('onb-toast-msg');
+
+  const metaStep1 = document.getElementById('meta-step-1');
+  const metaStep2 = document.getElementById('meta-step-2');
+  const metaStep4 = document.getElementById('meta-step-4');
+
+  function showToast(msg, tipo = 'error') {
+    toastMsg.textContent = msg;
+    toastEl.className = `onb-toast ${tipo} show`;
+    setTimeout(() => toastEl.classList.remove('show'), 3200);
+  }
 
   // Cards Passo 1
-  const roleCards = document.querySelectorAll('.role-card-item');
-  roleCards.forEach(card => {
-    card.classList.toggle('selected', card.dataset.role === selectedRole);
-    card.addEventListener('click', () => {
-      selectedRole = card.dataset.role;
-      roleCards.forEach(c => c.classList.toggle('selected', c.dataset.role === selectedRole));
+  const roleOptions = document.querySelectorAll('.role-option');
+  roleOptions.forEach(opt => {
+    opt.classList.toggle('selected', opt.dataset.role === selectedRole);
+    opt.addEventListener('click', () => {
+      selectedRole = opt.dataset.role;
+      roleOptions.forEach(o => o.classList.toggle('selected', o.dataset.role === selectedRole));
       configurarCamposPasso2();
+      atualizarProgresso();
     });
   });
 
   // Campos Passo 2
   const step2Title = document.getElementById('step2-title');
   const step2Subtitle = document.getElementById('step2-subtitle');
-  const labelOnbNome = document.getElementById('label-onb-nome');
+  const labelNome = document.getElementById('label-onb-nome');
   const inputNome = document.getElementById('onb-nome');
   const inputCpf = document.getElementById('onb-cpf');
   const inputNasc = document.getElementById('onb-nascimento');
   const selectSexo = document.getElementById('onb-sexo');
+  const inputTel = document.getElementById('onb-telefone');
   const selectRede = document.getElementById('onb-rede');
-  const inputResponsavel = document.getElementById('onb-responsavel');
-  const inputTelefone = document.getElementById('onb-telefone');
+  const inputTelInst = document.getElementById('onb-telefone-inst');
+  const inputResp = document.getElementById('onb-responsavel');
 
-  const wrapCpf = document.getElementById('wrap-onb-cpf');
-  const wrapNasc = document.getElementById('wrap-onb-nascimento');
-  const wrapSexo = document.getElementById('wrap-onb-sexo');
-  const wrapRede = document.getElementById('wrap-onb-rede');
-  const wrapResp = document.getElementById('wrap-onb-responsavel');
+  const rowPf1 = document.getElementById('row-pf-1');
+  const rowPf2 = document.getElementById('row-pf-2');
+  const rowInst1 = document.getElementById('row-inst-1');
+  const rowInst2 = document.getElementById('row-inst-2');
 
   // Campos Passo 3
   const selectProfInst = document.getElementById('onb-prof-instituicao');
@@ -85,84 +96,86 @@ document.addEventListener('DOMContentLoaded', () => {
   const inputAlunoMat = document.getElementById('onb-aluno-matricula');
   const inputAlunoTurma = document.getElementById('onb-aluno-turma');
   const selectAlunoTurno = document.getElementById('onb-aluno-turno');
-  const inputAlunoObs = document.getElementById('onb-aluno-obs');
 
   // Campos Passo 4 (Endereço)
   const inputCep = document.getElementById('onb-cep');
   const selectUf = document.getElementById('onb-uf');
   const inputEstado = document.getElementById('onb-estado');
   const inputCidade = document.getElementById('onb-cidade');
-  const inputRua = document.getElementById('onb-rua');
   const inputBairro = document.getElementById('onb-bairro');
+  const inputRua = document.getElementById('onb-rua');
   const inputNumero = document.getElementById('onb-numero');
   const inputComplemento = document.getElementById('onb-complemento');
 
-  // Popular selects de Instituições e Professores
-  function carregarSelectsEscolares() {
+  // Popular selects escolares
+  function carregarSelects() {
     if (!window.GymTrack) return;
     const instituicoes = window.GymTrack.getInstituicoes();
     const professores = window.GymTrack.getProfessores();
 
     [selectProfInst, selectAlunoInst].forEach(sel => {
       if (!sel) return;
-      sel.innerHTML = '<option value="">Selecione a instituição...</option>';
+      sel.innerHTML = '<option value="">Selecione a instituição</option>';
       instituicoes.forEach((inst, idx) => {
         const opt = document.createElement('option');
         opt.value = inst.id;
         opt.dataset.numericId = String(idx + 1);
         opt.dataset.nome = inst.nome;
-        opt.textContent = `${inst.nome} (${inst.cidade || 'Palmeira dos Índios'} - ${inst.estado || 'AL'})`;
+        opt.textContent = inst.nome;
         sel.appendChild(opt);
       });
       if (instituicoes.length === 1) sel.selectedIndex = 1;
     });
 
     if (selectAlunoProf) {
-      selectAlunoProf.innerHTML = '<option value="">Selecione o professor...</option>';
+      selectAlunoProf.innerHTML = '<option value="">Selecione</option>';
       professores.forEach((prof, idx) => {
         const opt = document.createElement('option');
         opt.value = prof.id;
         opt.dataset.numericId = String(idx + 1);
         opt.dataset.nome = prof.nome;
-        opt.dataset.instId = prof.instituicaoId || '';
-        opt.textContent = `${prof.nome}${prof.cref ? ` (CREF: ${prof.cref})` : ''}`;
+        opt.textContent = prof.nome;
         selectAlunoProf.appendChild(opt);
       });
       if (professores.length === 1) selectAlunoProf.selectedIndex = 1;
     }
   }
 
-  carregarSelectsEscolares();
+  carregarSelects();
 
   function configurarCamposPasso2() {
     const isInst = selectedRole === 'instituicao';
-    wrapCpf.classList.toggle('field-hidden', isInst);
-    wrapNasc.classList.toggle('field-hidden', isInst);
-    wrapSexo.classList.toggle('field-hidden', isInst);
-    wrapRede.classList.toggle('field-hidden', !isInst);
-    wrapResp.classList.toggle('field-hidden', !isInst);
+    rowPf1.classList.toggle('field-hidden', isInst);
+    rowPf2.classList.toggle('field-hidden', isInst);
+    rowInst1.classList.toggle('field-hidden', !isInst);
+    rowInst2.classList.toggle('field-hidden', !isInst);
 
     if (isInst) {
       step2Title.textContent = 'Dados da instituição';
-      step2Subtitle.textContent = 'Informe os dados oficiais da escola ou campus.';
-      labelOnbNome.textContent = 'Nome da instituição *';
+      step2Subtitle.textContent = 'Informações básicas da escola.';
+      labelNome.textContent = 'Nome da instituição';
       inputNome.placeholder = 'Ex: IFAL Campus Palmeira dos Índios';
-    } else if (selectedRole === 'professor') {
-      step2Title.textContent = 'Seus dados pessoais';
-      step2Subtitle.textContent = 'Complete seu cadastro de professor avaliador.';
-      labelOnbNome.textContent = 'Nome completo *';
-      inputNome.placeholder = 'Ex: Prof. Marcos André';
     } else {
-      step2Title.textContent = 'Seus dados pessoais';
-      step2Subtitle.textContent = 'Usados nas referências por idade e sexo do PROESP-Br.';
-      labelOnbNome.textContent = 'Nome completo *';
-      inputNome.placeholder = 'Ex: Gabriel Torres de Lima';
+      step2Title.textContent = 'Seus dados';
+      step2Subtitle.textContent = 'Informações básicas para identificação.';
+      labelNome.textContent = 'Nome completo';
+      inputNome.placeholder = selectedRole === 'professor' ? 'Ex: Marcos André' : 'Ex: Gabriel Torres';
     }
   }
 
-  configurarCamposPasso2();
-
   // Máscaras
+  function aplicarMascaraTelefone(input) {
+    input.addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g, '').substring(0, 11);
+      if (v.length > 6) v = v.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
+      else if (v.length > 2) v = v.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+      e.target.value = v;
+    });
+  }
+
+  aplicarMascaraTelefone(inputTel);
+  aplicarMascaraTelefone(inputTelInst);
+
   inputCpf.addEventListener('input', (e) => {
     let v = e.target.value.replace(/\D/g, '').substring(0, 11);
     v = v.replace(/(\d{3})(\d)/, '$1.$2');
@@ -171,52 +184,32 @@ document.addEventListener('DOMContentLoaded', () => {
     e.target.value = v;
   });
 
-  inputTelefone.addEventListener('input', (e) => {
-    let v = e.target.value.replace(/\D/g, '').substring(0, 11);
-    if (v.length > 6) v = v.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
-    else if (v.length > 2) v = v.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
-    e.target.value = v;
-  });
-
+  // CEP + autopreenchimento ViaCEP (silencioso se offline)
   inputCep.addEventListener('input', (e) => {
     let v = e.target.value.replace(/\D/g, '').substring(0, 8);
-    if (v.length > 5) v = v.replace(/^(\d{5})(\d{0,3})/, '$1-$2');
-    e.target.value = v;
+    e.target.value = v.length > 5 ? v.replace(/^(\d{5})(\d{0,3})/, '$1-$2') : v;
+
+    if (v.length === 8 && navigator.onLine) {
+      fetch(`https://viacep.com.br/ws/${v}/json/`)
+        .then(r => r.json())
+        .then(data => {
+          if (!data || data.erro) return;
+          if (data.uf) {
+            selectUf.value = data.uf;
+            inputEstado.value = MAPA_ESTADOS[data.uf] || '';
+          }
+          if (data.localidade) inputCidade.value = data.localidade;
+          if (data.bairro) inputBairro.value = data.bairro;
+          if (data.logradouro) inputRua.value = data.logradouro;
+          inputNumero.focus();
+        })
+        .catch(() => {});
+    }
   });
 
   selectUf.addEventListener('change', () => {
     inputEstado.value = MAPA_ESTADOS[selectUf.value] || '';
   });
-
-  // Turmas dinâmicas do Professor
-  const btnInserirTurma = document.getElementById('btn-inserir-turma');
-  const inputSerie = document.getElementById('add-turma-serie');
-  const inputTurma = document.getElementById('add-turma-nome');
-  const selectTurno = document.getElementById('add-turma-turno');
-  const turmasContainer = document.getElementById('turmas-badges-container');
-
-  if (btnInserirTurma) {
-    btnInserirTurma.addEventListener('click', () => {
-      const s = inputSerie.value.trim();
-      const t = inputTurma.value.trim();
-      const turno = selectTurno.value;
-      if (!s || !t) {
-        alert('Informe a série e o nome da turma.');
-        return;
-      }
-      const chip = document.createElement('div');
-      chip.className = 'turma-badge-chip';
-      chip.innerHTML = `<span>${s} ${t} (${turno})</span><span class="btn-remove-chip" onclick="removerChipTurma(this)">&times;</span>`;
-      turmasContainer.appendChild(chip);
-      inputSerie.value = '';
-      inputTurma.value = '';
-      inputSerie.focus();
-    });
-  }
-
-  window.removerChipTurma = function(el) {
-    el.parentElement.remove();
-  };
 
   // Pular
   if (btnSkip) {
@@ -230,60 +223,67 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Validação por passo
+  function getTelefoneAtivo() {
+    return selectedRole === 'instituicao' ? inputTelInst : inputTel;
+  }
+
   function validarPassoAtual() {
     if (currentStep === 2) {
       const nome = inputNome.value.trim();
-      const telLimpo = inputTelefone.value.replace(/\D/g, '');
+      const telEl = getTelefoneAtivo();
+      const telLimpo = telEl.value.replace(/\D/g, '');
+
       if (!nome) {
-        alert('Informe o nome completo.');
+        showToast('Informe o nome.');
         inputNome.focus();
         return false;
       }
+
       if (selectedRole !== 'instituicao') {
         const cpfLimpo = inputCpf.value.replace(/\D/g, '');
         if (!cpfLimpo || (window.GymTrack && !window.GymTrack.validarCPF(cpfLimpo))) {
-          alert('Informe um CPF válido (11 dígitos).');
+          showToast('Informe um CPF válido.');
           inputCpf.focus();
           return false;
         }
         if (!inputNasc.value) {
-          alert('Informe a data de nascimento.');
+          showToast('Informe a data de nascimento.');
           inputNasc.focus();
           return false;
         }
         if (!selectSexo.value) {
-          alert('Selecione o sexo biológico.');
+          showToast('Selecione o sexo biológico.');
           selectSexo.focus();
           return false;
         }
       }
+
       if (telLimpo.length !== 11 || telLimpo.charAt(2) !== '9') {
-        alert('Informe um telefone celular válido com 11 dígitos e nono dígito (ex: (82) 99123-4567).');
-        inputTelefone.focus();
+        showToast('Informe um celular válido com DDD e 9 dígitos.');
+        telEl.focus();
         return false;
       }
     }
 
     if (currentStep === 3) {
       if (selectedRole === 'professor' && !selectProfInst.value) {
-        alert('Selecione a instituição de ensino.');
+        showToast('Selecione a instituição.');
         selectProfInst.focus();
         return false;
       }
       if (selectedRole === 'aluno') {
         if (!selectAlunoInst.value) {
-          alert('Selecione sua instituição de ensino.');
+          showToast('Selecione a instituição.');
           selectAlunoInst.focus();
           return false;
         }
         if (!inputAlunoMat.value.trim()) {
-          alert('Informe sua matrícula escolar.');
+          showToast('Informe a matrícula.');
           inputAlunoMat.focus();
           return false;
         }
         if (!inputAlunoTurma.value.trim()) {
-          alert('Informe sua turma/série.');
+          showToast('Informe a turma.');
           inputAlunoTurma.focus();
           return false;
         }
@@ -294,12 +294,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const cepLimpo = inputCep.value.replace(/\D/g, '');
       const num = parseInt(inputNumero.value, 10);
       if (cepLimpo.length !== 8) {
-        alert('Informe um CEP válido com 8 dígitos.');
+        showToast('Informe um CEP válido com 8 dígitos.');
         inputCep.focus();
         return false;
       }
-      if (!selectUf.value || !inputCidade.value.trim() || !inputRua.value.trim() || !inputBairro.value.trim() || isNaN(num) || num <= 0 || !inputComplemento.value.trim()) {
-        alert('Preencha todos os campos de endereço (UF, cidade, rua, bairro, número e complemento).');
+      if (!selectUf.value || !inputCidade.value.trim() || !inputBairro.value.trim() || !inputRua.value.trim() || isNaN(num) || num <= 0 || !inputComplemento.value.trim()) {
+        showToast('Preencha todos os campos de endereço.');
         return false;
       }
     }
@@ -307,36 +307,27 @@ document.addEventListener('DOMContentLoaded', () => {
     return true;
   }
 
-  // Navegação
-  btnNext.addEventListener('click', () => {
-    if (!validarPassoAtual()) return;
-    if (currentStep === 2 && selectedRole === 'instituicao') {
-      currentStep = 4; // Instituição vai direto para Endereço
-    } else if (currentStep < 5) {
-      currentStep++;
-    }
-    renderizarPasso();
-  });
+  function atualizarProgresso() {
+    const totalVisivel = selectedRole === 'instituicao' ? 3 : 4;
+    const passoVisivel = (selectedRole === 'instituicao' && currentStep === 4) ? 3 : currentStep;
 
-  btnPrev.addEventListener('click', () => {
-    if (currentStep === 4 && selectedRole === 'instituicao') {
-      currentStep = 2;
-    } else if (currentStep > 1) {
-      currentStep--;
+    if (metaStep1) metaStep1.textContent = `1 de ${totalVisivel}`;
+    if (metaStep2) metaStep2.textContent = `2 de ${totalVisivel}`;
+    if (metaStep4) metaStep4.textContent = `${totalVisivel} de ${totalVisivel}`;
+
+    if (currentStep <= 4) {
+      progressBarFill.style.width = `${Math.round((passoVisivel / totalVisivel) * 100)}%`;
     }
-    renderizarPasso();
-  });
+  }
 
   function renderizarPasso() {
     document.querySelectorAll('.step-panel').forEach(p => (p.style.display = 'none'));
 
-    const totalVisivel = selectedRole === 'instituicao' ? 3 : 4;
-    const passoVisivel = (selectedRole === 'instituicao' && currentStep === 4) ? 3 : currentStep;
-
     btnPrev.style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+    atualizarProgresso();
 
     if (currentStep === 4) {
-      btnNext.innerHTML = `<span>Finalizar Cadastro</span> <i class="fa-solid fa-check"></i>`;
+      btnNext.innerHTML = `<span>Finalizar</span> <i class="fa-solid fa-check"></i>`;
     } else if (currentStep === 5) {
       footerBar.style.display = 'none';
       progressContainer.style.display = 'none';
@@ -344,13 +335,6 @@ document.addEventListener('DOMContentLoaded', () => {
       salvarPerfilCompleto();
     } else {
       btnNext.innerHTML = `<span>Continuar</span> <i class="fa-solid fa-arrow-right"></i>`;
-    }
-
-    if (currentStep <= 4) {
-      const pct = Math.round((passoVisivel / totalVisivel) * 100);
-      progressBarFill.style.width = `${pct}%`;
-      stepIndicatorText.textContent = `Passo ${passoVisivel} de ${totalVisivel}`;
-      stepPercentageText.textContent = `${pct}%`;
     }
 
     switch (currentStep) {
@@ -375,6 +359,25 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  btnNext.addEventListener('click', () => {
+    if (!validarPassoAtual()) return;
+    if (currentStep === 2 && selectedRole === 'instituicao') {
+      currentStep = 4;
+    } else if (currentStep < 5) {
+      currentStep++;
+    }
+    renderizarPasso();
+  });
+
+  btnPrev.addEventListener('click', () => {
+    if (currentStep === 4 && selectedRole === 'instituicao') {
+      currentStep = 2;
+    } else if (currentStep > 1) {
+      currentStep--;
+    }
+    renderizarPasso();
+  });
+
   function salvarPerfilCompleto() {
     const email = (cadastroPendente && cadastroPendente.email) || (usuario && usuario.email) || 'usuario@ifal.edu.br';
     const senha = (cadastroPendente && cadastroPendente.senha) || null;
@@ -385,25 +388,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const dataNascimento = inputNasc.value;
     const sexo = selectSexo.value || 'MASCULINO';
     const sexoAbrev = sexo === 'FEMININO' ? 'F' : 'M';
-    const telRaw = inputTelefone.value.trim();
+    const telRaw = getTelefoneAtivo().value.trim();
     const telLimpo = telRaw.replace(/\D/g, '');
 
     const cepLimpo = inputCep.value.replace(/\D/g, '');
     const uf = selectUf.value;
     const estado = inputEstado.value || MAPA_ESTADOS[uf] || '';
     const cidade = inputCidade.value.trim();
-    const rua = inputRua.value.trim();
     const bairro = inputBairro.value.trim();
+    const rua = inputRua.value.trim();
     const numeroCasa = parseInt(inputNumero.value, 10);
     const complemento = inputComplemento.value.trim();
 
-    // Payload 1: EnderecoCreateRequest (POST /endereco)
+    // Contrato: EnderecoCreateRequest (POST /endereco)
     const enderecoPayload = { rua, bairro, complemento, cidade, estado, numeroCasa, cep: cepLimpo, uf };
 
-    // Payload 2: AlunoCreateRequest / ProfessorCreateRequest / InstituicaoCreateRequest
     let contaPayload = null;
     let destino = '../Dashboard/Dashboard.html';
-    let labelBotao = 'Ir para o Dashboard';
+    let labelBotao = 'Entrar no GymTrack';
 
     if (selectedRole === 'aluno') {
       const instOpt = selectAlunoInst.options[selectAlunoInst.selectedIndex];
@@ -418,7 +420,7 @@ document.addEventListener('DOMContentLoaded', () => {
         sexo,
         turma: inputAlunoTurma.value.trim(),
         turno: selectAlunoTurno.value,
-        observacoes: inputAlunoObs.value.trim() || null,
+        observacoes: null,
         email,
         senha,
         telefone: telLimpo,
@@ -450,7 +452,6 @@ document.addEventListener('DOMContentLoaded', () => {
           turno: selectAlunoTurno.value,
           telefone: telRaw,
           email,
-          observacoes: inputAlunoObs.value.trim(),
           endereco: enderecoPayload,
           status: 'Ativo',
           consentimentoLgpd: true,
@@ -470,12 +471,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       destino = '../AlunoPortal/portal-aluno.html';
-      labelBotao = 'Acessar Portal do Estudante';
+      labelBotao = 'Abrir Portal do Estudante';
     } else if (selectedRole === 'professor') {
       const instOpt = selectProfInst.options[selectProfInst.selectedIndex];
       const instNome = instOpt && instOpt.dataset.nome ? instOpt.dataset.nome : 'IFAL Campus Palmeira dos Índios';
-      const chips = document.querySelectorAll('#turmas-badges-container .turma-badge-chip span:first-child');
-      const turmas = Array.from(chips).map(c => c.textContent);
 
       contaPayload = {
         nome,
@@ -511,7 +510,6 @@ document.addEventListener('DOMContentLoaded', () => {
           cidade,
           estado: uf,
           cref: inputProfCref.value.trim(),
-          turmas,
           tipo: 'professor',
           onboardingConcluido: true,
           onboardingPendente: false
@@ -521,7 +519,7 @@ document.addEventListener('DOMContentLoaded', () => {
       contaPayload = {
         nome,
         rede: selectRede.value,
-        responsavel: inputResponsavel.value.trim() || null,
+        responsavel: inputResp.value.trim() || null,
         enderecoId: null,
         telefone: telLimpo,
         email,
@@ -532,7 +530,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.GymTrack.saveInstituicao({
           nome,
           rede: selectRede.value,
-          responsavel: inputResponsavel.value.trim(),
+          responsavel: inputResp.value.trim(),
           telefone: telRaw,
           email,
           cidade,
@@ -553,7 +551,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Payloads prontos para consumo da API Java (POST /endereco -> POST /aluno|/professor|/instituicao)
     window.__GYMTRACK_ULTIMO_CADASTRO__ = {
       perfil: selectedRole,
       enderecoPayload,
@@ -567,5 +564,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ctaLabel) ctaLabel.textContent = labelBotao;
   }
 
+  configurarCamposPasso2();
   renderizarPasso();
 });

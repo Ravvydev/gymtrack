@@ -3,446 +3,315 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Completar Perfil • GymTrack</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Completar perfil • GymTrack</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="onboarding-container">
+  <!-- Toast discreto -->
+  <div id="onb-toast" class="onb-toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    <span id="onb-toast-msg"></span>
+  </div>
 
-    <!-- Barra Superior / Progresso -->
-    <header class="onboarding-top-bar">
-      <div class="top-brand">
-        <div class="brand-icon-sm">
-          <i class="fa-solid fa-bolt-lightning"></i>
-        </div>
-        <div class="brand-text-sm">
-          <strong>GymTrack</strong>
-          <span>Completar Perfil</span>
-        </div>
-      </div>
-
-      <div class="progress-center-box" id="progress-container">
-        <div class="progress-labels">
-          <span id="step-indicator-text">Passo 1 de 4</span>
-          <span id="step-percentage-text">25%</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill-bar" id="progress-bar-fill" style="width: 25%;"></div>
-        </div>
-      </div>
-
-      <a href="../Dashboard/Dashboard.html" class="btn-skip-onboarding" id="btn-skip">
-        Pular <i class="fa-solid fa-chevron-right"></i>
+  <div class="onb-shell">
+    <!-- Topo limpo -->
+    <header class="onb-topbar">
+      <a href="../Dashboard/Dashboard.html" class="onb-brand">
+        <span class="onb-brand-mark"><i class="fa-solid fa-bolt-lightning"></i></span>
+        <span>GymTrack</span>
       </a>
+
+      <a href="../Dashboard/Dashboard.html" class="onb-skip" id="btn-skip">Pular</a>
     </header>
 
-    <!-- Área dos Passos -->
-    <main class="onboarding-step-body">
+    <!-- Card Minimalista -->
+    <main class="onb-card">
+      <div class="onb-progress-track" id="progress-container">
+        <div class="onb-progress-fill" id="progress-bar-fill"></div>
+      </div>
 
-      <!-- ==============================================
-           PASSO 1: Tipo de Perfil
-           ============================================== -->
-      <section class="step-panel" id="step-1-role">
-        <div class="step-header">
-          <span class="step-badge">Passo 1 • Perfil</span>
-          <h2>Qual é o seu perfil?</h2>
-          <p>Vamos pedir apenas os dados necessários para o seu tipo de conta.</p>
-        </div>
+      <div class="onb-body">
 
-        <div class="role-cards-grid">
-          <div class="role-card-item selected" id="card-role-professor" data-role="professor">
-            <div class="role-check"><i class="fa-solid fa-check"></i></div>
-            <div class="role-icon-box">
-              <i class="fa-solid fa-chalkboard-user"></i>
-            </div>
-            <h3>Professor</h3>
-            <p>Gerencie turmas, cadastre alunos e registre avaliações físicas PROESP-Br.</p>
+        <!-- PASSO 1: Perfil -->
+        <section class="step-panel" id="step-1-role">
+          <span class="onb-step-meta" id="meta-step-1">1 de 4</span>
+          <h1 class="onb-title">Qual é o seu perfil?</h1>
+          <p class="onb-subtitle">Escolha como você vai usar o GymTrack.</p>
+
+          <div class="role-list">
+            <button type="button" class="role-option selected" id="card-role-professor" data-role="professor">
+              <span class="role-icon"><i class="fa-solid fa-chalkboard-user"></i></span>
+              <span class="role-copy">
+                <strong>Professor</strong>
+                <span>Gerenciar alunos e avaliações físicas</span>
+              </span>
+              <span class="role-radio"></span>
+            </button>
+
+            <button type="button" class="role-option" id="card-role-aluno" data-role="aluno">
+              <span class="role-icon"><i class="fa-solid fa-user-graduate"></i></span>
+              <span class="role-copy">
+                <strong>Estudante</strong>
+                <span>Acompanhar resultados e boletim</span>
+              </span>
+              <span class="role-radio"></span>
+            </button>
+
+            <button type="button" class="role-option" id="card-role-instituicao" data-role="instituicao">
+              <span class="role-icon"><i class="fa-solid fa-school"></i></span>
+              <span class="role-copy">
+                <strong>Instituição</strong>
+                <span>Administrar escola e professores</span>
+              </span>
+              <span class="role-radio"></span>
+            </button>
           </div>
+        </section>
 
-          <div class="role-card-item" id="card-role-aluno" data-role="aluno">
-            <div class="role-check"><i class="fa-solid fa-check"></i></div>
-            <div class="role-icon-box">
-              <i class="fa-solid fa-user-graduate"></i>
+        <!-- PASSO 2: Dados Básicos -->
+        <section class="step-panel" id="step-2-personal" style="display: none;">
+          <span class="onb-step-meta" id="meta-step-2">2 de 4</span>
+          <h1 class="onb-title" id="step2-title">Seus dados</h1>
+          <p class="onb-subtitle" id="step2-subtitle">Informações básicas para identificação.</p>
+
+          <div class="fields-stack">
+            <div class="field-group">
+              <label class="field-label" for="onb-nome" id="label-onb-nome">Nome completo</label>
+              <input type="text" id="onb-nome" name="nome" class="field-input" placeholder="Seu nome completo" maxlength="100">
             </div>
-            <h3>Estudante</h3>
-            <p>Acompanhe seus resultados, evolução e boletim oficial de aptidão física.</p>
-          </div>
 
-          <div class="role-card-item" id="card-role-instituicao" data-role="instituicao">
-            <div class="role-check"><i class="fa-solid fa-check"></i></div>
-            <div class="role-icon-box">
-              <i class="fa-solid fa-school"></i>
+            <!-- Pessoa Física (Professor / Estudante) -->
+            <div class="fields-row-2" id="row-pf-1">
+              <div class="field-group">
+                <label class="field-label" for="onb-cpf">CPF</label>
+                <input type="text" id="onb-cpf" name="cpf" class="field-input" placeholder="000.000.000-00" maxlength="14">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="onb-nascimento">Data de nascimento</label>
+                <input type="date" id="onb-nascimento" name="dataNascimento" class="field-input">
+              </div>
             </div>
-            <h3>Instituição</h3>
-            <p>Cadastre a escola, vincule docentes e acompanhe indicadores institucionais.</p>
-          </div>
-        </div>
-      </section>
 
-      <!-- ==============================================
-           PASSO 2: Dados Pessoais / Institucionais
-           (nome, cpf, dataNascimento, sexo, telefone | rede, responsavel)
-           ============================================== -->
-      <section class="step-panel" id="step-2-personal" style="display: none;">
-        <div class="step-header">
-          <span class="step-badge">Passo 2 • Identificação</span>
-          <h2 id="step2-title">Seus dados pessoais</h2>
-          <p id="step2-subtitle">Informações necessárias para cadastro e classificação normativa.</p>
-        </div>
+            <div class="fields-row-2" id="row-pf-2">
+              <div class="field-group">
+                <label class="field-label" for="onb-sexo">Sexo biológico</label>
+                <select id="onb-sexo" name="sexo" class="field-select">
+                  <option value="">Selecione</option>
+                  <option value="MASCULINO">Masculino</option>
+                  <option value="FEMININO">Feminino</option>
+                </select>
+              </div>
 
-        <div class="form-grid-2">
-          <div class="form-field" style="grid-column: 1 / -1;">
-            <label class="form-label" for="onb-nome" id="label-onb-nome">Nome completo *</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-user"></i>
-              <input type="text" id="onb-nome" name="nome" placeholder="Digite seu nome completo" maxlength="100" required>
+              <div class="field-group">
+                <label class="field-label" for="onb-telefone">Celular</label>
+                <input type="tel" id="onb-telefone" name="telefone" class="field-input" placeholder="(82) 99123-4567" maxlength="15">
+              </div>
+            </div>
+
+            <!-- Instituição -->
+            <div class="fields-row-2 field-hidden" id="row-inst-1">
+              <div class="field-group">
+                <label class="field-label" for="onb-rede">Rede</label>
+                <select id="onb-rede" name="rede" class="field-select">
+                  <option value="Federal">Federal</option>
+                  <option value="Estadual">Estadual</option>
+                  <option value="Municipal">Municipal</option>
+                  <option value="Privada">Privada</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="onb-telefone-inst">Celular</label>
+                <input type="tel" id="onb-telefone-inst" class="field-input" placeholder="(82) 99123-4567" maxlength="15">
+              </div>
+            </div>
+
+            <div class="field-group field-hidden" id="row-inst-2">
+              <label class="field-label" for="onb-responsavel">Responsável <span class="field-hint">opcional</span></label>
+              <input type="text" id="onb-responsavel" name="responsavel" class="field-input" placeholder="Diretor ou coordenador" maxlength="100">
             </div>
           </div>
+        </section>
 
-          <!-- Pessoa Física (Professor / Aluno) -->
-          <div class="form-field" id="wrap-onb-cpf">
-            <label class="form-label" for="onb-cpf">CPF *</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-address-card"></i>
-              <input type="text" id="onb-cpf" name="cpf" placeholder="000.000.000-00" maxlength="14">
-            </div>
-          </div>
+        <!-- PASSO 3A: Professor (apenas 2 campos!) -->
+        <section class="step-panel" id="step-3-professor" style="display: none;">
+          <span class="onb-step-meta">3 de 4</span>
+          <h1 class="onb-title">Vínculo docente</h1>
+          <p class="onb-subtitle">Onde você atua como professor.</p>
 
-          <div class="form-field" id="wrap-onb-nascimento">
-            <label class="form-label" for="onb-nascimento">Data de nascimento *</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-calendar"></i>
-              <input type="date" id="onb-nascimento" name="dataNascimento">
-            </div>
-          </div>
-
-          <div class="form-field" id="wrap-onb-sexo">
-            <label class="form-label" for="onb-sexo">Sexo biológico *</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-venus-mars"></i>
-              <select id="onb-sexo" name="sexo">
-                <option value="">Selecione...</option>
-                <option value="MASCULINO">Masculino</option>
-                <option value="FEMININO">Feminino</option>
+          <div class="fields-stack">
+            <div class="field-group">
+              <label class="field-label" for="onb-prof-instituicao">Instituição</label>
+              <select id="onb-prof-instituicao" name="instituicaoId" class="field-select">
+                <option value="">Selecione a instituição</option>
               </select>
             </div>
-          </div>
 
-          <!-- Instituição -->
-          <div class="form-field field-hidden" id="wrap-onb-rede">
-            <label class="form-label" for="onb-rede">Rede de ensino</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-building-columns"></i>
-              <select id="onb-rede" name="rede">
-                <option value="Federal">Federal</option>
-                <option value="Estadual">Estadual</option>
-                <option value="Municipal">Municipal</option>
-                <option value="Privada">Privada</option>
+            <div class="field-group">
+              <label class="field-label" for="onb-prof-cref">CREF <span class="field-hint">opcional</span></label>
+              <input type="text" id="onb-prof-cref" name="cref" class="field-input" placeholder="Ex: 004512-G/AL" maxlength="30">
+            </div>
+          </div>
+        </section>
+
+        <!-- PASSO 3B: Estudante -->
+        <section class="step-panel" id="step-3-aluno" style="display: none;">
+          <span class="onb-step-meta">3 de 4</span>
+          <h1 class="onb-title">Vínculo escolar</h1>
+          <p class="onb-subtitle">Sua instituição, professor e turma.</p>
+
+          <div class="fields-stack">
+            <div class="field-group">
+              <label class="field-label" for="onb-aluno-instituicao">Instituição</label>
+              <select id="onb-aluno-instituicao" name="instituicaoId" class="field-select">
+                <option value="">Selecione a instituição</option>
               </select>
             </div>
-          </div>
 
-          <div class="form-field field-hidden" id="wrap-onb-responsavel">
-            <label class="form-label" for="onb-responsavel">Diretor / Responsável</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-user-tie"></i>
-              <input type="text" id="onb-responsavel" name="responsavel" placeholder="Nome do responsável" maxlength="100">
+            <div class="fields-row-2">
+              <div class="field-group">
+                <label class="field-label" for="onb-aluno-professor">Professor</label>
+                <select id="onb-aluno-professor" name="professorId" class="field-select">
+                  <option value="">Selecione</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="onb-aluno-matricula">Matrícula</label>
+                <input type="text" id="onb-aluno-matricula" name="matricula" class="field-input" placeholder="2026-IFAL-004" maxlength="30">
+              </div>
+            </div>
+
+            <div class="fields-row-2">
+              <div class="field-group">
+                <label class="field-label" for="onb-aluno-turma">Turma</label>
+                <input type="text" id="onb-aluno-turma" name="turma" class="field-input" placeholder="1º Ano Info" maxlength="50">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="onb-aluno-turno">Turno</label>
+                <select id="onb-aluno-turno" name="turno" class="field-select">
+                  <option value="Manhã">Manhã</option>
+                  <option value="Tarde">Tarde</option>
+                  <option value="Noite">Noite</option>
+                  <option value="Integral">Integral</option>
+                </select>
+              </div>
             </div>
           </div>
+        </section>
 
-          <!-- Comum aos 3 perfis -->
-          <div class="form-field">
-            <label class="form-label" for="onb-telefone">Telefone celular (11 dígitos) *</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-phone"></i>
-              <input type="tel" id="onb-telefone" name="telefone" placeholder="(82) 99123-4567" maxlength="15">
+        <!-- PASSO 4: Endereço (com preenchimento automático via CEP) -->
+        <section class="step-panel" id="step-4-endereco" style="display: none;">
+          <span class="onb-step-meta" id="meta-step-4">4 de 4</span>
+          <h1 class="onb-title">Endereço</h1>
+          <p class="onb-subtitle">Digite o CEP para preencher automaticamente.</p>
+
+          <div class="fields-stack">
+            <div class="fields-row-cep">
+              <div class="field-group">
+                <label class="field-label" for="onb-cep">CEP</label>
+                <input type="text" id="onb-cep" name="cep" class="field-input" placeholder="57600-000" maxlength="9">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="onb-uf">UF</label>
+                <select id="onb-uf" name="uf" class="field-select">
+                  <option value="">UF</option>
+                  <option value="AC">AC</option>
+                  <option value="AL" selected>AL</option>
+                  <option value="AP">AP</option>
+                  <option value="AM">AM</option>
+                  <option value="BA">BA</option>
+                  <option value="CE">CE</option>
+                  <option value="DF">DF</option>
+                  <option value="ES">ES</option>
+                  <option value="GO">GO</option>
+                  <option value="MA">MA</option>
+                  <option value="MT">MT</option>
+                  <option value="MS">MS</option>
+                  <option value="MG">MG</option>
+                  <option value="PA">PA</option>
+                  <option value="PB">PB</option>
+                  <option value="PR">PR</option>
+                  <option value="PE">PE</option>
+                  <option value="PI">PI</option>
+                  <option value="RJ">RJ</option>
+                  <option value="RN">RN</option>
+                  <option value="RS">RS</option>
+                  <option value="RO">RO</option>
+                  <option value="RR">RR</option>
+                  <option value="SC">SC</option>
+                  <option value="SP">SP</option>
+                  <option value="SE">SE</option>
+                  <option value="TO">TO</option>
+                </select>
+              </div>
+            </div>
+
+            <input type="hidden" id="onb-estado" name="estado" value="Alagoas">
+
+            <div class="fields-row-2">
+              <div class="field-group">
+                <label class="field-label" for="onb-cidade">Cidade</label>
+                <input type="text" id="onb-cidade" name="cidade" class="field-input" placeholder="Palmeira dos Índios" maxlength="100">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="onb-bairro">Bairro</label>
+                <input type="text" id="onb-bairro" name="bairro" class="field-input" placeholder="São Cristóvão" maxlength="100">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="onb-rua">Rua</label>
+              <input type="text" id="onb-rua" name="rua" class="field-input" placeholder="Av. Alagoas" maxlength="100">
+            </div>
+
+            <div class="fields-row-2">
+              <div class="field-group">
+                <label class="field-label" for="onb-numero">Número</label>
+                <input type="number" id="onb-numero" name="numeroCasa" class="field-input" placeholder="120" min="1">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="onb-complemento">Complemento</label>
+                <input type="text" id="onb-complemento" name="complemento" class="field-input" placeholder="Casa, Apto, Bloco" maxlength="50">
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- ==============================================
-           PASSO 3A: Vínculo Escolar do Professor
-           (instituicaoId, cref, turmas)
-           ============================================== -->
-      <section class="step-panel" id="step-3-professor" style="display: none;">
-        <div class="step-header">
-          <span class="step-badge">Passo 3 • Atuação Docente</span>
-          <h2>Instituição e registro profissional</h2>
-          <p>Vincule sua conta à escola onde aplica as avaliações físicas.</p>
-        </div>
-
-        <div class="form-grid-2">
-          <div class="form-field">
-            <label class="form-label" for="onb-prof-instituicao">Instituição de ensino *</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-school"></i>
-              <select id="onb-prof-instituicao" name="instituicaoId">
-                <option value="">Selecione a instituição...</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label class="form-label" for="onb-prof-cref">Registro CREF</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-id-card"></i>
-              <input type="text" id="onb-prof-cref" name="cref" placeholder="Ex: 004512-G/AL" maxlength="30">
-            </div>
-          </div>
-        </div>
-
-        <!-- Turmas iniciais (opcional) -->
-        <div class="turmas-manager-box">
-          <label class="form-label">Turmas que você acompanha (opcional)</label>
-          <div class="turmas-add-row">
-            <div>
-              <input type="text" id="add-turma-serie" class="form-control" placeholder="Série (ex: 1º Ano)" style="width:100%; padding:10px; border-radius:6px; border:1px solid #cbd5e1; font-size:13px;">
-            </div>
-            <div>
-              <input type="text" id="add-turma-nome" class="form-control" placeholder="Turma (ex: Info)" style="width:100%; padding:10px; border-radius:6px; border:1px solid #cbd5e1; font-size:13px;">
-            </div>
-            <div>
-              <select id="add-turma-turno" style="width:100%; padding:10px; border-radius:6px; border:1px solid #cbd5e1; font-size:13px;">
-                <option value="Manhã">Manhã</option>
-                <option value="Tarde">Tarde</option>
-                <option value="Noite">Noite</option>
-              </select>
-            </div>
-            <div>
-              <button type="button" class="btn-add-turma" id="btn-inserir-turma">
-                <i class="fa-solid fa-plus"></i> Adicionar
-              </button>
-            </div>
-          </div>
-
-          <div class="turmas-list-container" id="turmas-badges-container">
-            <div class="turma-badge-chip">
-              <span>1º Ano Info (Manhã)</span>
-              <span class="btn-remove-chip" onclick="removerChipTurma(this)">&times;</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==============================================
-           PASSO 3B: Vínculo Escolar do Estudante
-           (instituicaoId, professorId, matricula, turma, turno, observacoes)
-           ============================================== -->
-      <section class="step-panel" id="step-3-aluno" style="display: none;">
-        <div class="step-header">
-          <span class="step-badge">Passo 3 • Dados Escolares</span>
-          <h2>Sua escola e turma</h2>
-          <p>Vincule seu perfil à sua instituição e ao seu professor de Educação Física.</p>
-        </div>
-
-        <div class="form-grid-2">
-          <div class="form-field">
-            <label class="form-label" for="onb-aluno-instituicao">Instituição de ensino *</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-school"></i>
-              <select id="onb-aluno-instituicao" name="instituicaoId">
-                <option value="">Selecione a instituição...</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label class="form-label" for="onb-aluno-professor">Professor responsável</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-chalkboard-user"></i>
-              <select id="onb-aluno-professor" name="professorId">
-                <option value="">Selecione o professor...</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-grid-3">
-          <div class="form-field">
-            <label class="form-label" for="onb-aluno-matricula">Matrícula *</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-hashtag"></i>
-              <input type="text" id="onb-aluno-matricula" name="matricula" placeholder="Ex: 2026-IFAL-004" maxlength="30">
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label class="form-label" for="onb-aluno-turma">Turma / Série *</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-users"></i>
-              <input type="text" id="onb-aluno-turma" name="turma" placeholder="Ex: 1º Ano Info" maxlength="50">
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label class="form-label" for="onb-aluno-turno">Turno *</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-clock"></i>
-              <select id="onb-aluno-turno" name="turno">
-                <option value="Manhã">Manhã</option>
-                <option value="Tarde">Tarde</option>
-                <option value="Noite">Noite</option>
-                <option value="Integral">Integral</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-field">
-          <label class="form-label" for="onb-aluno-obs">Observações de saúde (opcional)</label>
-          <div class="form-input-wrapper">
-            <i class="fa-solid fa-notes-medical"></i>
-            <input type="text" id="onb-aluno-obs" name="observacoes" placeholder="Restrições médicas ou observações importantes" maxlength="500">
-          </div>
-        </div>
-      </section>
-
-      <!-- ==============================================
-           PASSO 4: Endereço Completo (EnderecoCreateRequest)
-           (cep, uf, estado, cidade, rua, bairro, numeroCasa, complemento)
-           ============================================== -->
-      <section class="step-panel" id="step-4-endereco" style="display: none;">
-        <div class="step-header">
-          <span class="step-badge">Passo 4 • Endereço</span>
-          <h2>Onde você está localizado?</h2>
-          <p>Preencha seu endereço completo para finalizar o cadastro.</p>
-        </div>
-
-        <div class="form-grid-3">
-          <div class="form-field">
-            <label class="form-label" for="onb-cep">CEP *</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-map-pin"></i>
-              <input type="text" id="onb-cep" name="cep" placeholder="57600-000" maxlength="9">
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label class="form-label" for="onb-uf">Estado (UF) *</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-map-location-dot"></i>
-              <select id="onb-uf" name="uf">
-                <option value="">Selecione...</option>
-                <option value="AC">AC - Acre</option>
-                <option value="AL" selected>AL - Alagoas</option>
-                <option value="AP">AP - Amapá</option>
-                <option value="AM">AM - Amazonas</option>
-                <option value="BA">BA - Bahia</option>
-                <option value="CE">CE - Ceará</option>
-                <option value="DF">DF - Distrito Federal</option>
-                <option value="ES">ES - Espírito Santo</option>
-                <option value="GO">GO - Goiás</option>
-                <option value="MA">MA - Maranhão</option>
-                <option value="MT">MT - Mato Grosso</option>
-                <option value="MS">MS - Mato Grosso do Sul</option>
-                <option value="MG">MG - Minas Gerais</option>
-                <option value="PA">PA - Pará</option>
-                <option value="PB">PB - Paraíba</option>
-                <option value="PR">PR - Paraná</option>
-                <option value="PE">PE - Pernambuco</option>
-                <option value="PI">PI - Piauí</option>
-                <option value="RJ">RJ - Rio de Janeiro</option>
-                <option value="RN">RN - Rio Grande do Norte</option>
-                <option value="RS">RS - Rio Grande do Sul</option>
-                <option value="RO">RO - Rondônia</option>
-                <option value="RR">RR - Roraima</option>
-                <option value="SC">SC - Santa Catarina</option>
-                <option value="SP">SP - São Paulo</option>
-                <option value="SE">SE - Sergipe</option>
-                <option value="TO">TO - Tocantins</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label class="form-label" for="onb-cidade">Cidade *</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-city"></i>
-              <input type="text" id="onb-cidade" name="cidade" placeholder="Ex: Palmeira dos Índios" maxlength="100">
-            </div>
-          </div>
-        </div>
-
-        <input type="hidden" id="onb-estado" name="estado" value="Alagoas">
-
-        <div class="form-grid-2">
-          <div class="form-field">
-            <label class="form-label" for="onb-rua">Rua / Logradouro *</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-road"></i>
-              <input type="text" id="onb-rua" name="rua" placeholder="Ex: Av. Alagoas" maxlength="100">
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label class="form-label" for="onb-bairro">Bairro *</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-signs-post"></i>
-              <input type="text" id="onb-bairro" name="bairro" placeholder="Ex: São Cristóvão" maxlength="100">
-            </div>
-          </div>
-        </div>
-
-        <div class="form-grid-2">
-          <div class="form-field">
-            <label class="form-label" for="onb-numero">Número *</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-door-closed"></i>
-              <input type="number" id="onb-numero" name="numeroCasa" placeholder="Ex: 120" min="1">
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label class="form-label" for="onb-complemento">Complemento *</label>
-            <div class="form-input-wrapper">
-              <i class="fa-solid fa-building"></i>
-              <input type="text" id="onb-complemento" name="complemento" placeholder="Ex: Casa, Bloco A, Apto 101" maxlength="50">
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==============================================
-           PASSO 5: Conclusão
-           ============================================== -->
-      <section class="step-panel" id="step-5-success" style="display: none;">
-        <div class="success-screen-box">
-          <div class="success-badge-icon">
-            <i class="fa-solid fa-check"></i>
-          </div>
-          <h2 id="success-welcome-title">Perfil concluído!</h2>
-          <p id="success-welcome-desc">Seus dados foram salvos e sua conta está pronta para uso.</p>
-
-          <div style="margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-            <a href="../Dashboard/Dashboard.html" class="btn-onb-next" id="btn-cta-final" style="text-decoration: none;">
-              <span id="btn-cta-final-label">Ir para o Dashboard</span>
+        <!-- PASSO 5: Tudo pronto -->
+        <section class="step-panel" id="step-5-success" style="display: none;">
+          <div class="done-box">
+            <div class="done-icon"><i class="fa-solid fa-check"></i></div>
+            <h2>Tudo pronto</h2>
+            <p>Seu perfil foi salvo.</p>
+            <a href="../Dashboard/Dashboard.html" class="btn-primary btn-full" id="btn-cta-final">
+              <span id="btn-cta-final-label">Entrar no GymTrack</span>
               <i class="fa-solid fa-arrow-right"></i>
             </a>
           </div>
-        </div>
-      </section>
+        </section>
 
+      </div>
+
+      <!-- Rodapé -->
+      <footer class="onb-footer" id="onb-footer">
+        <button type="button" class="btn-ghost" id="btn-onb-voltar" style="visibility: hidden;">
+          <i class="fa-solid fa-arrow-left"></i> Voltar
+        </button>
+
+        <button type="button" class="btn-primary" id="btn-onb-avancar">
+          <span>Continuar</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </footer>
     </main>
-
-    <!-- Barra Inferior de Ações -->
-    <footer class="onboarding-footer-bar" id="onb-footer">
-      <button type="button" class="btn-onb-prev" id="btn-onb-voltar" style="visibility: hidden;">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-      </button>
-
-      <button type="button" class="btn-onb-next" id="btn-onb-avancar">
-        <span>Continuar</span>
-        <i class="fa-solid fa-arrow-right"></i>
-      </button>
-    </footer>
-
   </div>
 
   <script src="../../assets/js/storage.js"></script>

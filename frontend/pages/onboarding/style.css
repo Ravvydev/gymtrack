@@ -1,843 +1,480 @@
 /* ==========================================================================
-   GymTrack - Estilo Oficial do Onboarding Interativo
-   Identidade Oficial PROESP-Br (UFRGS / CNPq)
+   GymTrack - Onboarding Minimalista
+   Fundo claro básico + Identidade Azul Cobalto (#1d4ed8) e Slate (#0f172a)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --proesp-blue: #1d4ed8;
-  --proesp-blue-dark: #0f172a;
-  --proesp-blue-light: #eff6ff;
-  --proesp-gradient: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
-  --proesp-gold: #f59e0b;
-  --proesp-gold-light: #fef3c7;
-
-  --zona-saudavel: #059669;
-  --zona-saudavel-bg: #ecfdf5;
-  --zona-risco: #dc2626;
-
-  --bg-page: #0b1120;
-  --bg-card: #ffffff;
-  --border-subtle: #e2e8f0;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  --brand: #1d4ed8;
+  --brand-hover: #1e40af;
+  --brand-soft: #eff6ff;
+  --ink: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+  --bg-base: #f8fafc;
+  --surface: #ffffff;
+  --surface-input: #f8fafc;
+  --border: #e2e8f0;
+  --border-hover: #cbd5e1;
+  --success: #059669;
+  --success-soft: #ecfdf5;
+  --danger: #dc2626;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-xl: 20px;
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+  min-height: 100vh;
 }
 
 body {
   min-height: 100vh;
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(29, 78, 216, 0.07) 0%, transparent 55%);
+  color: var(--ink);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: var(--bg-page);
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.45) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(37, 99, 235, 0.3) 0px, transparent 50%),
-    radial-gradient(at 50% 50%, rgba(15, 23, 42, 0.95) 0px, transparent 100%);
-  background-attachment: fixed;
-  padding: 30px 16px 50px 16px;
-  color: var(--text-primary);
+  padding: 28px 16px;
 }
 
-/* Container Principal do Onboarding */
-.onboarding-container {
+/* Cabeçalho Superior Discreto */
+.onb-shell {
   width: 100%;
-  max-width: 860px;
-  background: var(--bg-card);
-  border-radius: var(--radius-xl);
-  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
-  overflow: hidden;
+  max-width: 540px;
   display: flex;
   flex-direction: column;
-  animation: onbFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  gap: 20px;
 }
 
-@keyframes onbFadeIn {
+.onb-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.onb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.onb-brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--brand);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.onb-brand span {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.onb-skip {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.onb-skip:hover {
+  color: var(--ink);
+  background: #e2e8f0;
+}
+
+/* Card Minimalista */
+.onb-card {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+  animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeUp {
   from {
     opacity: 0;
-    transform: scale(0.98) translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: translateY(0);
   }
 }
 
-/* Topo / Barra de Progresso e Navegação */
-.onboarding-top-bar {
-  background: #f8fafc;
-  border-bottom: 1px solid var(--border-subtle);
-  padding: 16px 28px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+/* Barra de progresso fina no topo do card */
+.onb-progress-track {
+  width: 100%;
+  height: 3px;
+  background: #f1f5f9;
 }
 
-.top-brand {
+.onb-progress-fill {
+  height: 100%;
+  background: var(--brand);
+  width: 25%;
+  transition: width 0.3s ease;
+}
+
+.onb-body {
+  padding: 36px 34px 28px;
+}
+
+.onb-step-meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.onb-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.onb-subtitle {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+  margin-bottom: 24px;
+}
+
+/* Passo 1: Seleção de Perfil em Lista Limpa */
+.role-list {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 10px;
 }
 
-.brand-icon-sm {
-  width: 34px;
-  height: 34px;
-  background: var(--proesp-gradient);
-  border-radius: 8px;
+.role-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.role-option:hover {
+  border-color: var(--border-hover);
+  background: #f8fafc;
+}
+
+.role-option.selected {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.08);
+}
+
+.role-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #f1f5f9;
+  color: var(--ink-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+
+.role-option.selected .role-icon {
+  background: var(--brand);
   color: #ffffff;
-  font-size: 16px;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
 }
 
-.brand-text-sm strong {
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--text-primary);
-  display: block;
-  line-height: 1.1;
-}
-
-.brand-text-sm span {
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--proesp-blue);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-/* Barra de Progresso Central */
-.progress-center-box {
+.role-copy {
   flex: 1;
-  max-width: 360px;
-  margin: 0 16px;
 }
 
-.progress-labels {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11.5px;
+.role-copy strong {
+  display: block;
+  font-size: 14.5px;
   font-weight: 700;
-  color: var(--text-muted);
-  margin-bottom: 6px;
+  color: var(--ink);
 }
 
-.progress-track {
-  width: 100%;
-  height: 6px;
-  background: #e2e8f0;
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.progress-fill-bar {
-  height: 100%;
-  background: var(--proesp-gradient);
-  border-radius: 4px;
-  width: 16.66%;
-  transition: width 0.35s ease;
-}
-
-.btn-skip-onboarding {
-  color: var(--text-muted);
+.role-copy span {
+  display: block;
   font-size: 12.5px;
-  font-weight: 700;
-  text-decoration: none;
-  padding: 6px 12px;
-  border-radius: 6px;
-  transition: all 0.2s;
-  display: inline-flex;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.role-radio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border-hover);
+  display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
 }
 
-.btn-skip-onboarding:hover {
-  background: #e2e8f0;
-  color: var(--text-primary);
+.role-option.selected .role-radio {
+  border-color: var(--brand);
+  background: var(--brand);
 }
 
-/* Área de Conteúdo do Passo */
-.onboarding-step-body {
-  padding: 38px 40px;
-  min-height: 440px;
-}
-
-.step-header {
-  margin-bottom: 26px;
-  text-align: left;
-}
-
-.step-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--proesp-blue-light);
-  color: var(--proesp-blue);
-  font-size: 11.5px;
-  font-weight: 800;
-  padding: 4px 10px;
-  border-radius: 20px;
-  margin-bottom: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.step-header h2 {
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--text-primary);
-  letter-spacing: -0.4px;
-}
-
-.step-header p {
-  font-size: 14px;
-  color: var(--text-muted);
-  margin-top: 5px;
-  line-height: 1.5;
-}
-
-/* ==========================================================================
-   PASSO 1: Seleção de Perfil (Cards Grandes Interativos)
-   ========================================================================== */
-.role-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 20px;
-}
-
-.role-card-item {
-  border: 2px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 24px;
+.role-option.selected .role-radio::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
   background: #ffffff;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  position: relative;
+}
+
+/* Campos de Formulário Minimalistas */
+.fields-stack {
   display: flex;
   flex-direction: column;
+  gap: 14px;
 }
 
-.role-card-item:hover {
-  border-color: #93c5fd;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.08);
+.fields-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
-.role-card-item.selected {
-  border-color: var(--proesp-blue);
-  background: #f0f7ff;
-  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.16);
+.fields-row-cep {
+  display: grid;
+  grid-template-columns: 1fr 110px;
+  gap: 12px;
 }
 
-.role-card-item .role-check {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 2px solid #cbd5e1;
+.field-group {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  color: transparent;
-  transition: all 0.2s;
-}
-
-.role-card-item.selected .role-check {
-  background: var(--proesp-blue);
-  border-color: var(--proesp-blue);
-  color: #ffffff;
-}
-
-.role-icon-box {
-  width: 54px;
-  height: 54px;
-  border-radius: var(--radius-md);
-  background: #f1f5f9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  color: var(--proesp-blue);
-  margin-bottom: 16px;
-  transition: all 0.2s;
-}
-
-.role-card-item.selected .role-icon-box {
-  background: var(--proesp-blue);
-  color: #ffffff;
-}
-
-.role-card-item h3 {
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--text-primary);
-  margin-bottom: 6px;
-}
-
-.role-card-item p {
-  font-size: 12.5px;
-  color: var(--text-muted);
-  line-height: 1.5;
-  margin-bottom: 14px;
-  flex: 1;
-}
-
-.role-features-tags {
-  display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 6px;
 }
 
-.role-tag-pill {
+.field-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.field-hint {
   font-size: 11px;
-  font-weight: 700;
-  background: rgba(15, 23, 42, 0.06);
-  color: var(--text-secondary);
-  padding: 3px 8px;
-  border-radius: 6px;
+  font-weight: 500;
+  color: #94a3b8;
 }
 
-.role-card-item.selected .role-tag-pill {
-  background: rgba(37, 99, 235, 0.12);
-  color: var(--proesp-blue);
+.field-input,
+.field-select {
+  width: 100%;
+  height: 44px;
+  padding: 0 13px;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--surface-input);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-/* ==========================================================================
-   FORMULÁRIOS & CAMPOS (Passos 2, 3)
-   ========================================================================== */
-.form-grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.form-grid-3 {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 14px;
+.field-input:focus,
+.field-select:focus {
+  background: #ffffff;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
 }
 
 .field-hidden {
   display: none !important;
 }
 
-.form-field {
+/* Tela de Conclusão */
+.done-box {
+  text-align: center;
+  padding: 18px 8px 10px;
+}
+
+.done-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--success-soft);
+  color: var(--success);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
   margin-bottom: 16px;
-  text-align: left;
 }
 
-.form-label {
-  display: block;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 6px;
+.done-box h2 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: var(--ink);
 }
 
-.form-label small {
-  font-weight: normal;
-  color: var(--text-muted);
-}
-
-.form-input-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.form-input-wrapper i {
-  position: absolute;
-  left: 14px;
+.done-box p {
   font-size: 14px;
-  color: #94a3b8;
-  pointer-events: none;
+  color: var(--ink-muted);
+  margin-top: 6px;
+  margin-bottom: 24px;
 }
 
-.form-input-wrapper input,
-.form-input-wrapper select {
-  width: 100%;
-  padding: 11px 14px 11px 40px;
-  font-size: 13.5px;
-  color: var(--text-primary);
-  background: #f8fafc;
-  border: 1.5px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  outline: none;
-  transition: all 0.2s;
-}
-
-.form-input-wrapper input:focus,
-.form-input-wrapper select:focus {
-  background: #ffffff;
-  border-color: var(--proesp-blue);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-}
-
-/* Adicionador Dinâmico de Turmas (Professor) */
-.turmas-manager-box {
-  background: #f8fafc;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 16px;
-  margin-top: 10px;
-}
-
-.turmas-add-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr auto;
-  gap: 10px;
-  align-items: end;
-}
-
-.btn-add-turma {
-  padding: 11px 16px;
-  background: var(--proesp-blue);
-  color: #ffffff;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-
-.btn-add-turma:hover {
-  background: #1e3a8a;
-}
-
-.turmas-list-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.turma-badge-chip {
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text-primary);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.turma-badge-chip .btn-remove-chip {
-  cursor: pointer;
-  color: #ef4444;
-  font-size: 14px;
-  line-height: 1;
-}
-
-/* Seleção de Objetivos (Aluno) */
-.objectives-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 12px;
-}
-
-.objective-item-card {
-  border: 1.5px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  transition: all 0.2s;
-  background: #ffffff;
-}
-
-.objective-item-card:hover {
-  border-color: #93c5fd;
-  background: #f8fafc;
-}
-
-.objective-item-card input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--proesp-blue);
-  cursor: pointer;
-}
-
-.objective-item-card span {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-/* ==========================================================================
-   PASSO 4: Tour PROESP-Br (Pilares Oficiais da Metodologia)
-   ========================================================================== */
-.tour-pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 16px;
-}
-
-.pillar-card {
-  background: #f8fafc;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 20px 16px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition: all 0.2s;
-}
-
-.pillar-card:hover {
-  border-color: var(--proesp-blue);
-  background: #ffffff;
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
-  transform: translateY(-2px);
-}
-
-.pillar-icon {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  margin-bottom: 12px;
-}
-
-.pillar-icon.tests {
-  background: #eff6ff;
-  color: var(--proesp-blue);
-}
-
-.pillar-icon.attempts {
-  background: #fef3c7;
-  color: #d97706;
-}
-
-.pillar-icon.health {
-  background: #ecfdf5;
-  color: #059669;
-}
-
-.pillar-card h4 {
-  font-size: 14.5px;
-  font-weight: 800;
-  color: var(--text-primary);
-  margin-bottom: 6px;
-}
-
-.pillar-card p {
-  font-size: 12px;
-  color: var(--text-muted);
-  line-height: 1.5;
-}
-
-/* ==========================================================================
-   PASSO 5: Revisão dos Dados
-   ========================================================================== */
-.review-summary-card {
-  background: #f8fafc;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 20px 24px;
-  margin-bottom: 14px;
-}
-
-.review-section-title {
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--proesp-blue);
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.review-grid-info {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
-}
-
-.review-info-item .label {
-  font-size: 11px;
-  color: var(--text-muted);
-  font-weight: 700;
-  display: block;
-}
-
-.review-info-item .value {
-  font-size: 13.5px;
-  color: var(--text-primary);
-  font-weight: 800;
-  margin-top: 2px;
-  display: block;
-}
-
-/* ==========================================================================
-   PASSO 6: Sucesso & Boas-Vindas
-   ========================================================================== */
-.success-screen-box {
-  text-align: center;
-  padding: 20px 10px;
-}
-
-.success-badge-icon {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: #ecfdf5;
-  color: var(--zona-saudavel);
-  border: 3px solid #6ee7b7;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 36px;
-  margin: 0 auto 20px auto;
-  animation: pulseSuccess 2s infinite;
-}
-
-@keyframes pulseSuccess {
-  0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.4); }
-  70% { box-shadow: 0 0 0 16px rgba(5, 150, 105, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
-}
-
-.success-screen-box h2 {
-  font-size: 26px;
-  font-weight: 800;
-  color: var(--text-primary);
-  margin-bottom: 8px;
-}
-
-.success-screen-box p {
-  font-size: 14px;
-  color: var(--text-muted);
-  max-width: 520px;
-  margin: 0 auto 24px auto;
-  line-height: 1.6;
-}
-
-.success-actions-row {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-/* Cards de Ação Personalizados no Onboarding (CTAs) */
-.cta-cards-row {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 580px;
-  margin: 0 auto;
-  text-align: left;
-}
-
-.cta-action-card {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 16px 20px;
-  background: #ffffff;
-  border: 1.5px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  text-decoration: none;
-  color: inherit;
-  transition: all 0.2s ease;
-}
-
-.cta-action-card:hover {
-  border-color: var(--proesp-blue);
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.12);
-  transform: translateY(-2px);
-}
-
-.cta-action-card.highlight {
-  border-color: #93c5fd;
-  background: #f8faff;
-}
-
-.cta-action-card.highlight:hover {
-  border-color: var(--proesp-blue);
-}
-
-.cta-action-card .cta-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: #eff6ff;
-  color: var(--proesp-blue);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  flex-shrink: 0;
-}
-
-.cta-action-card.highlight .cta-icon-box {
-  background: var(--proesp-blue);
-  color: #ffffff;
-}
-
-.cta-action-card .cta-content {
-  flex: 1;
-}
-
-.cta-action-card .cta-title {
-  display: block;
-  font-size: 14.5px;
-  font-weight: 800;
-  color: var(--text-primary);
-  margin-bottom: 2px;
-}
-
-.cta-action-card .cta-desc {
-  display: block;
-  font-size: 12px;
-  color: var(--text-muted);
-  line-height: 1.4;
-}
-
-.cta-action-card .cta-arrow {
-  color: #94a3b8;
-  font-size: 14px;
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.cta-action-card:hover .cta-arrow {
-  color: var(--proesp-blue);
-  transform: translateX(4px);
-}
-
-/* ==========================================================================
-   Barra Inferior de Ações (Voltar e Continuar)
-   ========================================================================== */
-.onboarding-footer-bar {
-  background: #ffffff;
-  border-top: 1px solid var(--border-subtle);
-  padding: 18px 32px;
+/* Rodapé de Ações do Card */
+.onb-footer {
+  padding: 16px 34px 26px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 
-.btn-onb-prev {
-  padding: 11px 20px;
-  background: transparent;
-  border: 1.5px solid var(--border-subtle);
+.btn-ghost {
+  height: 44px;
+  padding: 0 16px;
   border-radius: var(--radius-sm);
-  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--ink-secondary);
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  transition: all 0.2s;
+  gap: 7px;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.btn-onb-prev:hover {
-  background: #f1f5f9;
-  color: var(--text-primary);
+.btn-ghost:hover {
+  background: #f8fafc;
+  color: var(--ink);
 }
 
-.btn-onb-next {
-  padding: 11px 24px;
-  background: var(--proesp-gradient);
-  border: none;
+.btn-primary {
+  height: 44px;
+  padding: 0 22px;
   border-radius: var(--radius-sm);
+  border: none;
+  background: var(--brand);
   color: #ffffff;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  transition: all 0.2s;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
-.btn-onb-next:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.38);
+.btn-primary:hover {
+  background: var(--brand-hover);
 }
 
-.btn-onb-next:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
+.btn-primary:active {
+  transform: scale(0.99);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Toast Minimalista */
+.onb-toast {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  background: var(--ink);
+  color: #ffffff;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+  transform: translateY(-16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s ease;
+  z-index: 9999;
+}
+
+.onb-toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.onb-toast.error {
+  background: #991b1b;
+}
+
+.onb-toast.success {
+  background: #065f46;
 }
 
 /* Responsividade Mobile */
-@media (max-width: 768px) {
-  .onboarding-top-bar {
-    padding: 14px 18px;
-    flex-wrap: wrap;
+@media (max-width: 560px) {
+  body {
+    padding: 16px 12px;
+    justify-content: flex-start;
   }
-  .progress-center-box {
-    order: 3;
-    max-width: 100%;
-    width: 100%;
-    margin: 10px 0 0 0;
+
+  .onb-body {
+    padding: 26px 20px 20px;
   }
-  .onboarding-step-body {
-    padding: 24px 20px;
+
+  .onb-footer {
+    padding: 14px 20px 22px;
   }
-  .role-cards-grid {
+
+  .fields-row-2,
+  .fields-row-cep {
     grid-template-columns: 1fr;
-  }
-  .form-grid-2,
-  .form-grid-3 {
-    grid-template-columns: 1fr;
-  }
-  .tour-pillars-grid {
-    grid-template-columns: 1fr;
-  }
-  .turmas-add-row {
-    grid-template-columns: 1fr;
-  }
-  .objectives-grid {
-    grid-template-columns: 1fr;
-  }
-  .onboarding-footer-bar {
-    padding: 14px 20px;
   }
 }
