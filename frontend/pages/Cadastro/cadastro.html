@@ -3,571 +3,158 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GymTrack - Criar Conta Oficial PROESP-Br</title>
-  
-  <!-- Fontes & Ícones -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Criar conta • GymTrack</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
-  <!-- Estilos -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/css/auth-minimal.css">
 </head>
 <body>
 
-  <!-- Notificação Toast -->
-  <div id="auth-toast" class="auth-toast">
+  <!-- Toast -->
+  <div id="auth-toast" class="auth-toast" role="status" aria-live="polite">
     <i class="fa-solid fa-circle-check"></i>
-    <span id="toast-message">Mensagem de feedback</span>
+    <span id="toast-message"></span>
   </div>
 
-  <div class="auth-wrapper">
+  <!-- Marca discreta sobre a arte -->
+  <a href="../Dashboard/Dashboard.html" class="auth-floating-brand" aria-label="GymTrack">
+    <span class="brand-mark"><i class="fa-solid fa-bolt-lightning"></i></span>
+    <span>GymTrack</span>
+  </a>
 
-    <!-- Lado Esquerdo / Hero Visual Oficial PROESP -->
-    <div class="auth-hero-pane">
-      <div class="auth-brand">
-        <div class="brand-icon">
-          <i class="fa-solid fa-bolt-lightning"></i>
-        </div>
-        <div class="brand-text">
-          <h2>GymTrack</h2>
-          <span class="brand-badge">PROESP-Br 2021</span>
-        </div>
-      </div>
-
-      <div class="hero-main-content">
-        <div class="hero-tag">
-          <i class="fa-solid fa-clipboard-user"></i> Cadastro Completo
-        </div>
-        <h1>Cadastre-se na Plataforma Oficial de Aptidão Física</h1>
-        <p>Preencha todos os dados cadastrais, escolares e de endereço exigidos para a criação da conta integrada ao protocolo PROESP-Br.</p>
-
-        <ul class="hero-features">
-          <li class="hero-feature-item">
-            <i class="fa-solid fa-check"></i>
-            <span>Perfis completos para Estudante, Professor e Instituição</span>
-          </li>
-          <li class="hero-feature-item">
-            <i class="fa-solid fa-check"></i>
-            <span>Vínculo direto com Instituição de Ensino e Docente</span>
-          </li>
-          <li class="hero-feature-item">
-            <i class="fa-solid fa-check"></i>
-            <span>Validação oficial de CPF, telefone, endereço e senha forte</span>
-          </li>
-          <li class="hero-feature-item">
-            <i class="fa-solid fa-check"></i>
-            <span>Conformidade com a LGPD (Art. 14 - Lei 13.709/2018)</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="hero-footer-quote">
-        “O Projeto Esporte Brasil visa o desenvolvimento motor e a saúde da infância e adolescência.”
-        <strong>— UFRGS / CNPq / Ministério do Esporte</strong>
-      </div>
+  <!-- Card Minimalista de Cadastro (sem abas; dados complementares vêm na etapa seguinte) -->
+  <main class="auth-card">
+    <div class="auth-card-brand">
+      <span class="brand-mark-dark"><i class="fa-solid fa-bolt-lightning"></i></span>
+      <span>GymTrack</span>
     </div>
 
-    <!-- Lado Direito / Formulário de Cadastro Completo -->
-    <div class="auth-form-pane">
-      
-      <div class="form-header">
-        <h2>Criar nova conta</h2>
-        <p>Selecione o tipo de conta e preencha os dados obrigatórios do sistema</p>
-      </div>
+    <div class="auth-header">
+      <h1>Criar conta</h1>
+      <p>Comece em segundos e complete seu perfil em seguida</p>
+    </div>
 
-      <form id="form-cadastro" novalidate>
-        
-        <!-- Alternador de Papel/Perfil (Alinhado aos endpoints /aluno, /professor e /instituicao) -->
-        <div class="profile-type-toggle">
-          <button type="button" class="type-toggle-btn active" id="btn-tipo-aluno" data-tipo="aluno">
-            <i class="fa-solid fa-user-graduate"></i> Estudante / Aluno
-          </button>
-          <button type="button" class="type-toggle-btn" id="btn-tipo-prof" data-tipo="professor">
-            <i class="fa-solid fa-chalkboard-user"></i> Professor
-          </button>
-          <button type="button" class="type-toggle-btn" id="btn-tipo-inst" data-tipo="instituicao">
-            <i class="fa-solid fa-school"></i> Instituição
-          </button>
-        </div>
-
-        <!-- ===============================================================
-             SEÇÃO 1: IDENTIFICAÇÃO / DADOS PESSOAIS
-             =============================================================== -->
-        <div class="form-section-title">
-          <i class="fa-solid fa-id-card"></i>
-          <span id="titulo-secao-dados">1. Dados Pessoais do Estudante</span>
-        </div>
-
-        <!-- Nome Completo / Razão Social -->
-        <div class="input-group">
-          <label class="input-label" for="cad-nome" id="label-nome">Nome completo *</label>
-          <div class="input-control-box">
-            <i class="fa-solid fa-user input-icon"></i>
-            <input 
-              type="text" 
-              id="cad-nome" 
-              name="nome" 
-              placeholder="Ex: Gabriel Torres de Lima" 
-              maxlength="100"
-              required
-              autocomplete="name"
-            >
-          </div>
-        </div>
-
-        <!-- CPF, Data de Nascimento e Sexo Biológico (Aluno e Professor) -->
-        <div class="form-row-3" id="grupo-dados-pf">
-          <div class="input-group">
-            <label class="input-label" for="cad-cpf">CPF *</label>
-            <div class="input-control-box">
-              <i class="fa-solid fa-address-card input-icon"></i>
-              <input 
-                type="text" 
-                id="cad-cpf" 
-                name="cpf" 
-                placeholder="000.000.000-00" 
-                maxlength="14"
-                required
-              >
-            </div>
-          </div>
-
-          <div class="input-group">
-            <label class="input-label" for="cad-data-nascimento">Data de Nascimento *</label>
-            <div class="input-control-box">
-              <i class="fa-solid fa-calendar-days input-icon"></i>
-              <input 
-                type="date" 
-                id="cad-data-nascimento" 
-                name="dataNascimento" 
-                required
-              >
-            </div>
-          </div>
-
-          <div class="input-group">
-            <label class="input-label" for="cad-sexo">Sexo Biológico *</label>
-            <div class="input-control-box">
-              <i class="fa-solid fa-venus-mars input-icon"></i>
-              <select id="cad-sexo" name="sexo" required>
-                <option value="">Selecione...</option>
-                <option value="MASCULINO">Masculino (M)</option>
-                <option value="FEMININO">Feminino (F)</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <!-- Campos exclusivos do Professor (CREF) -->
-        <div class="input-group field-hidden" id="grupo-prof-cref">
-          <label class="input-label" for="cad-cref">Registro CREF</label>
-          <div class="input-control-box">
-            <i class="fa-solid fa-award input-icon"></i>
-            <input 
-              type="text" 
-              id="cad-cref" 
-              name="cref" 
-              placeholder="Ex: 004512-G/AL" 
-              maxlength="30"
-            >
-          </div>
-        </div>
-
-        <!-- Campos exclusivos da Instituição (Rede e Responsável) -->
-        <div class="form-row field-hidden" id="grupo-inst-extra">
-          <div class="input-group">
-            <label class="input-label" for="cad-rede">Rede de Ensino</label>
-            <div class="input-control-box">
-              <i class="fa-solid fa-building-columns input-icon"></i>
-              <select id="cad-rede" name="rede">
-                <option value="Federal">Federal</option>
-                <option value="Estadual">Estadual</option>
-                <option value="Municipal">Municipal</option>
-                <option value="Privada">Privada</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="input-group">
-            <label class="input-label" for="cad-responsavel">Diretor / Responsável</label>
-            <div class="input-control-box">
-              <i class="fa-solid fa-user-tie input-icon"></i>
-              <input 
-                type="text" 
-                id="cad-responsavel" 
-                name="responsavel" 
-                placeholder="Ex: Direção Geral do Campus" 
-                maxlength="100"
-              >
-            </div>
-          </div>
-        </div>
-
-        <!-- E-mail e Telefone (Comum aos 3 perfis) -->
-        <div class="form-row">
-          <div class="input-group">
-            <label class="input-label" for="cad-email">E-mail institucional ou pessoal *</label>
-            <div class="input-control-box">
-              <i class="fa-solid fa-envelope input-icon"></i>
-              <input 
-                type="email" 
-                id="cad-email" 
-                name="email" 
-                placeholder="nome@ifal.edu.br" 
-                maxlength="100"
-                required
-                autocomplete="email"
-              >
-            </div>
-          </div>
-
-          <div class="input-group">
-            <label class="input-label" for="cad-telefone">Telefone Celular (11 dígitos) *</label>
-            <div class="input-control-box">
-              <i class="fa-solid fa-phone input-icon"></i>
-              <input 
-                type="tel" 
-                id="cad-telefone" 
-                name="telefone" 
-                placeholder="(82) 99123-4567" 
-                maxlength="15"
-                required
-                autocomplete="tel"
-              >
-            </div>
-          </div>
-        </div>
-
-        <!-- ===============================================================
-             SEÇÃO 2: VÍNCULO ESCOLAR (ALUNO E PROFESSOR)
-             =============================================================== -->
-        <div id="secao-vinculo-escolar">
-          <div class="form-section-title">
-            <i class="fa-solid fa-school"></i>
-            <span>2. Vínculo Escolar e Acadêmico</span>
-          </div>
-
-          <!-- Instituição e Professor (IDs do Backend) -->
-          <div class="form-row">
-            <div class="input-group">
-              <label class="input-label" for="cad-instituicao-id">Instituição de Ensino (ID) *</label>
-              <div class="input-control-box">
-                <i class="fa-solid fa-school input-icon"></i>
-                <select id="cad-instituicao-id" name="instituicaoId" required>
-                  <option value="">Selecione a instituição...</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="input-group" id="grupo-professor-id">
-              <label class="input-label" for="cad-professor-id">Professor Responsável (ID)</label>
-              <div class="input-control-box">
-                <i class="fa-solid fa-chalkboard-user input-icon"></i>
-                <select id="cad-professor-id" name="professorId">
-                  <option value="">Selecione o professor...</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <!-- Matrícula, Turma e Turno (Exclusivo Aluno) -->
-          <div class="form-row-3" id="grupo-aluno-escolar">
-            <div class="input-group">
-              <label class="input-label" for="cad-matricula">Matrícula *</label>
-              <div class="input-control-box">
-                <i class="fa-solid fa-hashtag input-icon"></i>
-                <input 
-                  type="text" 
-                  id="cad-matricula" 
-                  name="matricula" 
-                  placeholder="Ex: 2026-IFAL-004" 
-                  maxlength="30"
-                  required
-                >
-              </div>
-            </div>
-
-            <div class="input-group">
-              <label class="input-label" for="cad-turma">Turma / Série *</label>
-              <div class="input-control-box">
-                <i class="fa-solid fa-users input-icon"></i>
-                <input 
-                  type="text" 
-                  id="cad-turma" 
-                  name="turma" 
-                  placeholder="Ex: 1º Ano Info" 
-                  maxlength="50"
-                  required
-                >
-              </div>
-            </div>
-
-            <div class="input-group">
-              <label class="input-label" for="cad-turno">Turno *</label>
-              <div class="input-control-box">
-                <i class="fa-solid fa-clock input-icon"></i>
-                <select id="cad-turno" name="turno" required>
-                  <option value="Manhã">Manhã</option>
-                  <option value="Tarde">Tarde</option>
-                  <option value="Noite">Noite</option>
-                  <option value="Integral">Integral</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <!-- Observações (Opcional - Aluno) -->
-          <div class="input-group" id="grupo-aluno-obs">
-            <label class="input-label" for="cad-observacoes">Observações de Saúde / Restrições (Opcional)</label>
-            <div class="input-control-box">
-              <i class="fa-solid fa-notes-medical input-icon"></i>
-              <input 
-                type="text" 
-                id="cad-observacoes" 
-                name="observacoes" 
-                placeholder="Ex: Apto para atividades físicas ou informar restrições médicas" 
-                maxlength="500"
-              >
-            </div>
-          </div>
-        </div>
-
-        <!-- ===============================================================
-             SEÇÃO 3: ENDEREÇO COMPLETO (EnderecoCreateRequest -> enderecoId)
-             =============================================================== -->
-        <div class="form-section-title">
-          <i class="fa-solid fa-location-dot"></i>
-          <span>3. Endereço Completo</span>
-        </div>
-
-        <div class="form-row-3">
-          <div class="input-group">
-            <label class="input-label" for="cad-cep">CEP *</label>
-            <div class="input-control-box">
-              <i class="fa-solid fa-map-pin input-icon"></i>
-              <input 
-                type="text" 
-                id="cad-cep" 
-                name="cep" 
-                placeholder="57600-000" 
-                maxlength="9"
-                required
-              >
-            </div>
-          </div>
-
-          <div class="input-group">
-            <label class="input-label" for="cad-uf">UF (Estado) *</label>
-            <div class="input-control-box">
-              <i class="fa-solid fa-map input-icon"></i>
-              <select id="cad-uf" name="uf" required>
-                <option value="">Selecione...</option>
-                <option value="AC">AC - Acre</option>
-                <option value="AL" selected>AL - Alagoas</option>
-                <option value="AP">AP - Amapá</option>
-                <option value="AM">AM - Amazonas</option>
-                <option value="BA">BA - Bahia</option>
-                <option value="CE">CE - Ceará</option>
-                <option value="DF">DF - Distrito Federal</option>
-                <option value="ES">ES - Espírito Santo</option>
-                <option value="GO">GO - Goiás</option>
-                <option value="MA">MA - Maranhão</option>
-                <option value="MT">MT - Mato Grosso</option>
-                <option value="MS">MS - Mato Grosso do Sul</option>
-                <option value="MG">MG - Minas Gerais</option>
-                <option value="PA">PA - Pará</option>
-                <option value="PB">PB - Paraíba</option>
-                <option value="PR">PR - Paraná</option>
-                <option value="PE">PE - Pernambuco</option>
-                <option value="PI">PI - Piauí</option>
-                <option value="RJ">RJ - Rio de Janeiro</option>
-                <option value="RN">RN - Rio Grande do Norte</option>
-                <option value="RS">RS - Rio Grande do Sul</option>
-                <option value="RO">RO - Rondônia</option>
-                <option value="RR">RR - Roraima</option>
-                <option value="SC">SC - Santa Catarina</option>
-                <option value="SP">SP - São Paulo</option>
-                <option value="SE">SE - Sergipe</option>
-                <option value="TO">TO - Tocantins</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="input-group">
-            <label class="input-label" for="cad-cidade">Cidade *</label>
-            <div class="input-control-box">
-              <i class="fa-solid fa-city input-icon"></i>
-              <input 
-                type="text" 
-                id="cad-cidade" 
-                name="cidade" 
-                placeholder="Ex: Palmeira dos Índios" 
-                maxlength="100"
-                required
-              >
-            </div>
-          </div>
-        </div>
-
-        <!-- Campo oculto/sincronizado "estado" (nome completo exigido em EnderecoCreateRequest) -->
-        <input type="hidden" id="cad-estado" name="estado" value="Alagoas">
-
-        <div class="form-row">
-          <div class="input-group">
-            <label class="input-label" for="cad-rua">Rua / Logradouro *</label>
-            <div class="input-control-box">
-              <i class="fa-solid fa-road input-icon"></i>
-              <input 
-                type="text" 
-                id="cad-rua" 
-                name="rua" 
-                placeholder="Ex: Av. Alagoas" 
-                maxlength="100"
-                required
-              >
-            </div>
-          </div>
-
-          <div class="input-group">
-            <label class="input-label" for="cad-bairro">Bairro *</label>
-            <div class="input-control-box">
-              <i class="fa-solid fa-signs-post input-icon"></i>
-              <input 
-                type="text" 
-                id="cad-bairro" 
-                name="bairro" 
-                placeholder="Ex: São Cristóvão" 
-                maxlength="100"
-                required
-              >
-            </div>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="input-group">
-            <label class="input-label" for="cad-numero-casa">Número *</label>
-            <div class="input-control-box">
-              <i class="fa-solid fa-door-closed input-icon"></i>
-              <input 
-                type="number" 
-                id="cad-numero-casa" 
-                name="numeroCasa" 
-                placeholder="Ex: 120" 
-                min="1"
-                required
-              >
-            </div>
-          </div>
-
-          <div class="input-group">
-            <label class="input-label" for="cad-complemento">Complemento *</label>
-            <div class="input-control-box">
-              <i class="fa-solid fa-building input-icon"></i>
-              <input 
-                type="text" 
-                id="cad-complemento" 
-                name="complemento" 
-                placeholder="Ex: Casa, Bloco A, Apto 101" 
-                maxlength="50"
-                required
-              >
-            </div>
-          </div>
-        </div>
-
-        <!-- ===============================================================
-             SEÇÃO 4: CREDENCIAIS DE ACESSO (SenhaValidator.java)
-             =============================================================== -->
-        <div class="form-section-title">
-          <i class="fa-solid fa-shield-halved"></i>
-          <span>4. Senha de Acesso</span>
-        </div>
-
-        <div class="form-row">
-          <div class="input-group">
-            <label class="input-label" for="cad-senha">Senha *</label>
-            <div class="input-control-box">
-              <i class="fa-solid fa-lock input-icon"></i>
-              <input 
-                type="password" 
-                id="cad-senha" 
-                name="senha" 
-                placeholder="Mínimo 8 caracteres fortes" 
-                minlength="8"
-                maxlength="72"
-                required
-                autocomplete="new-password"
-              >
-              <button type="button" class="btn-toggle-pass" id="btn-toggle-senha" title="Mostrar senha" aria-label="Mostrar ou ocultar senha">
-                <i class="fa-regular fa-eye" id="icon-toggle-senha"></i>
-              </button>
-            </div>
-            <!-- Medidor de força da senha -->
-            <div class="password-strength-bar">
-              <div class="password-strength-fill" id="strength-fill"></div>
-            </div>
-            <span class="password-strength-text" id="strength-text">Mín. 8 caracteres (Aa, 1, @)</span>
-          </div>
-
-          <div class="input-group">
-            <label class="input-label" for="cad-confirmar">Confirmar senha *</label>
-            <div class="input-control-box">
-              <i class="fa-solid fa-lock input-icon"></i>
-              <input 
-                type="password" 
-                id="cad-confirmar" 
-                name="confirmar" 
-                placeholder="Repita sua senha" 
-                minlength="8"
-                maxlength="72"
-                required
-                autocomplete="new-password"
-              >
-            </div>
-          </div>
-        </div>
-
-        <div class="password-rules" id="password-rules">
-          <span id="rule-len"><i class="fa-regular fa-circle"></i> 8+ caracteres</span>
-          <span id="rule-upper"><i class="fa-regular fa-circle"></i> 1 maiúscula</span>
-          <span id="rule-lower"><i class="fa-regular fa-circle"></i> 1 minúscula</span>
-          <span id="rule-num"><i class="fa-regular fa-circle"></i> 1 número</span>
-          <span id="rule-spec"><i class="fa-regular fa-circle"></i> 1 especial (@#$!)</span>
-        </div>
-
-        <!-- Termos de Uso e LGPD -->
-        <div class="terms-row">
-          <input type="checkbox" id="cad-termos" required checked>
-          <label for="cad-termos">
-            Concordo com as <a href="../Guia/guia.html" target="_blank">Normas do PROESP-Br</a> e autorizo o tratamento educacional dos dados físicos conforme a <strong>LGPD (Art. 14 da Lei 13.709/2018)</strong>.
-          </label>
-        </div>
-
-        <!-- Botão Criar Conta -->
-        <button type="submit" class="btn-submit" id="btn-submit-cad">
-          <span>Criar Conta Oficial</span>
-          <i class="fa-solid fa-arrow-right"></i>
+    <!-- Opções Principais: Apple, Google, Continuar com E-mail -->
+    <div id="provider-options">
+      <div class="auth-providers">
+        <button type="button" class="btn-auth btn-apple" id="btn-cad-apple">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+          </svg>
+          <span>Continuar com Apple</span>
         </button>
 
-      </form>
-
-      <!-- Links Adicionais -->
-      <div class="form-footer-nav">
-        Já possui uma conta? <a href="../login/login.html">Fazer login</a>
+        <button type="button" class="btn-auth btn-google" id="btn-cad-google">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <span>Continuar com Google</span>
+        </button>
       </div>
 
-      <a href="../onboarding/index.html" class="onboarding-banner-link">
-        <i class="fa-solid fa-compass"></i> Prefere configurar passo a passo? Iniciar Onboarding
-      </a>
+      <div class="auth-divider">ou</div>
 
+      <button type="button" class="btn-auth btn-email-trigger" id="btn-show-email">
+        <i class="fa-regular fa-envelope"></i>
+        <span>Continuar com e-mail</span>
+      </button>
     </div>
 
+    <!-- Formulário de E-mail (Etapa 1 enxuta: E-mail + Senha) -->
+    <form id="form-cadastro" class="email-form-panel" novalidate>
+      <button type="button" class="btn-back-options" id="btn-back-providers">
+        <i class="fa-solid fa-arrow-left"></i> Outras opções
+      </button>
+
+      <div class="field-group">
+        <label class="field-label" for="cad-email">E-mail</label>
+        <div class="input-box">
+          <input
+            type="email"
+            id="cad-email"
+            name="email"
+            placeholder="nome@escola.edu.br"
+            maxlength="100"
+            required
+            autocomplete="email"
+          >
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="cad-senha">Senha</label>
+        <div class="input-box">
+          <input
+            type="password"
+            id="cad-senha"
+            name="senha"
+            placeholder="Mínimo 8 caracteres"
+            minlength="8"
+            maxlength="72"
+            required
+            autocomplete="new-password"
+          >
+          <button type="button" class="btn-eye" id="btn-toggle-senha" aria-label="Mostrar ou ocultar senha">
+            <i class="fa-regular fa-eye" id="icon-toggle-senha"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="pass-rules-mini">
+        <span id="rule-len"><i class="fa-regular fa-circle"></i> 8+</span>
+        <span id="rule-upper"><i class="fa-regular fa-circle"></i> A-Z</span>
+        <span id="rule-lower"><i class="fa-regular fa-circle"></i> a-z</span>
+        <span id="rule-num"><i class="fa-regular fa-circle"></i> 0-9</span>
+        <span id="rule-spec"><i class="fa-regular fa-circle"></i> @#$!</span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="cad-confirmar">Confirmar senha</label>
+        <div class="input-box">
+          <input
+            type="password"
+            id="cad-confirmar"
+            name="confirmar"
+            placeholder="Repita a senha"
+            minlength="8"
+            maxlength="72"
+            required
+            autocomplete="new-password"
+          >
+        </div>
+      </div>
+
+      <button type="submit" class="btn-auth btn-primary-submit" id="btn-submit-cad">
+        Continuar
+      </button>
+    </form>
+
+    <div class="auth-switch">
+      Já tem conta? <a href="../login/login.html">Entrar</a>
+    </div>
+
+    <footer class="auth-legal-footer">
+      <button type="button" class="legal-link-btn" id="btn-open-privacidade">Privacidade</button>
+      <button type="button" class="legal-link-btn" id="btn-open-termos">Termos</button>
+    </footer>
+  </main>
+
+  <!-- Modal Privacidade / Termos -->
+  <div class="legal-modal-overlay" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="legal-modal-box">
+      <div class="legal-modal-head">
+        <h2 id="legal-modal-title">Privacidade</h2>
+        <button type="button" class="legal-modal-close" id="btn-close-legal" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="legal-modal-body" id="legal-modal-body"></div>
+      <div class="legal-modal-foot">
+        <button type="button" id="btn-ok-legal">Fechar</button>
+      </div>
+    </div>
   </div>
 
-  <!-- Scripts -->
   <script src="../../assets/js/storage.js"></script>
   <script src="cadastro.js"></script>
 </body>
