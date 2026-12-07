@@ -2,6 +2,7 @@ package com.ravvy.gymtrack.endereco.service;
 
 import com.ravvy.gymtrack.endereco.dto.EnderecoCreateRequest;
 import com.ravvy.gymtrack.endereco.dto.EnderecoResponse;
+import com.ravvy.gymtrack.endereco.dto.EnderecoVinculoValidator;
 import com.ravvy.gymtrack.endereco.mapper.EnderecoMapper;
 import com.ravvy.gymtrack.endereco.repository.EnderecoRepository;
 import com.ravvy.gymtrack.endereco.entity.Endereco;
@@ -14,25 +15,11 @@ public class EnderecoService {
 
     private final EnderecoRepository enderecoRepository;
     private final EnderecoMapper enderecoMapper;
-
     public EnderecoService(
             EnderecoRepository enderecoRepository, EnderecoMapper enderecoMapper
     ) {
         this.enderecoRepository = enderecoRepository;
         this.enderecoMapper = enderecoMapper;
-    }
-
-    @Transactional
-    public EnderecoResponse save(
-            EnderecoCreateRequest request
-    ) {
-
-        Endereco endereco = enderecoMapper.toEntity(request);
-
-
-        Endereco enderecoSalvo = enderecoRepository.save(endereco);
-
-        return enderecoMapper.toResponse(enderecoSalvo);
     }
 
     @Transactional(readOnly = true)

@@ -1,6 +1,8 @@
 package com.ravvy.gymtrack.aluno.dto;
 
 import com.ravvy.gymtrack.aluno.enums.TipoSexoBiologico;
+import com.ravvy.gymtrack.endereco.dto.EnderecoCreateRequest;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -43,7 +45,8 @@ public record AlunoCreateRequest(
         String cpf,
 
         @NotNull
-        Long enderecoId,
+        @Valid
+        EnderecoCreateRequest endereco,
 
         Long professorId,
 

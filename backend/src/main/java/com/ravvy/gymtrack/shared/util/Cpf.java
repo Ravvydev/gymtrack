@@ -1,5 +1,6 @@
 package com.ravvy.gymtrack.shared.util;
 
+import com.ravvy.gymtrack.shared.exception.DadosInvalidosException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import lombok.Getter;
@@ -19,13 +20,13 @@ public class Cpf {
     public Cpf(String numero) {
 
         if (numero == null || numero.isBlank()) {
-            throw new IllegalArgumentException("CPF é obrigatório");
+            throw new DadosInvalidosException("CPF é obrigatório");
         }
 
         final String cpfNormalizado = numero.replaceAll("\\D", "");
 
         if (!isValid(cpfNormalizado)) {
-            throw new IllegalArgumentException("CPF inválido");
+            throw new DadosInvalidosException("CPF inválido");
         }
 
         this.numero = cpfNormalizado;

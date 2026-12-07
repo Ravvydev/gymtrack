@@ -1,7 +1,7 @@
 package com.ravvy.gymtrack.service;
 
 import com.ravvy.gymtrack.testes.classificacao.ClassificacaoImcService;
-import com.ravvy.gymtrack.shared.exception.RegraDeNegocioExeption;
+import com.ravvy.gymtrack.shared.exception.RegraDeNegocioExeception;
 import com.ravvy.gymtrack.avaliacao.enums.TipoClassificacao;
 import com.ravvy.gymtrack.aluno.enums.TipoSexoBiologico;
 import org.junit.jupiter.api.BeforeEach;
@@ -98,7 +98,7 @@ class ClassificacaoImcServiceTest {
     void deveLancarExcecaoQuandoSexoForNulo() {
 
         assertThrows(
-                RegraDeNegocioExeption.class,
+                RegraDeNegocioExeception.class,
                 () -> service.classificar(
                         null,
                         12,
@@ -111,7 +111,7 @@ class ClassificacaoImcServiceTest {
     void deveLancarExcecaoQuandoIdadeForInvalida() {
 
         assertThrows(
-                RegraDeNegocioExeption.class,
+                RegraDeNegocioExeception.class,
                 () -> service.classificar(
                         TipoSexoBiologico.MASCULINO,
                         18,
@@ -124,7 +124,7 @@ class ClassificacaoImcServiceTest {
     void deveLancarExcecaoQuandoImcForInvalido() {
 
         assertThrows(
-                RegraDeNegocioExeption.class,
+                RegraDeNegocioExeception.class,
                 () -> service.classificar(
                         TipoSexoBiologico.MASCULINO,
                         12,

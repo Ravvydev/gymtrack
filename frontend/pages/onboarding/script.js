@@ -483,7 +483,7 @@ document.addEventListener('DOMContentLoaded', () => {
         senha,
         telefone: telLimpo,
         cpf: cpfLimpo,
-        enderecoId: null,
+        endereco: enderecoPayload,
         professorId: profOpt && profOpt.dataset.numericId ? Number(profOpt.dataset.numericId) : null,
         instituicaoId: instNumericId
       };
@@ -567,7 +567,7 @@ document.addEventListener('DOMContentLoaded', () => {
         telefone: telLimpo,
         email,
         senha,
-        enderecoId: null,
+        endereco: enderecoPayload,
         instituicaoId: instNumericId
       };
 
@@ -603,7 +603,7 @@ document.addEventListener('DOMContentLoaded', () => {
         nome,
         rede: selectRede.value,
         responsavel: inputResp.value.trim() || null,
-        enderecoId: null,
+        endereco: enderecoPayload,
         telefone: telLimpo,
         email,
         senha

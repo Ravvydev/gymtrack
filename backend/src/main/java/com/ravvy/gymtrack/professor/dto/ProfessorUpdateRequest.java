@@ -1,11 +1,14 @@
 package com.ravvy.gymtrack.professor.dto;
 
 import com.ravvy.gymtrack.aluno.enums.TipoSexoBiologico;
+import com.ravvy.gymtrack.endereco.dto.EnderecoCreateRequest;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 
 import java.time.LocalDate;
 
 public record ProfessorUpdateRequest(
+
         @NotBlank
         @Size(min = 3, max = 100)
         String nome,
@@ -22,9 +25,7 @@ public record ProfessorUpdateRequest(
         String telefone,
 
         @NotNull
-        Long enderecoId,
-
-        @NotNull
-        Long instituicaoId
+        @Valid
+        EnderecoCreateRequest endereco
 ) {
 }

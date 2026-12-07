@@ -5,6 +5,7 @@ import com.ravvy.gymtrack.endereco.dto.EnderecoResponse;
 import com.ravvy.gymtrack.endereco.entity.Endereco;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel = "spring")
 public interface EnderecoMapper {
@@ -13,4 +14,10 @@ public interface EnderecoMapper {
 
     @Mapping(target = "id", ignore = true)
     Endereco toEntity(EnderecoCreateRequest request);
+
+    @Mapping(target = "id", ignore = true)
+    void updateEntity(
+            EnderecoCreateRequest request,
+            @MappingTarget Endereco endereco
+    );
 }

@@ -4,21 +4,27 @@ import com.ravvy.gymtrack.aluno.dto.AlunoCreateRequest;
 import com.ravvy.gymtrack.aluno.dto.AlunoResponse;
 import com.ravvy.gymtrack.aluno.dto.AlunoUpdateRequest;
 import com.ravvy.gymtrack.aluno.entity.Aluno;
-import com.ravvy.gymtrack.endereco.entity.Endereco;
+import com.ravvy.gymtrack.endereco.mapper.EnderecoMapper;
 import com.ravvy.gymtrack.instituicao.entity.Instituicao;
 import com.ravvy.gymtrack.professor.entity.Professor;
 import com.ravvy.gymtrack.shared.util.Cpf;
 import com.ravvy.gymtrack.shared.util.Email;
 import com.ravvy.gymtrack.shared.util.Telefone;
+import com.ravvy.gymtrack.usuario.entity.Usuario;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
+import org.mapstruct.Named;
 
-@Mapper(componentModel = "spring")
+@Mapper(
+        componentModel = "spring",
+        uses = EnderecoMapper.class
+)
 public interface AlunoMapper {
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "avaliacoes", ignore = true)
+
     @Mapping(source = "request.nome", target = "nome")
     @Mapping(source = "request.matricula", target = "matricula")
     @Mapping(source = "request.sexo", target = "sexo")
@@ -27,60 +33,60 @@ public interface AlunoMapper {
     @Mapping(source = "request.turno", target = "turno")
     @Mapping(source = "request.observacoes", target = "observacoes")
     @Mapping(target = "status", constant = "Ativo")
-    @Mapping(source = "endereco", target = "endereco")
+    @Mapping(source = "request.endereco", target = "endereco")
     @Mapping(source = "professor", target = "professor")
     @Mapping(source = "instituicao", target = "instituicao")
-    @Mapping(source = "request.telefone", target = "telefone")
     @Mapping(source = "cpf", target = "cpf")
+    @Mapping(source = "usuario", target = "usuario")
+
     @Mapping(
-            target = "email",
-            expression = "java(criarEmail(request.email()))"
+            source = "request.telefone",
+            target = "telefone",
+            qualifiedByName = "toTelefone"
     )
-    @Mapping(target = "senhaHash", ignore = true)
     Aluno toEntity(AlunoCreateRequest request,
-                   Endereco endereco,
                    Professor professor,
                    Instituicao instituicao,
-                   Cpf cpf);
+                   Cpf cpf,
+                   Usuario usuario);
 
-    @Mapping(source = "email.endereco", target = "email")
     @Mapping(source = "telefone.numero", target = "telefone")
     @Mapping(source = "endereco.localizacao", target = "endereco")
     @Mapping(source = "instituicao.nome", target = "instituicaoNome")
     @Mapping(source = "professor.nome", target = "professorNome")
+    @Mapping(source = "aluno.usuario.email", target = "email")
+    @Mapping(source = "usuario.papel", target = "papel")
     AlunoResponse toResponse(Aluno aluno);
 
     @Mapping(source = "request.nome", target = "nome")
-    @Mapping(source = "request.sexo", target = "sexo")
-    @Mapping(source = "request.telefone", target = "telefone")
-    @Mapping(source = "request.dataNascimento", target = "dataNascimento")
-    @Mapping(source = "professor", target = "professor")
-    @Mapping(source = "instituicao", target = "instituicao")
-    @Mapping(source = "endereco", target = "endereco")
-    /// Atributos que o mapStruct pode ignorar
+    @Mapping(
+            source = "request.telefone",
+            target = "telefone",
+            qualifiedByName = "toTelefone"
+    )
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "matricula", ignore = true)
     @Mapping(target = "turma", ignore = true)
     @Mapping(target = "turno", ignore = true)
     @Mapping(target = "status", ignore = true)
     @Mapping(target = "observacoes", ignore = true)
-    @Mapping(target = "email", ignore = true)
     @Mapping(target = "avaliacoes", ignore = true)
     @Mapping(target = "cpf", ignore = true)
-    @Mapping(target = "senhaHash", ignore = true)
+    @Mapping(target = "usuario", ignore = true)
+    @Mapping(target = "sexo", ignore = true)
+    @Mapping(target = "dataNascimento", ignore = true)
+    @Mapping(target = "professor", ignore = true)
+    @Mapping(target = "instituicao", ignore = true)
     void updateEntity(
             @MappingTarget Aluno aluno,
-            AlunoUpdateRequest request,
-            Endereco endereco,
-            Professor professor,
-            Instituicao instituicao);
+            AlunoUpdateRequest request);
 
+    default String EmailtoString(Email emailClass) {
+        return emailClass.toString();
+    }
+
+    @Named("toTelefone")
     default Telefone toTelefone(String numero) {
         return new Telefone(numero);
     }
-
-    default Email criarEmail(String email) {
-        return new Email(email);
-    }
-
 }

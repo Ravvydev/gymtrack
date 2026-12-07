@@ -1,5 +1,7 @@
 package com.ravvy.gymtrack.instituicao.dto;
 
+import com.ravvy.gymtrack.endereco.dto.EnderecoCreateRequest;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -15,7 +17,8 @@ public record InstituicaoCreateRequest(
         String responsavel,
 
         @NotNull
-        Long enderecoId,
+        @Valid
+        EnderecoCreateRequest endereco,
 
         @NotBlank
         String telefone,

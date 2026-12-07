@@ -19,7 +19,7 @@ public class Endereco {
     @Column(length = 100,  nullable = false)
     private String bairro;
 
-    @Column(length = 50,  nullable = false)
+    @Column(length = 50,  nullable = true)
     private String complemento;
 
     @Column(length = 100,  nullable = false)
@@ -38,13 +38,16 @@ public class Endereco {
     private String uf;
 
     public String getLocalizacao() {
-        return "Cidade: " + cidade +
+        String localizacao = "Cidade: " + cidade +
                 "\nUF: " + uf +
                 "\nCep: " + cep +
                 "\nRua: " + rua +
                 "\nBairro: " + bairro +
-                "\nNúmero: " + numeroCasa +
-                "\nComplemento: " + complemento;
+                "\nNúmero: " + numeroCasa;
+        if (complemento != null && !complemento.isBlank()) {
+            localizacao += "\nComplemento: " + complemento;
+        }
+        return localizacao;
     }
 
 }

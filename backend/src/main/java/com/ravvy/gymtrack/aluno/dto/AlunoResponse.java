@@ -1,6 +1,7 @@
 package com.ravvy.gymtrack.aluno.dto;
 
 import com.ravvy.gymtrack.aluno.enums.TipoSexoBiologico;
+import com.ravvy.gymtrack.usuario.enums.PapelUsuario;
 import jakarta.validation.constraints.NotBlank;
 
 import java.time.LocalDate;
@@ -16,6 +17,7 @@ public record AlunoResponse(
         String status,
         String observacoes,
         @NotBlank String email,
+        @NotBlank PapelUsuario papel,
         @NotBlank String telefone,
         @NotBlank String endereco,
         @NotBlank String instituicaoNome,

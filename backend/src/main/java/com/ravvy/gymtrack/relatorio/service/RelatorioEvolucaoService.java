@@ -6,7 +6,7 @@ import com.ravvy.gymtrack.avaliacao.entity.Avaliacao;
 import com.ravvy.gymtrack.avaliacao.repository.AvaliacaoRepository;
 import com.ravvy.gymtrack.relatorio.dto.EvolucaoAvaliacaoResponse;
 import com.ravvy.gymtrack.relatorio.dto.RelatorioEvolucaoResponse;
-import com.ravvy.gymtrack.shared.exception.RegraDeNegocioExeption;
+import com.ravvy.gymtrack.shared.exception.RegraDeNegocioExeception;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,13 +30,13 @@ public class RelatorioEvolucaoService {
     public RelatorioEvolucaoResponse buscarRelatorio(Long alunoId) {
 
         if (alunoId == null) {
-            throw new RegraDeNegocioExeption("O id não pode ser nulo");
+            throw new RegraDeNegocioExeception("O id não pode ser nulo");
         }
 
         Aluno aluno = alunoService.buscarPorId(alunoId);
 
         if (aluno.getInstituicao() == null || aluno.getProfessor() == null) {
-            throw new RegraDeNegocioExeption
+            throw new RegraDeNegocioExeception
                     ("O aluno precisa estar vinculado a um Professor e a uma instituição");
         }
 
@@ -44,7 +44,7 @@ public class RelatorioEvolucaoService {
                 .findByAlunoIdOrderByDataAvaliacaoAsc(alunoId);
 
         if (avaliacoesAluno.isEmpty()) {
-            throw new RegraDeNegocioExeption("O aluno precisa ter avaliações feitas");
+            throw new RegraDeNegocioExeception("O aluno precisa ter avaliações feitas");
         }
 
         LocalDate dataPrimeiraAvaliacao = avaliacoesAluno
@@ -53,7 +53,7 @@ public class RelatorioEvolucaoService {
                 .getLast().getDataAvaliacao();
 
         if (ChronoUnit.MONTHS.between(dataPrimeiraAvaliacao, dataUltimaAvaliacao) < 3) {
-            throw new RegraDeNegocioExeption("O aluno precisa ter 3 ou mais meses de avaliação");
+            throw new RegraDeNegocioExeception("O aluno precisa ter 3 ou mais meses de avaliação");
         }
 
         List<EvolucaoAvaliacaoResponse> evolucao = new ArrayList<>();
