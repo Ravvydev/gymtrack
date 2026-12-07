@@ -484,15 +484,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const classifIMC = GymTrack.classificarSaudePROESP('imc', m.imc, idade, sexo);
+    const profReg = GymTrack.getProfessores().find(p => p.id === (av.avaliadorId || aluno.professorId) || p.nome === (av.avaliadorNome || aluno.professorNome));
+    const nomeInstituicao = aluno.escola || av.escola || 'Instituição de Ensino';
+    const localInstituicao = (av.cidade && av.estado) ? `${av.cidade}/${av.estado} • Departamento de Educação Física` : 'Departamento de Educação Física';
+    const nomeProf = av.avaliadorNome || aluno.professorNome || 'Professor Responsável';
+    const crefProf = profReg && profReg.cref ? `CREF: ${profReg.cref}` : 'Docente de Educação Física';
 
     modalBody.innerHTML = `
       <div class="boletim-oficial-print" style="border: 2px solid #0f172a; padding: 20px; border-radius: 8px; background: #ffffff; color: #0f172a;">
         
-        <!-- Cabeçalho Institucional IFAL & PROESP-Br -->
+        <!-- Cabeçalho Institucional & PROESP-Br -->
         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 14px;">
           <div>
-            <h2 style="font-size: 16px; font-weight: 800; color: #0f172a; margin: 0; text-transform: uppercase;">Instituto Federal de Alagoas - IFAL</h2>
-            <span style="font-size: 12px; font-weight: 700; color: #1d4ed8;">Campus Palmeira dos Índios • Departamento de Educação Física</span>
+            <h2 style="font-size: 16px; font-weight: 800; color: #0f172a; margin: 0; text-transform: uppercase;">${nomeInstituicao}</h2>
+            <span style="font-size: 12px; font-weight: 700; color: #1d4ed8;">${localInstituicao}</span>
           </div>
           <div style="text-align: right;">
             <span style="background: #1d4ed8; color: #ffffff; padding: 4px 10px; font-size: 11px; font-weight: 800; border-radius: 4px; text-transform: uppercase;">
@@ -506,7 +511,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <h3 style="font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin: 0; color: #0f172a;">
             BOLETIM ESCOLAR INDIVIDUAL DE APTIDÃO FÍSICA E SAÚDE
           </h3>
-          <span style="font-size: 11.5px; color: #475569; font-weight: 600;">Ciclo Avaliativo: ${av.etiquetaCiclo || '2º Ciclo Semestral 2026'}</span>
+          <span style="font-size: 11.5px; color: #475569; font-weight: 600;">Ciclo Avaliativo: ${av.etiquetaCiclo || 'Avaliação Periódica'}</span>
         </div>
 
         <!-- Identificação do Estudante e Avaliador -->
@@ -516,12 +521,12 @@ document.addEventListener('DOMContentLoaded', () => {
             <div><strong>Matrícula:</strong> <span>${aluno.matricula || '-'}</span></div>
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 3px;">
-            <div><strong>Turma / Série:</strong> <span>${aluno.turma || '1º Ano Info'}</span></div>
-            <div><strong>Turno:</strong> <span>${aluno.turno || 'Manhã'}</span></div>
-            <div><strong>Idade / Sexo:</strong> <span>${idade} anos • ${sexo === 'M' ? 'Rapaz (M)' : 'Moça (F)'}</span></div>
+            <div><strong>Turma / Série:</strong> <span>${aluno.turma || '-'}</span></div>
+            <div><strong>Turno:</strong> <span>${aluno.turno || '-'}</span></div>
+            <div><strong>Idade / Sexo:</strong> <span>${idade} anos • ${sexo === 'M' ? 'Masculino (M)' : 'Feminino (F)'}</span></div>
           </div>
           <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-top: 3px;">
-            <div><strong>Professor Responsável:</strong> <span>${aluno.professorNome || 'Prof. Marcos André (CREF: 004512-G/AL)'}</span></div>
+            <div><strong>Professor Responsável:</strong> <span>${nomeProf}${profReg && profReg.cref ? ` (${crefProf})` : ''}</span></div>
             <div><strong>Data da Avaliação:</strong> <span>${formatarData(av.dataAvaliacao)}</span></div>
           </div>
         </div>
@@ -565,12 +570,12 @@ document.addEventListener('DOMContentLoaded', () => {
         <!-- 3. Parecer Pedagógico e Assinaturas Oficiais -->
         <div style="border-top: 1px dashed #cbd5e1; padding-top: 12px; margin-top: 14px;">
           <p style="font-size: 11.5px; color: #475569; margin-bottom: 24px; line-height: 1.5;">
-            <strong>Parecer do Docente:</strong> Avaliação realizada em conformidade com o Manual de Medidas e Testes PROESP-Br (UFRGS). Resultados arquivados no prontuário escolar para acompanhamento longitudinal da aptidão física e direcionamento das aulas de Educação Física Escolar.
+            <strong>Parecer do Docente:</strong> ${av.observacoes || 'Avaliação realizada em conformidade com o Manual de Medidas e Testes PROESP-Br (UFRGS) para acompanhamento longitudinal da aptidão física escolar.'}
           </p>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; text-align: center; font-size: 11.5px; color: #0f172a; margin-top: 28px;">
             <div style="border-top: 1px solid #0f172a; padding-top: 6px;">
-              <strong>${aluno.professorNome || 'Prof. Marcos André'}</strong><br>
-              <span>Docente de Educação Física • CREF 004512-G/AL</span>
+              <strong>${nomeProf}</strong><br>
+              <span>${crefProf}</span>
             </div>
             <div style="border-top: 1px solid #0f172a; padding-top: 6px;">
               <strong>Assinatura do Pai / Responsável Legal</strong><br>

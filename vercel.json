@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/",
-      "destination": "/frontend/pages/Dashboard/Dashboard.html"
+      "destination": "/frontend/pages/login/login.html"
     }
   ]
 }

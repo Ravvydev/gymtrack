@@ -24,11 +24,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const stats = GymTrack.getEstatisticas();
     const usuario = GymTrack.getUsuario();
 
+    if (usuario && usuario.nome && usuario.nome !== 'Usuário' && boasVindasTitulo) {
+      const primeiroNome = usuario.nome.split(' ')[0];
+      boasVindasTitulo.textContent = `Olá, ${primeiroNome}`;
+    } else if (boasVindasTitulo) {
+      boasVindasTitulo.textContent = 'Dashboard';
+    }
     if (usuario) {
-      if (usuario.nome && boasVindasTitulo) {
-        const primeiroNome = usuario.nome.split(' ')[0] || 'Professor';
-        boasVindasTitulo.textContent = `Olá, ${primeiroNome}!`;
-      }
       const headerName = document.querySelector('.user-info .name');
       const headerRole = document.querySelector('.user-info .role');
       if (headerName && usuario.nome) headerName.textContent = usuario.nome;
@@ -36,9 +38,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (statTotalAlunos) statTotalAlunos.textContent = stats.totalAlunos;
-    if (statZonaSaudavel) statZonaSaudavel.textContent = stats.saudaveisCount || stats.avaliacoesRealizadas;
-    if (statZonaRisco) statZonaRisco.textContent = stats.riscoCount || 0;
+    if (statZonaSaudavel) statZonaSaudavel.textContent = stats.saudaveisCount ?? 0;
+    if (statZonaRisco) statZonaRisco.textContent = stats.riscoCount ?? 0;
     if (statAvaliacoesFeitas) statAvaliacoesFeitas.textContent = stats.avaliacoesRealizadas;
+
+    const chartStatus = document.getElementById('dashboard-chart-status');
+    const chartWrapper = document.getElementById('dashboard-chart-wrapper');
+    if (chartStatus && chartWrapper) {
+      if (stats.avaliacoesRealizadas === 0) {
+        chartStatus.textContent = 'Sem dados';
+        chartStatus.className = 'badge badge-primary';
+        chartWrapper.innerHTML = `
+          <div style="width: 100%; text-align: center; padding: 34px 16px; color: var(--text-muted); font-size: 13.5px; background: #f8fafc; border-radius: 10px; border: 1px dashed var(--border-subtle);">
+            <i class="fa-solid fa-chart-line" style="font-size: 24px; opacity: 0.35; display: block; margin-bottom: 8px;"></i>
+            As métricas de evolução aparecerão aqui após a primeira avaliação.
+          </div>
+        `;
+      } else {
+        const emRisco = (stats.riscoCount || 0) > (stats.saudaveisCount || 0);
+        chartStatus.textContent = emRisco ? 'Atenção' : 'Adequado';
+        chartStatus.className = emRisco ? 'badge badge-risco' : 'badge badge-saudavel';
+      }
+    }
 
     // Tags de alunos recentes
     if (recentStudentsContainer) {
@@ -86,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
           tr.innerHTML = `
             <td>
               <div style="font-weight: 700; color: var(--text-primary);">${av.alunoNome}</div>
-              <small style="color: var(--text-muted);">${av.turma || 'Geral'}</small>
+              <small style="color: var(--text-muted);">${av.alunoTurma || av.turma || '-'}</small>
             </td>
             <td>${formatarData(av.dataAvaliacao)}</td>
             <td>${m.massaCorporal || '-'} kg / ${m.estatura || '-'} cm</td>

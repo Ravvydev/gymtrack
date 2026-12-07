@@ -90,8 +90,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Campos Passo 3
   const selectProfInst = document.getElementById('onb-prof-instituicao');
+  const wrapProfNovaInst = document.getElementById('wrap-prof-nova-inst');
+  const inputProfNovaInst = document.getElementById('onb-prof-nova-inst');
   const inputProfCref = document.getElementById('onb-prof-cref');
   const selectAlunoInst = document.getElementById('onb-aluno-instituicao');
+  const wrapAlunoNovaInst = document.getElementById('wrap-aluno-nova-inst');
+  const inputAlunoNovaInst = document.getElementById('onb-aluno-nova-inst');
   const selectAlunoProf = document.getElementById('onb-aluno-professor');
   const inputAlunoMat = document.getElementById('onb-aluno-matricula');
   const inputAlunoTurma = document.getElementById('onb-aluno-turma');
@@ -107,13 +111,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const inputNumero = document.getElementById('onb-numero');
   const inputComplemento = document.getElementById('onb-complemento');
 
-  // Popular selects escolares
+  function sincronizarCampoNovaInst(sel, wrap) {
+    if (!sel || !wrap) return;
+    wrap.classList.toggle('field-hidden', sel.value !== '__nova__');
+  }
+
+  // Popular selects escolares (suporta banco 100% zerado criando nova instituição)
   function carregarSelects() {
     if (!window.GymTrack) return;
     const instituicoes = window.GymTrack.getInstituicoes();
     const professores = window.GymTrack.getProfessores();
 
-    [selectProfInst, selectAlunoInst].forEach(sel => {
+    [
+      [selectProfInst, wrapProfNovaInst],
+      [selectAlunoInst, wrapAlunoNovaInst]
+    ].forEach(([sel, wrap]) => {
       if (!sel) return;
       sel.innerHTML = '<option value="">Selecione a instituição</option>';
       instituicoes.forEach((inst, idx) => {
@@ -124,11 +136,24 @@ document.addEventListener('DOMContentLoaded', () => {
         opt.textContent = inst.nome;
         sel.appendChild(opt);
       });
-      if (instituicoes.length === 1) sel.selectedIndex = 1;
+      const optNova = document.createElement('option');
+      optNova.value = '__nova__';
+      optNova.textContent = '+ Cadastrar nova instituição';
+      sel.appendChild(optNova);
+
+      if (instituicoes.length === 0) {
+        sel.value = '__nova__';
+      } else if (instituicoes.length === 1) {
+        sel.selectedIndex = 1;
+      }
+      sincronizarCampoNovaInst(sel, wrap);
+      sel.addEventListener('change', () => sincronizarCampoNovaInst(sel, wrap));
     });
 
     if (selectAlunoProf) {
-      selectAlunoProf.innerHTML = '<option value="">Selecione</option>';
+      selectAlunoProf.innerHTML = professores.length === 0
+        ? '<option value="">Nenhum professor cadastrado</option>'
+        : '<option value="">Selecione</option>';
       professores.forEach((prof, idx) => {
         const opt = document.createElement('option');
         opt.value = prof.id;
@@ -266,15 +291,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (currentStep === 3) {
-      if (selectedRole === 'professor' && !selectProfInst.value) {
-        showToast('Selecione a instituição.');
-        selectProfInst.focus();
-        return false;
+      if (selectedRole === 'professor') {
+        if (!selectProfInst.value) {
+          showToast('Selecione ou cadastre uma instituição.');
+          selectProfInst.focus();
+          return false;
+        }
+        if (selectProfInst.value === '__nova__' && !inputProfNovaInst.value.trim()) {
+          showToast('Informe o nome da instituição.');
+          inputProfNovaInst.focus();
+          return false;
+        }
       }
       if (selectedRole === 'aluno') {
         if (!selectAlunoInst.value) {
-          showToast('Selecione a instituição.');
+          showToast('Selecione ou cadastre sua instituição.');
           selectAlunoInst.focus();
+          return false;
+        }
+        if (selectAlunoInst.value === '__nova__' && !inputAlunoNovaInst.value.trim()) {
+          showToast('Informe o nome da sua instituição.');
+          inputAlunoNovaInst.focus();
           return false;
         }
         if (!inputAlunoMat.value.trim()) {
@@ -408,10 +445,31 @@ document.addEventListener('DOMContentLoaded', () => {
     let labelBotao = 'Entrar no GymTrack';
 
     if (selectedRole === 'aluno') {
-      const instOpt = selectAlunoInst.options[selectAlunoInst.selectedIndex];
+      let instIdLocal = selectAlunoInst.value;
+      let instNome = '';
+      let instNumericId = null;
+
+      if (instIdLocal === '__nova__') {
+        instNome = inputAlunoNovaInst.value.trim();
+        if (window.GymTrack && instNome) {
+          const criada = window.GymTrack.saveInstituicao({
+            nome: instNome,
+            rede: 'Pública',
+            cidade,
+            estado: uf,
+            endereco: enderecoPayload
+          });
+          instIdLocal = criada && criada.instituicao ? criada.instituicao.id : '';
+          instNumericId = window.GymTrack.getInstituicoes().length;
+        }
+      } else {
+        const instOpt = selectAlunoInst.options[selectAlunoInst.selectedIndex];
+        instNome = instOpt && instOpt.dataset.nome ? instOpt.dataset.nome : '';
+        instNumericId = instOpt && instOpt.dataset.numericId ? Number(instOpt.dataset.numericId) : null;
+      }
+
       const profOpt = selectAlunoProf.options[selectAlunoProf.selectedIndex];
-      const instNome = instOpt && instOpt.dataset.nome ? instOpt.dataset.nome : 'IFAL Campus Palmeira dos Índios';
-      const profNome = profOpt && profOpt.dataset.nome ? profOpt.dataset.nome : 'Prof. Marcos André';
+      const profNome = profOpt && profOpt.dataset.nome ? profOpt.dataset.nome : '';
 
       contaPayload = {
         nome,
@@ -427,7 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
         cpf: cpfLimpo,
         enderecoId: null,
         professorId: profOpt && profOpt.dataset.numericId ? Number(profOpt.dataset.numericId) : null,
-        instituicaoId: instOpt && instOpt.dataset.numericId ? Number(instOpt.dataset.numericId) : null
+        instituicaoId: instNumericId
       };
 
       const nasc = new Date(dataNascimento);
@@ -444,7 +502,7 @@ document.addEventListener('DOMContentLoaded', () => {
           dataNascimento,
           idade,
           sexo: sexoAbrev,
-          instituicaoId: selectAlunoInst.value,
+          instituicaoId: instIdLocal,
           escola: instNome,
           professorId: selectAlunoProf.value,
           professorNome: profNome,
@@ -459,12 +517,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         window.GymTrack.setUsuario({
           nome,
-          papel: `Estudante (${inputAlunoTurma.value.trim()} - ${instNome})`,
+          papel: `Estudante (${inputAlunoTurma.value.trim()}${instNome ? ` • ${instNome}` : ''})`,
           email,
           escola: instNome,
           cidade,
           estado: uf,
           tipo: 'aluno',
+          autenticado: true,
           onboardingConcluido: true,
           onboardingPendente: false
         });
@@ -473,8 +532,31 @@ document.addEventListener('DOMContentLoaded', () => {
       destino = '../AlunoPortal/portal-aluno.html';
       labelBotao = 'Abrir Portal do Estudante';
     } else if (selectedRole === 'professor') {
-      const instOpt = selectProfInst.options[selectProfInst.selectedIndex];
-      const instNome = instOpt && instOpt.dataset.nome ? instOpt.dataset.nome : 'IFAL Campus Palmeira dos Índios';
+      let instIdLocal = selectProfInst.value;
+      let instNome = '';
+      let instNumericId = null;
+
+      if (instIdLocal === '__nova__') {
+        instNome = inputProfNovaInst.value.trim();
+        if (window.GymTrack && instNome) {
+          const criada = window.GymTrack.saveInstituicao({
+            nome: instNome,
+            rede: 'Pública',
+            responsavel: nome,
+            telefone: telRaw,
+            email,
+            cidade,
+            estado: uf,
+            endereco: enderecoPayload
+          });
+          instIdLocal = criada && criada.instituicao ? criada.instituicao.id : '';
+          instNumericId = window.GymTrack.getInstituicoes().length;
+        }
+      } else {
+        const instOpt = selectProfInst.options[selectProfInst.selectedIndex];
+        instNome = instOpt && instOpt.dataset.nome ? instOpt.dataset.nome : '';
+        instNumericId = instOpt && instOpt.dataset.numericId ? Number(instOpt.dataset.numericId) : null;
+      }
 
       contaPayload = {
         nome,
@@ -486,7 +568,7 @@ document.addEventListener('DOMContentLoaded', () => {
         email,
         senha,
         enderecoId: null,
-        instituicaoId: instOpt && instOpt.dataset.numericId ? Number(instOpt.dataset.numericId) : null
+        instituicaoId: instNumericId
       };
 
       if (window.GymTrack) {
@@ -498,19 +580,20 @@ document.addEventListener('DOMContentLoaded', () => {
           sexo: sexoAbrev,
           email,
           telefone: telRaw,
-          instituicaoId: selectProfInst.value,
+          instituicaoId: instIdLocal,
           instituicaoNome: instNome,
           endereco: enderecoPayload
         });
         window.GymTrack.setUsuario({
           nome,
-          papel: `Professor de Educação Física (${instNome})`,
+          papel: `Professor${instNome ? ` • ${instNome}` : ''}`,
           email,
           escola: instNome,
           cidade,
           estado: uf,
           cref: inputProfCref.value.trim(),
           tipo: 'professor',
+          autenticado: true,
           onboardingConcluido: true,
           onboardingPendente: false
         });
@@ -545,6 +628,7 @@ document.addEventListener('DOMContentLoaded', () => {
           cidade,
           estado: uf,
           tipo: 'professor',
+          autenticado: true,
           onboardingConcluido: true,
           onboardingPendente: false
         });

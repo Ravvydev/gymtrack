@@ -28,9 +28,9 @@ const server = http.createServer((req, res) => {
   // Tratar URL e remover query string
   let parsedUrl = req.url.split('?')[0];
 
-  // Se for raiz, redirecionar para a landing/dashboard
+  // Se for raiz, redirecionar para a tela de login (pronto para uso real)
   if (parsedUrl === '/' || parsedUrl === '') {
-    res.writeHead(302, { 'Location': '/frontend/pages/Dashboard/Dashboard.html' });
+    res.writeHead(302, { 'Location': '/frontend/pages/login/login.html' });
     res.end();
     return;
   }

@@ -3,7 +3,7 @@
  * Padrão PROESP-Br / UFRGS / CNPq
  */
 
-const CACHE_NAME = 'gymtrack-offline-v6';
+const CACHE_NAME = 'gymtrack-offline-v7';
 
 const STATIC_ASSETS = [
   '/',

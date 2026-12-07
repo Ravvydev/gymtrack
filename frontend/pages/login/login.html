@@ -182,27 +182,34 @@
         showToast(`Conectando com ${provedor}...`, 'success');
 
         setTimeout(() => {
-          if (window.GymTrack) {
-            const usuarioAtual = window.GymTrack.getUsuario();
-            if (!usuarioAtual || !usuarioAtual.email) {
+          const usuarioAtual = window.GymTrack ? window.GymTrack.getUsuario() : null;
+          const jaTemPerfil = usuarioAtual && usuarioAtual.autenticado && usuarioAtual.onboardingConcluido;
+
+          if (!jaTemPerfil) {
+            const cred = {
+              provedor: provedor.toLowerCase(),
+              email: provedor === 'Apple' ? 'usuario.apple@icloud.com' : 'usuario.google@gmail.com',
+              senha: null,
+              criadoEm: new Date().toISOString()
+            };
+            sessionStorage.setItem('gymtrack_cadastro_pendente', JSON.stringify(cred));
+            if (window.GymTrack) {
               window.GymTrack.setUsuario({
-                nome: 'Prof. Marcos André',
-                papel: 'Professor de Educação Física (IFAL Palmeira dos Índios)',
-                email: 'marcos.andre@ifal.edu.br',
-                escola: 'Instituto Federal de Alagoas - IFAL Campus Palmeira dos Índios',
-                cidade: 'Palmeira dos Índios',
-                estado: 'AL',
-                tipo: 'professor',
-                provedor: provedor.toLowerCase(),
-                onboardingConcluido: true
+                email: cred.email,
+                provedor: cred.provedor,
+                autenticado: true,
+                onboardingConcluido: false,
+                onboardingPendente: true
               });
             }
+            window.location.href = '../onboarding/index.html?novo=true';
+            return;
           }
-          const usuario = window.GymTrack ? window.GymTrack.getUsuario() : null;
-          window.location.href = usuario && usuario.tipo === 'aluno'
+
+          window.location.href = usuarioAtual.tipo === 'aluno'
             ? '../AlunoPortal/portal-aluno.html'
             : '../Dashboard/Dashboard.html';
-        }, 650);
+        }, 600);
       }
 
       btnApple.addEventListener('click', () => entrarComProvedor('Apple'));
@@ -224,32 +231,87 @@
 
         setTimeout(() => {
           const emailLower = email.toLowerCase();
-          let isAluno = emailLower.includes('aluno') || emailLower.includes('gabriel') || emailLower.includes('lucas') || emailLower.includes('mariana');
 
           if (window.GymTrack) {
             const alunoEncontrado = window.GymTrack.getAlunos().find(
               a => a.email && a.email.toLowerCase() === emailLower
             );
-            if (alunoEncontrado) isAluno = true;
+            const profEncontrado = window.GymTrack.getProfessores().find(
+              p => p.email && p.email.toLowerCase() === emailLower
+            );
+            const instEncontrada = window.GymTrack.getInstituicoes().find(
+              i => i.email && i.email.toLowerCase() === emailLower
+            );
 
+            if (alunoEncontrado) {
+              window.GymTrack.setUsuario({
+                nome: alunoEncontrado.nome,
+                papel: `Estudante${alunoEncontrado.turma ? ` (${alunoEncontrado.turma})` : ''}`,
+                email: alunoEncontrado.email,
+                escola: alunoEncontrado.escola || '',
+                tipo: 'aluno',
+                autenticado: true,
+                onboardingConcluido: true
+              });
+              window.location.href = '../AlunoPortal/portal-aluno.html';
+              return;
+            }
+
+            if (profEncontrado) {
+              window.GymTrack.setUsuario({
+                nome: profEncontrado.nome,
+                papel: `Professor${profEncontrado.instituicaoNome ? ` • ${profEncontrado.instituicaoNome}` : ''}`,
+                email: profEncontrado.email,
+                escola: profEncontrado.instituicaoNome || '',
+                cref: profEncontrado.cref || '',
+                tipo: 'professor',
+                autenticado: true,
+                onboardingConcluido: true
+              });
+              window.location.href = '../Dashboard/Dashboard.html';
+              return;
+            }
+
+            if (instEncontrada) {
+              window.GymTrack.setUsuario({
+                nome: instEncontrada.nome,
+                papel: `Instituição (${instEncontrada.rede || 'Ensino'})`,
+                email: instEncontrada.email,
+                escola: instEncontrada.nome,
+                cidade: instEncontrada.cidade || '',
+                estado: instEncontrada.estado || '',
+                tipo: 'professor',
+                autenticado: true,
+                onboardingConcluido: true
+              });
+              window.location.href = '../Dashboard/Dashboard.html';
+              return;
+            }
+
+            // Se ainda não existe conta local com este e-mail, inicia completar perfil
+            sessionStorage.setItem('gymtrack_cadastro_pendente', JSON.stringify({
+              provedor: 'email',
+              email: emailLower,
+              senha,
+              criadoEm: new Date().toISOString()
+            }));
             window.GymTrack.setUsuario({
-              nome: isAluno ? (alunoEncontrado ? alunoEncontrado.nome : 'Gabriel Torres de Lima') : 'Prof. Marcos André',
-              papel: isAluno
-                ? `Estudante (${alunoEncontrado && alunoEncontrado.turma ? alunoEncontrado.turma : '1º Ano Info'} - IFAL)`
-                : 'Professor de Educação Física (IFAL Palmeira dos Índios)',
-              email: email,
-              escola: alunoEncontrado && alunoEncontrado.escola
-                ? alunoEncontrado.escola
-                : 'Instituto Federal de Alagoas - IFAL Campus Palmeira dos Índios',
-              cidade: 'Palmeira dos Índios',
-              estado: 'AL',
-              tipo: isAluno ? 'aluno' : 'professor',
-              onboardingConcluido: true
+              nome: emailLower.split('@')[0],
+              papel: 'GymTrack',
+              email: emailLower,
+              autenticado: true,
+              onboardingConcluido: false,
+              onboardingPendente: true
             });
+            showToast('Complete seu perfil para começar.', 'success');
+            setTimeout(() => {
+              window.location.href = '../onboarding/index.html?novo=true';
+            }, 500);
+            return;
           }
 
-          window.location.href = isAluno ? '../AlunoPortal/portal-aluno.html' : '../Dashboard/Dashboard.html';
-        }, 550);
+          window.location.href = '../Dashboard/Dashboard.html';
+        }, 500);
       });
 
       // Modais de Privacidade e Termos

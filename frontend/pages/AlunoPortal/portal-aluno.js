@@ -18,18 +18,37 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
   if (!alunoAtual) {
-    alunoAtual = todosAlunos.find(a => a.id === 'aluno-ifal-1') || todosAlunos[0];
+    alunoAtual = todosAlunos[0] || null;
   }
 
-  if (!alunoAtual) return;
+  if (!alunoAtual) {
+    document.getElementById('hero-nome').textContent = (usuario && usuario.nome && usuario.nome !== 'Usuário') ? usuario.nome : 'Nenhum estudante cadastrado';
+    document.getElementById('hero-subtitle').textContent = 'Cadastre um estudante ou complete seu perfil para visualizar resultados.';
+    document.getElementById('badge-status-saude').textContent = 'Sem dados';
+    document.getElementById('badge-status-saude').className = 'badge badge-primary';
+    document.getElementById('zone-banner').className = 'health-banner-zone';
+    document.getElementById('zone-icon').className = 'fa-solid fa-clock icon-zone';
+    document.getElementById('zone-title').textContent = 'Nenhuma avaliação registrada';
+    document.getElementById('zone-text').textContent = 'Assim que seu professor registrar sua avaliação física PROESP-Br, seus indicadores aparecerão aqui.';
+    document.getElementById('evolution-card').style.display = 'none';
+    const cycleTag = document.getElementById('test-cycle-tag');
+    if (cycleTag) cycleTag.textContent = 'Sem avaliações';
+    document.getElementById('tests-list-container').innerHTML = `
+      <p style="text-align: center; color: var(--text-muted); padding: 24px 0; font-size: 13.5px;">
+        Nenhum teste motor registrado ainda.
+      </p>
+    `;
+    return;
+  }
 
   // 2. Preencher dados de identificação do Aluno
   document.getElementById('hero-nome').textContent = alunoAtual.nome;
+  document.getElementById('hero-subtitle').textContent = alunoAtual.escola || 'Instituição não informada';
   document.getElementById('hero-avatar').textContent = getIniciais(alunoAtual.nome);
-  document.getElementById('hero-matricula').innerHTML = `<i class="fa-solid fa-id-card"></i> Matrícula: ${alunoAtual.matricula}`;
-  document.getElementById('hero-turma').innerHTML = `<i class="fa-solid fa-users"></i> ${alunoAtual.turma || 'Turma não inf.'} (${alunoAtual.turno || 'Manhã'})`;
-  document.getElementById('hero-professor').innerHTML = `<i class="fa-solid fa-chalkboard-user"></i> ${alunoAtual.professorNome || 'Prof. Marcos André'}`;
-  document.getElementById('header-student-turma').innerHTML = `<i class="fa-solid fa-graduation-cap"></i> ${alunoAtual.turma || 'IFAL'}`;
+  document.getElementById('hero-matricula').innerHTML = `<i class="fa-solid fa-id-card"></i> Matrícula: ${alunoAtual.matricula || '-'}`;
+  document.getElementById('hero-turma').innerHTML = `<i class="fa-solid fa-users"></i> ${alunoAtual.turma || 'Turma não inf.'} (${alunoAtual.turno || '-'})`;
+  document.getElementById('hero-professor').innerHTML = `<i class="fa-solid fa-chalkboard-user"></i> ${alunoAtual.professorNome || 'Professor não informado'}`;
+  document.getElementById('header-student-turma').innerHTML = `<i class="fa-solid fa-graduation-cap"></i> ${alunoAtual.turma || 'Estudante'}`;
 
   // 3. Buscar avaliações deste Aluno
   const avaliacoes = window.GymTrack.getAvaliacoesPorAluno(alunoAtual.id);
@@ -70,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
       zoneBanner.className = 'health-banner-zone risco';
       zoneIcon.className = 'fa-solid fa-triangle-exclamation icon-zone';
       zoneTitle.textContent = 'Atenção aos Indicadores de Saúde';
-      zoneText.textContent = `Seu IMC atual (${m.imc} kg/m²) está fora do ponto de corte recomendado. Converse com o Prof. Marcos André para orientações de atividades físicas.`;
+      zoneText.textContent = `Seu IMC atual (${m.imc} kg/m²) está fora do ponto de corte recomendado. Converse com ${alunoAtual.professorNome || 'seu professor'} para orientações de atividades físicas.`;
     }
 
     // 5. Preencher os 7 Testes Motores
@@ -86,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (totalAvaliacoes >= 2) {
       evolutionCard.style.display = 'flex';
       evolutionDesc.innerHTML = `
-        Você possui <strong>${totalAvaliacoes} avaliações físicas registradas</strong>. Comparando o 1º Ciclo (${formatarData(avalAntiga.dataAvaliacao)}) com o 2º Ciclo (${formatarData(avalRecente.dataAvaliacao)}), você manteve-se em plena Zona Saudável e melhorou suas marcas nas capacidades físicas sob orientação do Prof. Marcos André.
+        Você possui <strong>${totalAvaliacoes} avaliações físicas registradas</strong> (${formatarData(avalAntiga.dataAvaliacao)} até ${formatarData(avalRecente.dataAvaliacao)}). Abra sua ficha oficial para conferir o histórico detalhado.
       `;
     } else if (totalAvaliacoes === 1) {
       evolutionCard.style.display = 'flex';
@@ -110,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('zone-banner').className = 'health-banner-zone';
     document.getElementById('zone-icon').className = 'fa-solid fa-clock icon-zone';
     document.getElementById('zone-title').textContent = 'Nenhuma avaliação realizada ainda';
-    document.getElementById('zone-text').textContent = 'O Prof. Marcos André em breve registrará sua primeira bateria de testes PROESP-Br no campus.';
+    document.getElementById('zone-text').textContent = `${alunoAtual.professorNome || 'Seu professor'} em breve registrará sua primeira bateria de testes PROESP-Br.`;
     document.getElementById('evolution-card').style.display = 'none';
     document.getElementById('tests-list-container').innerHTML = `
       <p style="text-align: center; color: var(--text-muted); padding: 24px 0; font-size: 13.5px;">
@@ -206,12 +225,28 @@ document.addEventListener('DOMContentLoaded', () => {
     const idade = aval.alunoIdade || aluno.idade || 16;
     const sexo = aval.alunoSexo || aluno.sexo || 'M';
 
+    const profReg = window.GymTrack.getProfessores().find(p => p.id === (aval.avaliadorId || aluno.professorId) || p.nome === (aval.avaliadorNome || aluno.professorNome));
+    const nomeProf = aval.avaliadorNome || aluno.professorNome || 'Professor Responsável';
+    const crefTexto = profReg && profReg.cref ? `CREF: ${profReg.cref}` : 'Docente de Educação Física';
+
+    const elInst = document.getElementById('bol-instituicao');
+    const elInstSub = document.getElementById('bol-inst-sub');
+    const elParecer = document.getElementById('bol-parecer');
+    const elAssProf = document.getElementById('bol-assinatura-prof');
+    const elAssCref = document.getElementById('bol-assinatura-cref');
+
+    if (elInst) elInst.textContent = aluno.escola || aval.escola || 'Instituição de Ensino';
+    if (elInstSub) elInstSub.textContent = (aval.cidade && aval.estado) ? `${aval.cidade}/${aval.estado} • Departamento de Educação Física` : 'Departamento de Educação Física';
+    if (elParecer) elParecer.innerHTML = `<strong>Parecer do Docente:</strong> ${aval.observacoes || 'Avaliação realizada em conformidade com o Manual de Medidas e Testes PROESP-Br (UFRGS).'}`;
+    if (elAssProf) elAssProf.textContent = nomeProf;
+    if (elAssCref) elAssCref.textContent = crefTexto;
+
     document.getElementById('bol-nome').textContent = aluno.nome;
-    document.getElementById('bol-matricula').textContent = aluno.matricula;
+    document.getElementById('bol-matricula').textContent = aluno.matricula || '-';
     document.getElementById('bol-turma').textContent = aluno.turma || '-';
-    document.getElementById('bol-turno').textContent = aluno.turno || 'Manhã';
-    document.getElementById('bol-idade-sexo').textContent = `${idade} anos • ${sexo === 'M' ? 'Rapaz (M)' : 'Moça (F)'}`;
-    document.getElementById('bol-prof').textContent = `${aval.avaliadorNome || aluno.professorNome || 'Prof. Marcos André'} (CREF: 004512-G/AL)`;
+    document.getElementById('bol-turno').textContent = aluno.turno || '-';
+    document.getElementById('bol-idade-sexo').textContent = `${idade} anos • ${sexo === 'M' ? 'Masculino (M)' : 'Feminino (F)'}`;
+    document.getElementById('bol-prof').textContent = `${nomeProf}${profReg && profReg.cref ? ` (${crefTexto})` : ''}`;
     document.getElementById('bol-data').textContent = formatarData(aval.dataAvaliacao);
 
     // Antropometria

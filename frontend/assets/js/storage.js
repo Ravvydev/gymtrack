@@ -82,222 +82,36 @@ const TABELA_PROESP_PERCENTIS = {
   }
 };
 
-// Dados de Alunos - Exclusivo para Testes e Demonstração (IFAL Campus Palmeira dos Índios)
-const DADOS_INICIAIS_ALUNOS = [
-  {
-    id: 'aluno-ifal-1',
-    nome: 'Gabriel Torres de Lima',
-    cpf: '789.012.345-67',
-    matricula: '2026-IFAL-001',
-    dataNascimento: '2010-03-20',
-    idade: 16,
-    sexo: 'M',
-    instituicaoId: 'inst-ifal-palmeira',
-    escola: 'Instituto Federal de Alagoas - IFAL Campus Palmeira dos Índios',
-    professorId: 'prof-marcos-andre',
-    professorNome: 'Prof. Marcos André',
-    turma: '1º Ano Info',
-    turno: 'Manhã',
-    email: 'gabriel.torres@ifal.edu.br',
-    telefone: '(82) 99123-4567',
-    observacoes: 'Apto para atividades físicas intensas. Pratica futsal e corrida.',
-    status: 'Ativo',
-    dataCadastro: '2026-02-15'
-  },
-  {
-    id: 'aluno-ifal-2',
-    nome: 'Mariana Duarte Barros',
-    cpf: '890.123.456-78',
-    matricula: '2026-IFAL-002',
-    dataNascimento: '2011-09-14',
-    idade: 15,
-    sexo: 'F',
-    instituicaoId: 'inst-ifal-palmeira',
-    escola: 'Instituto Federal de Alagoas - IFAL Campus Palmeira dos Índios',
-    professorId: 'prof-marcos-andre',
-    professorNome: 'Prof. Marcos André',
-    turma: '2º Ano Info',
-    turno: 'Manhã',
-    email: 'mariana.barros@ifal.edu.br',
-    telefone: '(82) 99234-5678',
-    observacoes: 'Excelente flexibilidade e resistência cardiorrespiratória.',
-    status: 'Ativo',
-    dataCadastro: '2026-02-18'
-  },
-  {
-    id: 'aluno-ifal-3',
-    nome: 'Lucas Vinicius Cavalcante',
-    cpf: '901.234.567-89',
-    matricula: '2026-IFAL-003',
-    dataNascimento: '2010-11-05',
-    idade: 16,
-    sexo: 'M',
-    instituicaoId: 'inst-ifal-palmeira',
-    escola: 'Instituto Federal de Alagoas - IFAL Campus Palmeira dos Índios',
-    professorId: 'prof-marcos-andre',
-    professorNome: 'Prof. Marcos André',
-    turma: '1º Ano Eletro',
-    turno: 'Tarde',
-    email: 'lucas.vinicius@ifal.edu.br',
-    telefone: '(82) 99345-6789',
-    observacoes: 'Estudante novo no campus. Sem avaliações físicas registradas (ideal para testar novo cadastro).',
-    status: 'Ativo',
-    dataCadastro: '2026-03-01'
-  }
-];
+// Dados iniciais zerados (pronto para uso real / apresentação limpa)
+const DADOS_INICIAIS_ALUNOS = [];
 
-// Dados Iniciais de Instituições de Ensino (RF03)
-const DADOS_INICIAIS_INSTITUICOES = [
-  {
-    id: 'inst-ifal-palmeira',
-    nome: 'Instituto Federal de Alagoas - IFAL Campus Palmeira dos Índios',
-    rede: 'Rede Federal',
-    cidade: 'Palmeira dos Índios',
-    estado: 'AL',
-    responsavel: 'Prof. Marcos André',
-    telefone: '(82) 3421-2345',
-    email: 'palmeira@ifal.edu.br',
-    totalAlunos: 580,
-    turmas: ['1º Ano Info', '2º Ano Info', '3º Ano Info', '1º Ano Eletro']
-  }
-];
+const DADOS_INICIAIS_INSTITUICOES = [];
 
-// Dados Iniciais de Professores / Avaliadores (RF02)
-const DADOS_INICIAIS_PROFESSORES = [
-  {
-    id: 'prof-marcos-andre',
-    nome: 'Prof. Marcos André',
-    cpf: '567.890.123-45',
-    email: 'marcos.andre@ifal.edu.br',
-    cref: '004512-G/AL',
-    instituicaoId: 'inst-ifal-palmeira',
-    instituicaoNome: 'Instituto Federal de Alagoas - IFAL Campus Palmeira dos Índios',
-    telefone: '(82) 99876-5432',
-    status: 'Ativo',
-    dataCadastro: '2026-02-01'
-  }
-];
+const DADOS_INICIAIS_PROFESSORES = [];
 
-// Dados Iniciais de Avaliações (Longitudinais para comparação imediata no IFAL)
-const DADOS_INICIAIS_AVALIACOES = [
-  // GABRIEL TORRES (IFAL Palmeira dos Índios) - Avaliação 1 (Diagnóstica)
-  {
-    id: 'aval-ifal-1',
-    alunoId: 'aluno-ifal-1',
-    alunoNome: 'Gabriel Torres de Lima',
-    alunoIdade: 16,
-    alunoSexo: 'M',
-    avaliadorId: 'prof-marcos-andre',
-    avaliadorNome: 'Prof. Marcos André',
-    cidade: 'Palmeira dos Índios',
-    estado: 'AL',
-    instituicaoId: 'inst-ifal-palmeira',
-    dataAvaliacao: '2026-03-02',
-    etiquetaCiclo: '1º Ciclo (Diagnóstica / Início do Ano)',
-    medidas: {
-      massaCorporal: 62.0,
-      estatura: 172.0,
-      envergadura: 174.0,
-      perimetroCintura: 72.0,
-      imc: 20.96,
-      relacaoCinturaEstatura: 0.42
-    },
-    testes: {
-      corrida6min: { t1: 1180, t2: 1220, melhor: 1220, tentativaVencedora: 2, unidade: 'm', tipo: 'maior' },
-      abdominais1min: { t1: 42, t2: 45, melhor: 45, tentativaVencedora: 2, unidade: 'reps', tipo: 'maior' },
-      corrida20m: { t1: 3.42, t2: 3.35, melhor: 3.35, tentativaVencedora: 2, unidade: 's', tipo: 'menor' },
-      sentarAlcancar: { t1: 32.0, t2: 35.5, melhor: 35.5, tentativaVencedora: 2, unidade: 'cm', tipo: 'maior' },
-      arremessoMedBall: { t1: 440.0, t2: 475.0, melhor: 475.0, tentativaVencedora: 2, unidade: 'cm', tipo: 'maior' },
-      saltoHorizontal: { t1: 195.0, t2: 205.0, melhor: 205.0, tentativaVencedora: 2, unidade: 'cm', tipo: 'maior' },
-      testeQuadrado: { t1: 5.40, t2: 5.25, melhor: 5.25, tentativaVencedora: 2, unidade: 's', tipo: 'menor' }
-    },
-    observacoes: 'Excelente aptidão física no IFAL Campus Palmeira dos Índios. Destaque em corrida e agilidade.'
-  },
-  // GABRIEL TORRES (IFAL Palmeira dos Índios) - Avaliação 2 (Semestral com Evolução)
-  {
-    id: 'aval-ifal-2',
-    alunoId: 'aluno-ifal-1',
-    alunoNome: 'Gabriel Torres de Lima',
-    alunoIdade: 16,
-    alunoSexo: 'M',
-    avaliadorId: 'prof-marcos-andre',
-    avaliadorNome: 'Prof. Marcos André',
-    cidade: 'Palmeira dos Índios',
-    estado: 'AL',
-    instituicaoId: 'inst-ifal-palmeira',
-    dataAvaliacao: '2026-08-10',
-    etiquetaCiclo: '2º Ciclo (Semestral / Meio do Ano)',
-    medidas: {
-      massaCorporal: 63.5,
-      estatura: 173.5,
-      envergadura: 175.5,
-      perimetroCintura: 71.5,
-      imc: 21.10,
-      relacaoCinturaEstatura: 0.41
-    },
-    testes: {
-      corrida6min: { t1: 1240, t2: 1290, melhor: 1290, tentativaVencedora: 2, unidade: 'm', tipo: 'maior' },
-      abdominais1min: { t1: 46, t2: 49, melhor: 49, tentativaVencedora: 2, unidade: 'reps', tipo: 'maior' },
-      corrida20m: { t1: 3.32, t2: 3.25, melhor: 3.25, tentativaVencedora: 2, unidade: 's', tipo: 'menor' },
-      sentarAlcancar: { t1: 36.0, t2: 38.0, melhor: 38.0, tentativaVencedora: 2, unidade: 'cm', tipo: 'maior' },
-      arremessoMedBall: { t1: 480.0, t2: 510.0, melhor: 510.0, tentativaVencedora: 2, unidade: 'cm', tipo: 'maior' },
-      saltoHorizontal: { t1: 208.0, t2: 218.0, melhor: 218.0, tentativaVencedora: 2, unidade: 'cm', tipo: 'maior' },
-      testeQuadrado: { t1: 5.20, t2: 5.08, melhor: 5.08, tentativaVencedora: 2, unidade: 's', tipo: 'menor' }
-    },
-    observacoes: 'Evolução consistente em todas as 7 capacidades motoras após treinos orientados pelo Prof. Marcos André.'
-  },
-  // MARIANA DUARTE (IFAL Palmeira dos Índios) - Avaliação 1
-  {
-    id: 'aval-ifal-3',
-    alunoId: 'aluno-ifal-2',
-    alunoNome: 'Mariana Duarte Barros',
-    alunoIdade: 15,
-    alunoSexo: 'F',
-    avaliadorId: 'prof-marcos-andre',
-    avaliadorNome: 'Prof. Marcos André',
-    cidade: 'Palmeira dos Índios',
-    estado: 'AL',
-    instituicaoId: 'inst-ifal-palmeira',
-    dataAvaliacao: '2026-03-05',
-    etiquetaCiclo: '1º Ciclo (Diagnóstica / Início do Ano)',
-    medidas: {
-      massaCorporal: 49.0,
-      estatura: 161.0,
-      envergadura: 162.0,
-      perimetroCintura: 64.0,
-      imc: 18.9,
-      relacaoCinturaEstatura: 0.40
-    },
-    testes: {
-      corrida6min: { t1: 1040, t2: 1080, melhor: 1080, tentativaVencedora: 2, unidade: 'm', tipo: 'maior' },
-      abdominais1min: { t1: 32, t2: 36, melhor: 36, tentativaVencedora: 2, unidade: 'reps', tipo: 'maior' },
-      corrida20m: { t1: 4.15, t2: 4.05, melhor: 4.05, tentativaVencedora: 2, unidade: 's', tipo: 'menor' },
-      sentarAlcancar: { t1: 40.0, t2: 43.0, melhor: 43.0, tentativaVencedora: 2, unidade: 'cm', tipo: 'maior' },
-      arremessoMedBall: { t1: 320.0, t2: 345.0, melhor: 345.0, tentativaVencedora: 2, unidade: 'cm', tipo: 'maior' },
-      saltoHorizontal: { t1: 152.0, t2: 160.0, melhor: 160.0, tentativaVencedora: 2, unidade: 'cm', tipo: 'maior' },
-      testeQuadrado: { t1: 6.10, t2: 5.92, melhor: 5.92, tentativaVencedora: 2, unidade: 's', tipo: 'menor' }
-    },
-    observacoes: 'Excelente flexibilidade e resistência cardiorrespiratória em plena Zona Saudável.'
-  }
-];
+const DADOS_INICIAIS_AVALIACOES = [];
+
+const USUARIO_PADRAO_NEUTRO = {
+  nome: 'Usuário',
+  papel: 'GymTrack',
+  email: '',
+  escola: '',
+  cidade: '',
+  estado: '',
+  tipo: 'professor',
+  autenticado: false
+};
 
 const GymTrack = {
   init() {
-    // Versão de sincronização para garantir apenas os dados oficiais de teste do IFAL Palmeira dos Índios
-    const VERSAO_LIMPEZA = 'gymtrack_v_clean_ifal_2026_v1';
+    // Versão limpa: garante que dados antigos de teste sejam zerados ao abrir o sistema
+    const VERSAO_LIMPEZA = 'gymtrack_v_zerado_producao_2026_v1';
     if (localStorage.getItem(VERSAO_LIMPEZA) !== 'true') {
       localStorage.setItem(GYMTRACK_STORAGE_KEYS.ALUNOS, JSON.stringify(DADOS_INICIAIS_ALUNOS));
       localStorage.setItem(GYMTRACK_STORAGE_KEYS.AVALIACOES, JSON.stringify(DADOS_INICIAIS_AVALIACOES));
       localStorage.setItem(GYMTRACK_STORAGE_KEYS.INSTITUICOES, JSON.stringify(DADOS_INICIAIS_INSTITUICOES));
       localStorage.setItem(GYMTRACK_STORAGE_KEYS.PROFESSORES, JSON.stringify(DADOS_INICIAIS_PROFESSORES));
-      localStorage.setItem(GYMTRACK_STORAGE_KEYS.USUARIO_ATUAL, JSON.stringify({
-        nome: 'Prof. Marcos André',
-        papel: 'Professor de Educação Física (IFAL Palmeira dos Índios)',
-        escola: 'Instituto Federal de Alagoas - IFAL Campus Palmeira dos Índios',
-        cidade: 'Palmeira dos Índios',
-        estado: 'AL',
-        tipo: 'professor'
-      }));
+      localStorage.setItem(GYMTRACK_STORAGE_KEYS.USUARIO_ATUAL, JSON.stringify(USUARIO_PADRAO_NEUTRO));
       localStorage.setItem(VERSAO_LIMPEZA, 'true');
     }
 
@@ -314,14 +128,7 @@ const GymTrack = {
       localStorage.setItem(GYMTRACK_STORAGE_KEYS.PROFESSORES, JSON.stringify(DADOS_INICIAIS_PROFESSORES));
     }
     if (!localStorage.getItem(GYMTRACK_STORAGE_KEYS.USUARIO_ATUAL)) {
-      localStorage.setItem(GYMTRACK_STORAGE_KEYS.USUARIO_ATUAL, JSON.stringify({
-        nome: 'Prof. Marcos André',
-        papel: 'Professor de Educação Física (IFAL Palmeira dos Índios)',
-        escola: 'Instituto Federal de Alagoas - IFAL Campus Palmeira dos Índios',
-        cidade: 'Palmeira dos Índios',
-        estado: 'AL',
-        tipo: 'professor'
-      }));
+      localStorage.setItem(GYMTRACK_STORAGE_KEYS.USUARIO_ATUAL, JSON.stringify(USUARIO_PADRAO_NEUTRO));
     }
   },
 
@@ -742,23 +549,9 @@ const GymTrack = {
   getUsuario() {
     this.init();
     try {
-      return JSON.parse(localStorage.getItem(GYMTRACK_STORAGE_KEYS.USUARIO_ATUAL)) || {
-        nome: 'Prof. Marcos André',
-        papel: 'Professor de Educação Física (IFAL Palmeira dos Índios)',
-        escola: 'Instituto Federal de Alagoas - IFAL Campus Palmeira dos Índios',
-        cidade: 'Palmeira dos Índios',
-        estado: 'AL',
-        tipo: 'professor'
-      };
+      return JSON.parse(localStorage.getItem(GYMTRACK_STORAGE_KEYS.USUARIO_ATUAL)) || { ...USUARIO_PADRAO_NEUTRO };
     } catch (e) {
-      return {
-        nome: 'Prof. Marcos André',
-        papel: 'Professor de Educação Física (IFAL Palmeira dos Índios)',
-        escola: 'Instituto Federal de Alagoas - IFAL Campus Palmeira dos Índios',
-        cidade: 'Palmeira dos Índios',
-        estado: 'AL',
-        tipo: 'professor'
-      };
+      return { ...USUARIO_PADRAO_NEUTRO };
     }
   },
 

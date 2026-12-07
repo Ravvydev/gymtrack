@@ -35,7 +35,7 @@
 
     <div class="aluno-top-actions">
       <span class="student-badge-pill" id="header-student-turma">
-        <i class="fa-solid fa-graduation-cap"></i> 1º Ano Info (IFAL)
+        <i class="fa-solid fa-graduation-cap"></i> Portal do Estudante
       </span>
       <button type="button" class="btn btn-sm btn-outline-primary" id="btn-imprimir-boletim-top" title="Gerar e imprimir boletim oficial PROESP">
         <i class="fa-solid fa-file-pdf" style="color: #dc2626;"></i> Gerar Ficha
@@ -52,14 +52,14 @@
     <!-- Banner Minimalista do Estudante -->
     <section class="aluno-hero-banner">
       <div class="aluno-hero-info">
-        <div class="aluno-hero-avatar" id="hero-avatar">GL</div>
+        <div class="aluno-hero-avatar" id="hero-avatar">--</div>
         <div class="aluno-hero-text">
-          <h2 id="hero-nome">Gabriel Torres de Lima</h2>
-          <p id="hero-subtitle">IFAL Campus Palmeira dos Índios</p>
+          <h2 id="hero-nome">Estudante</h2>
+          <p id="hero-subtitle">Instituição não informada</p>
           <div class="aluno-hero-meta">
-            <span id="hero-matricula"><i class="fa-solid fa-id-card"></i> Matrícula: 2026-IFAL-001</span>
-            <span id="hero-turma"><i class="fa-solid fa-users"></i> 1º Ano Info (Manhã)</span>
-            <span id="hero-professor"><i class="fa-solid fa-chalkboard-user"></i> Prof. Marcos André</span>
+            <span id="hero-matricula"><i class="fa-solid fa-id-card"></i> Matrícula: -</span>
+            <span id="hero-turma"><i class="fa-solid fa-users"></i> Turma: -</span>
+            <span id="hero-professor"><i class="fa-solid fa-chalkboard-user"></i> Professor: -</span>
           </div>
         </div>
       </div>
@@ -76,7 +76,7 @@
       <div class="evolution-callout-content">
         <h3><i class="fa-solid fa-chart-line"></i> Sua Evolução no Período Escolar</h3>
         <p id="evolution-desc">
-          Parabéns! Na última avaliação realizada com o Prof. Marcos André, você demonstrou melhora positiva na sua corrida de 6 minutos (+70m), aumento de força no salto horizontal e manteve seu IMC em plena Zona Saudável.
+          Acompanhe seu histórico comparativo entre ciclos avaliativos.
         </p>
       </div>
       <div>
@@ -110,19 +110,19 @@
           <div class="health-metrics-row">
             <div class="health-metric-box">
               <span class="label">Massa (Peso)</span>
-              <span class="value" id="val-peso">63.5 kg</span>
+              <span class="value" id="val-peso">-</span>
             </div>
             <div class="health-metric-box">
               <span class="label">Estatura</span>
-              <span class="value" id="val-altura">173.5 cm</span>
+              <span class="value" id="val-altura">-</span>
             </div>
             <div class="health-metric-box">
               <span class="label">IMC Oficial</span>
-              <span class="value" id="val-imc" style="color: var(--proesp-blue);">21.1 kg/m²</span>
+              <span class="value" id="val-imc" style="color: var(--proesp-blue);">-</span>
             </div>
             <div class="health-metric-box">
               <span class="label">Cintura</span>
-              <span class="value" id="val-cintura">71.5 cm</span>
+              <span class="value" id="val-cintura">-</span>
             </div>
           </div>
         </div>
@@ -194,8 +194,8 @@
           <!-- Cabeçalho Institucional -->
           <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 14px; margin-bottom: 16px;">
             <div>
-              <h2 style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 0; text-transform: uppercase;">Instituto Federal de Alagoas - IFAL</h2>
-              <span style="font-size: 12.5px; font-weight: 700; color: #1d4ed8;">Campus Palmeira dos Índios • Departamento de Educação Física</span>
+              <h2 id="bol-instituicao" style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 0; text-transform: uppercase;">Instituição de Ensino</h2>
+              <span id="bol-inst-sub" style="font-size: 12.5px; font-weight: 700; color: #1d4ed8;">Departamento de Educação Física</span>
             </div>
             <div style="text-align: right;">
               <span style="background: #1d4ed8; color: #ffffff; padding: 4px 10px; font-size: 11px; font-weight: 800; border-radius: 4px; text-transform: uppercase;">
@@ -214,17 +214,17 @@
           <!-- Dados do Estudante e Avaliador -->
           <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 16px; margin-bottom: 16px; font-size: 12.5px; line-height: 1.6;">
             <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px;">
-              <div><strong>Estudante:</strong> <span id="bol-nome">Gabriel Torres de Lima</span></div>
-              <div><strong>Matrícula:</strong> <span id="bol-matricula">2026-IFAL-001</span></div>
+              <div><strong>Estudante:</strong> <span id="bol-nome">-</span></div>
+              <div><strong>Matrícula:</strong> <span id="bol-matricula">-</span></div>
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 4px;">
-              <div><strong>Turma / Série:</strong> <span id="bol-turma">1º Ano Info</span></div>
-              <div><strong>Turno:</strong> <span id="bol-turno">Manhã</span></div>
-              <div><strong>Idade / Sexo:</strong> <span id="bol-idade-sexo">16 anos • Rapaz (M)</span></div>
+              <div><strong>Turma / Série:</strong> <span id="bol-turma">-</span></div>
+              <div><strong>Turno:</strong> <span id="bol-turno">-</span></div>
+              <div><strong>Idade / Sexo:</strong> <span id="bol-idade-sexo">-</span></div>
             </div>
             <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-top: 4px;">
-              <div><strong>Professor Responsável:</strong> <span id="bol-prof">Prof. Marcos André (CREF: 004512-G/AL)</span></div>
-              <div><strong>Data da Avaliação:</strong> <span id="bol-data">10/08/2026</span></div>
+              <div><strong>Professor Responsável:</strong> <span id="bol-prof">-</span></div>
+              <div><strong>Data da Avaliação:</strong> <span id="bol-data">-</span></div>
             </div>
           </div>
 
@@ -277,13 +277,13 @@
 
           <!-- Parecer Pedagógico e Assinaturas -->
           <div style="border-top: 1px dashed #cbd5e1; padding-top: 14px; margin-top: 18px;">
-            <p style="font-size: 11.5px; color: #475569; margin-bottom: 24px;">
-              <strong>Parecer do Docente:</strong> Estudante com excelente aptidão física geral, demonstrando níveis compatíveis com a Zona Saudável e marcas superiores à média nacional em corrida e força de membros inferiores. Apto a todas as práticas corporais e treinamentos esportivos do IFAL.
+            <p id="bol-parecer" style="font-size: 11.5px; color: #475569; margin-bottom: 24px;">
+              <strong>Parecer do Docente:</strong> Avaliação realizada em conformidade com o Manual de Medidas e Testes PROESP-Br (UFRGS).
             </p>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; text-align: center; font-size: 11.5px; color: #0f172a; margin-top: 36px;">
               <div style="border-top: 1px solid #0f172a; padding-top: 6px;">
-                <strong>Prof. Marcos André</strong><br>
-                <span>Professor de Educação Física • CREF 004512-G/AL</span>
+                <strong id="bol-assinatura-prof">Professor Responsável</strong><br>
+                <span id="bol-assinatura-cref">Docente de Educação Física</span>
               </div>
               <div style="border-top: 1px solid #0f172a; padding-top: 6px;">
                 <strong>Assinatura do Responsável Legal</strong><br>

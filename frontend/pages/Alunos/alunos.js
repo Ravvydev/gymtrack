@@ -220,11 +220,11 @@ document.addEventListener('DOMContentLoaded', () => {
         <td>
           <div style="font-weight: 600; color: var(--text-main); font-size: 13px; display: flex; align-items: center; gap: 6px;">
             <i class="fa-solid fa-school" style="color: var(--primary); font-size: 11px;"></i>
-            <span>${aluno.escola || 'IFAL Campus Palmeira dos Índios'}</span>
+            <span>${aluno.escola || 'Não informada'}</span>
           </div>
           <small style="color: var(--text-muted); font-size: 11.5px; display: flex; align-items: center; gap: 6px; margin-top: 2px;">
             <i class="fa-solid fa-chalkboard-user" style="color: #107c41; font-size: 11px;"></i>
-            <span>${aluno.professorNome || 'Prof. Marcos André'}</span>
+            <span>${aluno.professorNome || 'Não informado'}</span>
           </small>
         </td>
         <td>

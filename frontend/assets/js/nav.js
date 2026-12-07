@@ -11,8 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const usuario = window.GymTrack.getUsuario();
     const userNameEls = document.querySelectorAll('.user-info .name');
     const userRoleEls = document.querySelectorAll('.user-info .role');
-    userNameEls.forEach(el => el.textContent = usuario.nome || 'Prof. Marcos André');
-    userRoleEls.forEach(el => el.textContent = usuario.papel || 'Professor (IFAL Palmeira dos Índios)');
+    userNameEls.forEach(el => el.textContent = usuario.nome || 'Usuário');
+    userRoleEls.forEach(el => el.textContent = usuario.papel || 'GymTrack');
 
     // Atualiza badges de contagem na sidebar se existirem
     const countAlunosEl = document.getElementById('nav-count-alunos');
