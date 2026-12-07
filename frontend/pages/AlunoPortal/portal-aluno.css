@@ -404,46 +404,62 @@
 
 /* Regras de Impressão A4 para o Boletim Oficial PROESP-Br */
 @media print {
-  body {
-    background: #ffffff !important;
-    color: #000000 !important;
-  }
-
   .aluno-header-top,
   .aluno-portal-container,
-  .main-content,
-  .mobile-bottom-nav,
-  .modal-header,
-  .modal-footer,
-  .btn-close-modal,
-  .modal-close,
   #btn-fechar-modal-boletim,
-  #btn-fechar-boletim-rodape,
-  .app-header {
+  #btn-fechar-boletim-rodape {
     display: none !important;
-  }
-
-  .modal-overlay {
-    position: static !important;
-    background: none !important;
-    padding: 0 !important;
-    display: block !important;
-    visibility: visible !important;
-  }
-
-  .modal-content {
-    max-width: 100% !important;
-    width: 100% !important;
-    box-shadow: none !important;
-    border: none !important;
-    padding: 0 !important;
-  }
-
-  .modal-body {
-    padding: 0 !important;
   }
 
   #boletim-print-area {
     padding: 0 !important;
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+  }
+
+  .boletim-portal-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    font-size: 10.5px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .boletim-portal-table th,
+  .boletim-portal-table td {
+    padding: 5px 6px !important;
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .boletim-portal-testes th:nth-child(1),
+  .boletim-portal-testes td:nth-child(1) {
+    width: 34% !important;
+  }
+
+  .boletim-portal-testes th:nth-child(2),
+  .boletim-portal-testes td:nth-child(2),
+  .boletim-portal-testes th:nth-child(3),
+  .boletim-portal-testes td:nth-child(3) {
+    width: 11% !important;
+    text-align: center !important;
+  }
+
+  .boletim-portal-testes th:nth-child(4),
+  .boletim-portal-testes td:nth-child(4) {
+    width: 13% !important;
+    text-align: center !important;
+  }
+
+  .boletim-portal-testes th:nth-child(5),
+  .boletim-portal-testes td:nth-child(5) {
+    width: 16% !important;
+  }
+
+  .boletim-portal-testes th:nth-child(6),
+  .boletim-portal-testes td:nth-child(6) {
+    width: 15% !important;
   }
 }

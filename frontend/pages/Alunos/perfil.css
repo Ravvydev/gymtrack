@@ -299,6 +299,35 @@
   font-size: 14px;
 }
 
+.delta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 800;
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.delta-badge.positive {
+  background: var(--zona-saudavel-bg);
+  color: var(--zona-saudavel);
+  border: 1px solid var(--zona-saudavel-border);
+}
+
+.delta-badge.negative {
+  background: var(--zona-risco-bg);
+  color: var(--zona-risco);
+  border: 1px solid var(--zona-risco-border);
+}
+
+.delta-badge.neutral {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+}
+
 /* Otimização Mobile */
 @media (max-width: 768px) {
   .profile-hero-card {
@@ -331,55 +360,71 @@
   }
 }
 
-/* Regras de Impressão A4 para a Ficha / Boletim Escolar PROESP-Br */
+/* Regras de Impressão A4 para Perfil (Comparativo) e Boletim Escolar PROESP-Br */
 @media print {
-  body {
-    background: #ffffff !important;
-    color: #000000 !important;
-  }
-
-  .sidebar,
   .profile-top-bar,
-  .profile-hero-card,
   .profile-tabs,
-  .tab-pane,
-  .mobile-bottom-nav,
-  .modal-header,
-  .modal-footer,
-  .modal-close,
-  #btn-fechar-perfil-modal,
-  #btn-fechar-perfil-modal-footer,
-  .app-header {
+  .profile-actions,
+  .compare-selector-box {
     display: none !important;
   }
 
-  .main-content {
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  .modal-overlay {
-    position: static !important;
-    background: none !important;
-    padding: 0 !important;
-    display: block !important;
-    visibility: visible !important;
-  }
-
-  .modal-content {
-    max-width: 100% !important;
-    width: 100% !important;
+  .profile-hero-card {
+    flex-direction: row !important;
+    align-items: center !important;
+    padding: 12px 16px !important;
+    margin-bottom: 12px !important;
     box-shadow: none !important;
-    border: none !important;
-    padding: 0 !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
-  .modal-body {
-    padding: 0 !important;
+  .profile-avatar-large {
+    width: 48px !important;
+    height: 48px !important;
+    font-size: 18px !important;
+    box-shadow: none !important;
   }
 
-  .boletim-oficial-print {
-    border: 2px solid #000000 !important;
-    page-break-inside: avoid;
+  .profile-names h2 {
+    font-size: 17px !important;
+  }
+
+  .profile-tab-pane {
+    margin-top: 10px !important;
+  }
+
+  .perfil-kpi-grid,
+  .perfil-antropo-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px !important;
+    margin-bottom: 12px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .clean-compare-row {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 8px 12px !important;
+    font-size: 11.5px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .clean-compare-vals {
+    width: auto !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+  }
+
+  .eval-item-card {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    box-shadow: none !important;
+    padding: 12px 14px !important;
   }
 }

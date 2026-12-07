@@ -420,17 +420,107 @@
   }
 }
 
-/* Estilos de Impressão */
+/* Estilos de Impressão A4 (Ficha Individual e Dossiê de Evolução) */
 @media print {
-  .sidebar, .top-header, .historico-nav-tabs, .compare-selectors-grid, .modal-footer, .header-actions {
+  .historico-nav-tabs,
+  .compare-selectors-grid,
+  .header-actions,
+  #btn-imprimir-comparativo,
+  #secao-todas-avaliacoes > section.card:first-child {
     display: none !important;
   }
-  .main-content {
-    padding: 0 !important;
-    max-width: 100% !important;
+
+  .evolution-header-box {
+    padding: 14px 18px !important;
+    margin-bottom: 14px !important;
+    border-radius: 8px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
-  .card {
+
+  .evolution-header-title h3 {
+    font-size: 16px !important;
+  }
+
+  .evolution-header-title p {
+    font-size: 11px !important;
+  }
+
+  .evolution-kpi-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .evolution-kpi-card {
+    padding: 8px 10px !important;
     box-shadow: none !important;
-    border: none !important;
+    break-inside: avoid !important;
+  }
+
+  .evolution-kpi-card .kpi-title {
+    font-size: 9.5px !important;
+  }
+
+  .evolution-kpi-card .kpi-val {
+    font-size: 16px !important;
+  }
+
+  .evolution-kpi-card .kpi-sub {
+    font-size: 10px !important;
+  }
+
+  .evolution-bars-card {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .compare-table {
+    font-size: 11px !important;
+    margin-top: 8px !important;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 6px 8px !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+
+  .delta-badge {
+    font-size: 10px !important;
+    padding: 2px 6px !important;
+  }
+
+  .bars-compare-container {
+    gap: 10px !important;
+    margin-top: 10px !important;
+  }
+
+  .bar-compare-row {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .bar-compare-label {
+    font-size: 11px !important;
+  }
+
+  .bar-track {
+    height: 9px !important;
+  }
+
+  .pedagogical-statement-box {
+    padding: 14px 16px !important;
+    margin-top: 12px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .pedagogical-statement-box p {
+    font-size: 11.5px !important;
+    line-height: 1.45 !important;
   }
 }

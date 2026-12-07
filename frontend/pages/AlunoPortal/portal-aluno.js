@@ -153,7 +153,8 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     preencherBoletimOficial(alunoAtual, avalRecente);
-    modalBoletim.style.display = 'flex';
+    modalBoletim.classList.add('active');
+    document.body.classList.add('printing-modal');
   };
 
   if (btnAbrirTop) btnAbrirTop.addEventListener('click', window.abrirBoletimModal);
@@ -161,7 +162,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnAbrirComparativo) btnAbrirComparativo.addEventListener('click', window.abrirBoletimModal);
 
   function fecharBoletim() {
-    modalBoletim.style.display = 'none';
+    modalBoletim.classList.remove('active');
+    document.body.classList.remove('printing-modal');
   }
 
   if (btnFecharModal) btnFecharModal.addEventListener('click', fecharBoletim);

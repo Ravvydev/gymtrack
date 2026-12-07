@@ -89,10 +89,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if (inputDataInicio) inputDataInicio.addEventListener('change', renderizarHistorico);
   if (inputDataFim) inputDataFim.addEventListener('change', renderizarHistorico);
 
-  btnFecharDetalhes.addEventListener('click', () => modalDetalhes.classList.remove('active'));
-  btnFecharDetalhesFooter.addEventListener('click', () => modalDetalhes.classList.remove('active'));
+  function fecharModalDetalhes() {
+    modalDetalhes.classList.remove('active');
+    document.body.classList.remove('printing-modal');
+  }
+  btnFecharDetalhes.addEventListener('click', fecharModalDetalhes);
+  btnFecharDetalhesFooter.addEventListener('click', fecharModalDetalhes);
   modalDetalhes.addEventListener('click', (e) => {
-    if (e.target === modalDetalhes) modalDetalhes.classList.remove('active');
+    if (e.target === modalDetalhes) fecharModalDetalhes();
   });
 
   if (btnImprimirComparativo) {
@@ -492,7 +496,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <th>Medida Corporal</th>
                 <th>1ª Avaliação (${formatarData(av1.dataAvaliacao)})</th>
                 <th>2ª Avaliação (${formatarData(av2.dataAvaliacao)})</th>
-                <th>Variação ($\Delta$)</th>
+                <th>Variação (Δ)</th>
               </tr>
             </thead>
             <tbody>
@@ -547,7 +551,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <th>Capacidade / Teste Físico</th>
                 <th>1ª Avaliação (${formatarData(av1.dataAvaliacao)})</th>
                 <th>2ª Avaliação (${formatarData(av2.dataAvaliacao)})</th>
-                <th>Evolução Real ($\Delta$)</th>
+                <th>Evolução Real (Δ)</th>
               </tr>
             </thead>
             <tbody>
@@ -558,7 +562,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
 
       <!-- Gráfico Comparativo em Barras -->
-      <div class="card" style="margin-bottom: 24px;">
+      <div class="card evolution-bars-card" style="margin-bottom: 24px;">
         <div class="card-header-flex">
           <div>
             <h3 class="card-title"><i class="fa-solid fa-chart-column"></i> Visualização Gráfica da Evolução Motora</h3>
@@ -654,69 +658,93 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const classifIMC = GymTrack.classificarSaudePROESP('imc', m.imc, idade, sexo);
     const classifRCE = GymTrack.classificarSaudePROESP('rce', m.relacaoCinturaEstatura, idade, sexo);
+    const alunoReg = GymTrack.getAlunos().find(a => a.id === av.alunoId || a.nome === av.alunoNome) || {};
+    const profReg = GymTrack.getProfessores().find(p => p.id === av.avaliadorId || p.nome === av.avaliadorNome);
+    const nomeProf = av.avaliadorNome || alunoReg.professorNome || 'Professor Responsável';
+    const crefProf = profReg && profReg.cref ? `CREF: ${profReg.cref}` : 'Docente de Educação Física';
 
     modalBody.innerHTML = `
-      <div style="background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-          <div>
-            <span style="font-size: 11px; text-transform: uppercase; color: #fbbf24; font-weight: 800; letter-spacing: 0.5px;">Projeto Esporte Brasil • PROESP-Br 2021</span>
-            <h3 style="font-size: 20px; font-weight: 800; margin-top: 2px;">${av.alunoNome}</h3>
-            <p style="font-size: 12.5px; color: #cbd5e1; margin-top: 4px;">
-              Idade: <strong>${idade} anos</strong> | Sexo: <strong>${sexo === 'M' ? 'Rapaz (M)' : 'Moça (F)'}</strong> | Turma: <strong>${av.alunoTurma || 'Geral'}</strong>
-            </p>
+      <div class="boletim-oficial-print" style="border: 2px solid #0f172a; padding: 20px; border-radius: 8px; background: #ffffff; color: #0f172a;">
+        <div style="background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 16px 18px; border-radius: 8px; margin-bottom: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <span style="font-size: 10.5px; text-transform: uppercase; color: #fbbf24; font-weight: 800; letter-spacing: 0.5px;">Projeto Esporte Brasil • PROESP-Br 2021</span>
+              <h3 style="font-size: 18px; font-weight: 800; margin-top: 2px; color: #ffffff;">${av.alunoNome}</h3>
+              <p style="font-size: 12px; color: #cbd5e1; margin-top: 3px;">
+                Idade: <strong>${idade} anos</strong> | Sexo: <strong>${sexo === 'M' ? 'Rapaz (M)' : 'Moça (F)'}</strong> | Turma: <strong>${av.alunoTurma || alunoReg.turma || 'Geral'}</strong>
+              </p>
+            </div>
+            <div style="text-align: right; font-size: 11.5px; color: #cbd5e1; line-height: 1.5;">
+              <div>Data: <strong style="color: #ffffff;">${formatarData(av.dataAvaliacao)}</strong></div>
+              <div>Local: <strong style="color: #ffffff;">${av.cidade || '-'}/${av.estado || '-'}</strong></div>
+              <div>Avaliador: <strong style="color: #ffffff;">${nomeProf}</strong></div>
+            </div>
           </div>
-          <div style="text-align: right; font-size: 12px; color: #cbd5e1;">
-            <div>Data: <strong>${formatarData(av.dataAvaliacao)}</strong></div>
-            <div>Local: <strong>${av.cidade || '-'}/${av.estado || '-'}</strong></div>
-            <div>Avaliador: <strong>${av.avaliadorNome || '-'}</strong></div>
+        </div>
+
+        <h4 style="font-size: 13px; font-weight: 800; text-transform: uppercase; margin: 10px 0 6px 0; color: #1d4ed8;">
+          <i class="fa-solid fa-ruler-combined"></i> 1. Dimensão Corporal e Antropometria
+        </h4>
+        <div class="results-summary-grid" style="padding-top: 0; margin-bottom: 14px;">
+          <div class="summary-pill"><span class="label">Massa</span><span class="val">${m.massaCorporal || '-'} kg</span></div>
+          <div class="summary-pill"><span class="label">Estatura</span><span class="val">${m.estatura || '-'} cm</span></div>
+          <div class="summary-pill"><span class="label">Envergadura</span><span class="val">${m.envergadura || '-'} cm</span></div>
+          <div class="summary-pill"><span class="label">Cintura</span><span class="val">${m.perimetroCintura || '-'} cm</span></div>
+          <div class="summary-pill">
+            <span class="label">IMC Oficial</span>
+            <span class="val" style="color: var(--proesp-blue);">${m.imc || '-'} kg/m²</span>
+            <span class="badge ${classifIMC.zona === 'saudavel' ? 'badge-saudavel' : 'badge-risco'}" style="margin-top: 3px;">${classifIMC.status}</span>
+          </div>
+          <div class="summary-pill">
+            <span class="label">Razão Cint./Est.</span>
+            <span class="val">${m.relacaoCinturaEstatura || '-'}</span>
+            <span class="badge ${classifRCE.zona === 'saudavel' ? 'badge-saudavel' : 'badge-risco'}" style="margin-top: 3px;">${classifRCE.status}</span>
+          </div>
+        </div>
+
+        <h4 style="font-size: 13px; font-weight: 800; text-transform: uppercase; margin: 10px 0 6px 0; color: #1d4ed8;">
+          <i class="fa-solid fa-stopwatch-20"></i> 2. Desempenho nos 7 Testes Físicos Motores (2 Tentativas)
+        </h4>
+        <div class="boletim-table-wrap" style="overflow-x: auto; width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); margin-bottom: 12px;">
+          <table class="detail-table" style="margin-top: 0;">
+            <thead>
+              <tr>
+                <th>Teste Motor (Manual PROESP-Br)</th>
+                <th>Tentativa 1</th>
+                <th>Tentativa 2</th>
+                <th>Melhor Marca & Classificação</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+        </div>
+
+        ${av.observacoes ? `
+          <div style="margin-top: 10px; padding: 10px 12px; background: #fffbeb; border-radius: 6px; border: 1px solid #fde68a; break-inside: avoid;">
+            <strong style="font-size: 11.5px; color: #92400e;"><i class="fa-solid fa-comment-dots"></i> Anotações do Avaliador:</strong>
+            <p style="font-size: 11.5px; color: #78350f; margin-top: 3px; line-height: 1.45;">${av.observacoes}</p>
+          </div>
+        ` : ''}
+
+        <div class="boletim-assinaturas" style="border-top: 1px dashed #cbd5e1; padding-top: 10px; margin-top: 12px;">
+          <div class="boletim-assinaturas-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; text-align: center; font-size: 11px; color: #0f172a; margin-top: 24px;">
+            <div style="border-top: 1px solid #0f172a; padding-top: 5px;">
+              <strong>${nomeProf}</strong><br>
+              <span>${crefProf}</span>
+            </div>
+            <div style="border-top: 1px solid #0f172a; padding-top: 5px;">
+              <strong>Assinatura do Pai / Responsável Legal</strong><br>
+              <span>Ciente do Boletim de Saúde Escolar (LGPD Art. 14)</span>
+            </div>
           </div>
         </div>
       </div>
-
-      <h4 style="font-size: 14.5px; font-weight: 800; margin-bottom: 10px; color: var(--text-primary);"><i class="fa-solid fa-ruler-combined" style="color: var(--proesp-blue);"></i> Dimensão Corporal e Antropometria</h4>
-      <div class="results-summary-grid" style="padding-top: 0; margin-bottom: 18px;">
-        <div class="summary-pill"><span class="label">Massa Corporal</span><span class="val">${m.massaCorporal || '-'} kg</span></div>
-        <div class="summary-pill"><span class="label">Estatura</span><span class="val">${m.estatura || '-'} cm</span></div>
-        <div class="summary-pill"><span class="label">Envergadura</span><span class="val">${m.envergadura || '-'} cm</span></div>
-        <div class="summary-pill"><span class="label">Perímetro Cintura</span><span class="val">${m.perimetroCintura || '-'} cm</span></div>
-        <div class="summary-pill">
-          <span class="label">IMC Oficial</span>
-          <span class="val" style="color: var(--proesp-blue);">${m.imc || '-'} kg/m²</span>
-          <span class="badge ${classifIMC.zona === 'saudavel' ? 'badge-saudavel' : 'badge-risco'}" style="margin-top: 4px;">${classifIMC.status}</span>
-        </div>
-        <div class="summary-pill">
-          <span class="label">Razão Cintura/Estatura</span>
-          <span class="val">${m.relacaoCinturaEstatura || '-'}</span>
-          <span class="badge ${classifRCE.zona === 'saudavel' ? 'badge-saudavel' : 'badge-risco'}" style="margin-top: 4px;">${classifRCE.status}</span>
-        </div>
-      </div>
-
-      <h4 style="font-size: 14.5px; font-weight: 800; margin-bottom: 10px; color: var(--text-primary);"><i class="fa-solid fa-stopwatch-20" style="color: var(--proesp-blue);"></i> Desempenho nos 7 Testes Físicos Motores (2 Tentativas)</h4>
-      <div style="overflow-x: auto; width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
-        <table class="detail-table" style="margin-top: 0;">
-          <thead>
-            <tr>
-              <th>Teste Motor (Manual PROESP-Br)</th>
-              <th>Tentativa 1</th>
-              <th>Tentativa 2</th>
-              <th>Melhor Marca & Classificação</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rowsHtml}
-          </tbody>
-        </table>
-      </div>
-
-      ${av.observacoes ? `
-        <div style="margin-top: 18px; padding: 14px; background: #fffbeb; border-radius: 8px; border: 1px solid #fde68a;">
-          <strong style="font-size: 13px; color: #92400e;"><i class="fa-solid fa-comment-dots"></i> Anotações do Avaliador:</strong>
-          <p style="font-size: 13px; color: #78350f; margin-top: 4px; line-height: 1.5;">${av.observacoes}</p>
-        </div>
-      ` : ''}
     `;
 
     modalDetalhes.classList.add('active');
+    document.body.classList.add('printing-modal');
   }
 
   function excluirAvaliacao(id) {

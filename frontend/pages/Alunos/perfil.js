@@ -128,10 +128,14 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Modal Fechar
-  btnFecharModal.addEventListener('click', () => modalDetalhes.classList.remove('active'));
-  btnFecharModalFooter.addEventListener('click', () => modalDetalhes.classList.remove('active'));
+  function fecharModalDetalhes() {
+    modalDetalhes.classList.remove('active');
+    document.body.classList.remove('printing-modal');
+  }
+  btnFecharModal.addEventListener('click', fecharModalDetalhes);
+  btnFecharModalFooter.addEventListener('click', fecharModalDetalhes);
   modalDetalhes.addEventListener('click', (e) => {
-    if (e.target === modalDetalhes) modalDetalhes.classList.remove('active');
+    if (e.target === modalDetalhes) fecharModalDetalhes();
   });
 
   // Comparador selects change
@@ -365,7 +369,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     comparativoConteudo.innerHTML = `
       <!-- KPIs Rápidos Mobile -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px;">
+      <div class="perfil-kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px;">
         <div class="card" style="padding: 14px; border-left: 4px solid var(--zona-saudavel);">
           <span style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Aproveitamento</span>
           <div style="font-size: 22px; font-weight: 800; color: var(--zona-saudavel); margin-top: 2px;">${comp.indiceEvolucaoGeral}%</div>
@@ -399,7 +403,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <!-- Medidas Corporais -->
       <div class="card" style="padding: 18px; margin-bottom: 20px;">
         <h4 style="font-size: 14px; font-weight: 800; color: var(--proesp-blue); margin-bottom: 14px;"><i class="fa-solid fa-ruler-combined"></i> Dimensão Antropométrica</h4>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+        <div class="perfil-antropo-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
           <div style="background: #f8fafc; padding: 10px; border-radius: 8px;">
             <span style="font-size: 11px; color: var(--text-muted); font-weight: 700;">Massa Corporal</span>
             <div style="font-size: 14px; font-weight: 800; margin-top: 2px;">${m.massa.val1} &rarr; ${m.massa.val2} kg ${getBadgeDelta(m.massa, 'kg')}</div>
@@ -416,7 +420,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
 
       <!-- Botão Impressão -->
-      <div style="text-align: right;">
+      <div class="no-print" style="text-align: right;">
         <button class="btn btn-outline" onclick="window.print()">
           <i class="fa-solid fa-print"></i> Imprimir Comparativo de Evolução
         </button>
@@ -551,7 +555,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <h4 style="font-size: 13px; font-weight: 800; text-transform: uppercase; margin: 12px 0 6px 0; color: #1d4ed8;">
           2. Desempenho nos 7 Testes Físico-Motores (Normas PROESP-Br)
         </h4>
-        <div style="overflow-x: auto; width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); margin-bottom: 14px;">
+        <div class="boletim-table-wrap" style="overflow-x: auto; width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); margin-bottom: 14px;">
           <table class="detail-table" style="margin-top: 0; width: 100%; border-collapse: collapse; font-size: 12px;">
             <thead>
               <tr style="background: #f1f5f9;">
@@ -568,11 +572,11 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
 
         <!-- 3. Parecer Pedagógico e Assinaturas Oficiais -->
-        <div style="border-top: 1px dashed #cbd5e1; padding-top: 12px; margin-top: 14px;">
-          <p style="font-size: 11.5px; color: #475569; margin-bottom: 24px; line-height: 1.5;">
+        <div class="boletim-assinaturas" style="border-top: 1px dashed #cbd5e1; padding-top: 12px; margin-top: 14px;">
+          <p style="font-size: 11.5px; color: #475569; margin-bottom: 20px; line-height: 1.5;">
             <strong>Parecer do Docente:</strong> ${av.observacoes || 'Avaliação realizada em conformidade com o Manual de Medidas e Testes PROESP-Br (UFRGS) para acompanhamento longitudinal da aptidão física escolar.'}
           </p>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; text-align: center; font-size: 11.5px; color: #0f172a; margin-top: 28px;">
+          <div class="boletim-assinaturas-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; text-align: center; font-size: 11.5px; color: #0f172a; margin-top: 28px;">
             <div style="border-top: 1px solid #0f172a; padding-top: 6px;">
               <strong>${nomeProf}</strong><br>
               <span>${crefProf}</span>
@@ -588,5 +592,6 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
 
     modalDetalhes.classList.add('active');
+    document.body.classList.add('printing-modal');
   }
 });
