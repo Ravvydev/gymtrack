@@ -1,9 +1,9 @@
 package com.ravvy.gymtrack.testes.tabela.desempenho;
 
-import com.ravvy.gymtrack.avaliacao.enums.DirecaoResultado;
-import com.ravvy.gymtrack.testes.referencia.ReferenciaDesempenho;
 import com.ravvy.gymtrack.aluno.enums.TipoSexoBiologico;
+import com.ravvy.gymtrack.avaliacao.enums.DirecaoResultado;
 import com.ravvy.gymtrack.avaliacao.enums.TipoTesteFisico;
+import com.ravvy.gymtrack.testes.referencia.ReferenciaDesempenho;
 
 import java.util.List;
 

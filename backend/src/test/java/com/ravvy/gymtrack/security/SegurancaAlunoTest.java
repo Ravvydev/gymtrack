@@ -1,11 +1,10 @@
 package com.ravvy.gymtrack.security;
 
 import com.ravvy.gymtrack.aluno.entity.Aluno;
+import com.ravvy.gymtrack.aluno.enums.TipoSexoBiologico;
 import com.ravvy.gymtrack.aluno.repository.AlunoRepository;
 import com.ravvy.gymtrack.instituicao.entity.Instituicao;
 import com.ravvy.gymtrack.professor.entity.Professor;
-import com.ravvy.gymtrack.usuario.enums.PapelUsuario;
-import com.ravvy.gymtrack.aluno.enums.TipoSexoBiologico;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,9 +21,7 @@ import java.time.LocalDate;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -45,7 +42,7 @@ class SegurancaAlunoTest {
             """.formatted(ENDERECO_JSON);
 
     private static final String CORPO_DADOS_SENSIVEIS = """
-            {"dataNascimento":"1990-01-01","sexo":"FEMININO"}
+            {"dataNascimento":"01/01/1990","sexo":"FEMININO"}
             """;
 
     private static final String CORPO_SENHA = """
@@ -202,7 +199,7 @@ class SegurancaAlunoTest {
     void campoSensivelEnviadoNoPutComumEIgnorado() throws Exception {
         String corpoComDadosSensiveis = """
                 {"nome":"Nome Atualizado","telefone":"82999990000",
-                 "dataNascimento":"1990-01-01","sexo":"FEMININO","endereco":%s}
+                 "dataNascimento":"01/01/1990","sexo":"FEMININO","endereco":%s}
                 """.formatted(ENDERECO_JSON);
 
         enviarPut("/aluno/" + aluno.getId(), tokenAluno, corpoComDadosSensiveis)

@@ -157,7 +157,7 @@ class SegurancaAutenticacaoTest {
     @Test
     void cadastroDeAlunoNaoExigeToken() throws Exception {
         String corpo = """
-                {"nome":"Novo Aluno","dataNascimento":"2012-05-10","sexo":"MASCULINO",
+                {"nome":"Novo Aluno","dataNascimento":"10/05/2012","sexo":"MASCULINO",
                  "email":"novo.aluno@teste.com","senha":"Senha@1234","telefone":"82999990000",
                  "cpf":"%s","endereco":%s,"professorId":%d,"instituicaoId":%d}
                 """.formatted(SegurancaTestSupport.gerarCpf(7001), ENDERECO_JSON,
@@ -172,7 +172,7 @@ class SegurancaAutenticacaoTest {
     @Test
     void cadastroDeProfessorNaoExigeToken() throws Exception {
         String corpo = """
-                {"nome":"Novo Professor","cpf":"%s","dataNascimento":"1980-01-01",
+                {"nome":"Novo Professor","cpf":"%s","dataNascimento":"01/01/1980",
                  "sexo":"FEMININO","telefone":"82999990000","email":"novo.prof@teste.com",
                  "senha":"Senha@1234","endereco":%s,"instituicaoId":%d}
                 """.formatted(SegurancaTestSupport.gerarCpf(7002), ENDERECO_JSON,

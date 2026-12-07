@@ -1,5 +1,6 @@
 package com.ravvy.gymtrack.aluno.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.ravvy.gymtrack.aluno.enums.TipoSexoBiologico;
 import com.ravvy.gymtrack.usuario.enums.PapelUsuario;
 import jakarta.validation.constraints.NotBlank;
@@ -10,6 +11,7 @@ public record AlunoResponse(
         @NotBlank Long id,
         @NotBlank String nome,
         String matricula,
+        @JsonFormat(pattern = "dd/MM/yyyy")
         @NotBlank LocalDate dataNascimento,
         @NotBlank TipoSexoBiologico sexo,
         String turma,

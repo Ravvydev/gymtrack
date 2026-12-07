@@ -31,7 +31,7 @@ class SegurancaProfessorTest {
             """;
 
     private static final String CORPO_ATUALIZACAO = """
-            {"nome":"Professor Atualizado","dataNascimento":"1980-01-01",
+            {"nome":"Professor Atualizado","dataNascimento":"01/01/1980",
              "sexo":"FEMININO","telefone":"82999990000","endereco":%s}
             """.formatted(ENDERECO_JSON);
 

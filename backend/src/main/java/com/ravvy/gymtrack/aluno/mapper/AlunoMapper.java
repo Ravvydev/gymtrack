@@ -11,10 +11,7 @@ import com.ravvy.gymtrack.shared.util.Cpf;
 import com.ravvy.gymtrack.shared.util.Email;
 import com.ravvy.gymtrack.shared.util.Telefone;
 import com.ravvy.gymtrack.usuario.entity.Usuario;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.Named;
+import org.mapstruct.*;
 
 @Mapper(
         componentModel = "spring",
@@ -26,14 +23,14 @@ public interface AlunoMapper {
     @Mapping(target = "avaliacoes", ignore = true)
 
     @Mapping(source = "request.nome", target = "nome")
-    @Mapping(source = "request.matricula", target = "matricula")
     @Mapping(source = "request.sexo", target = "sexo")
     @Mapping(source = "request.dataNascimento", target = "dataNascimento")
-    @Mapping(source = "request.turma", target = "turma")
     @Mapping(source = "request.turno", target = "turno")
     @Mapping(source = "request.observacoes", target = "observacoes")
     @Mapping(target = "status", constant = "Ativo")
     @Mapping(source = "request.endereco", target = "endereco")
+    @Mapping(source = "request.turma", target = "turma", qualifiedByName = "opcionalParaNulo")
+    @Mapping(source = "request.matricula", target = "matricula", qualifiedByName = "opcionalParaNulo")
     @Mapping(source = "professor", target = "professor")
     @Mapping(source = "instituicao", target = "instituicao")
     @Mapping(source = "cpf", target = "cpf")
@@ -88,5 +85,25 @@ public interface AlunoMapper {
     @Named("toTelefone")
     default Telefone toTelefone(String numero) {
         return new Telefone(numero);
+    }
+
+    @Named("opcionalParaNulo")
+    default String opcionalParaNulo(String valor) {
+        if (valor == null || valor.isBlank()) {
+            return null;
+        }
+        return valor.strip();
+    }
+
+    @AfterMapping
+    default void atualizarCamposOpcionais(@MappingTarget Aluno aluno, AlunoUpdateRequest request) {
+        String turma = opcionalParaNulo(request.turma());
+        if (turma != null) {
+            aluno.setTurma(turma);
+        }
+        String matricula = opcionalParaNulo(request.matricula());
+        if (matricula != null) {
+            aluno.setMatricula(matricula);
+        }
     }
 }

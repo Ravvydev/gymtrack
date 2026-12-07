@@ -75,31 +75,31 @@ public class AlunoController {
 
     // ===== AlunoController: novos endpoints (o aluno escolhe o próprio vínculo) =====
 
-    @PutMapping("/{id}/professor/{idProfessor}")
     @PreAuthorize("@acesso.donoDoAluno(#id)")
+    @PutMapping("/{id}/professor/{idProfessor}")
     public ResponseEntity<Void> vincularProfessor(@PathVariable Long id,
                                                   @PathVariable Long idProfessor) {
         alunoService.vincularProfessor(id, idProfessor);
         return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping("/{id}/professor")
     @PreAuthorize("@acesso.donoDoAluno(#id)")
+    @DeleteMapping("/{id}/professor")
     public ResponseEntity<Void> desvincularProfessor(@PathVariable Long id) {
         alunoService.desvincularProfessor(id);
         return ResponseEntity.noContent().build();
     }
 
-    @PutMapping("/{id}/instituicao/{idInstituicao}")
     @PreAuthorize("@acesso.donoDoAluno(#id)")
+    @PutMapping("/{id}/instituicao/{idInstituicao}")
     public ResponseEntity<Void> vincularInstituicao(@PathVariable Long id,
                                                     @PathVariable Long idInstituicao) {
         alunoService.vincularInstituicao(id, idInstituicao);
         return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping("/{id}/instituicao")
     @PreAuthorize("@acesso.donoDoAluno(#id)")
+    @DeleteMapping("/{id}/instituicao")
     public ResponseEntity<Void> desvincularInstituicao(@PathVariable Long id) {
         alunoService.desvincularInstituicao(id);
         return ResponseEntity.noContent().build();

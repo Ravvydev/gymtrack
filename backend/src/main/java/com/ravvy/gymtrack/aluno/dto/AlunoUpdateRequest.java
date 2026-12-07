@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import org.springframework.lang.Nullable;
 
 public record AlunoUpdateRequest(
 
@@ -19,7 +20,15 @@ public record AlunoUpdateRequest(
 
         @NotNull
         @Valid
-        EnderecoCreateRequest endereco
+        EnderecoCreateRequest endereco,
+
+        @Nullable
+        @Size(max = 10)
+        String turma,
+
+        @Nullable
+        @Size(max = 20)
+        String matricula
 
 ) {
 }

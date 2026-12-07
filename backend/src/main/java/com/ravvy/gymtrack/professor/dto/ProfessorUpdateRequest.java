@@ -1,5 +1,7 @@
 package com.ravvy.gymtrack.professor.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.OptBoolean;
 import com.ravvy.gymtrack.aluno.enums.TipoSexoBiologico;
 import com.ravvy.gymtrack.endereco.dto.EnderecoCreateRequest;
 import jakarta.validation.Valid;
@@ -13,6 +15,10 @@ public record ProfessorUpdateRequest(
         @Size(min = 3, max = 100)
         String nome,
 
+        @JsonFormat(
+                pattern = "dd/MM/uuuu",
+                lenient = OptBoolean.FALSE
+        )
         @NotNull
         @Past
         LocalDate dataNascimento,
